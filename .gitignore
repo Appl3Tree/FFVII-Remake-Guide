@@ -5,8 +5,8 @@ dist-ssr/
 
 # Local environment & secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
 # Logs & editor temp files
 *.log

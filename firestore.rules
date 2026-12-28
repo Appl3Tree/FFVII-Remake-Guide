@@ -1,0 +1,124 @@
+rules_version = '2';
+
+// STANDALONE RULES FOR FFVII-Remake-Guide (slug: ff7-remake) ONLY.
+// WARNING: NEVER deploy or paste this standalone file over a shared Firebase project's live rules!
+// Shared Firebase projects (such as `ff-guides`) host multiple guide apps with distinct schemas.
+// If integrating validFf7RemakeDoc() into shared live rules, back up existing rules first and remember
+// overlapping Firestore match blocks are OR-combined: guard wildcard rules with
+// `(guideSlug != 'ff7-remake' || validFf7RemakeDoc())` so other guides and collections stay untouched.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validNote(n, k) {
+      return !(k in n) || (n[k] is string && n[k].size() <= 4000);
+    }
+
+    function validNotes(n) {
+      return n is map
+        && n.size() <= 10
+        && n.keys().hasOnly([
+          'hub-notes',
+          'walkthrough-notes',
+          'branches-notes',
+          'collectibles-notes',
+          'bestiary-notes',
+          'arsenal-notes',
+          'base-hard-notes',
+          'intermission-notes',
+          'ch-3-8-9-route',
+          'sim-loadouts'
+        ])
+        && validNote(n, 'hub-notes')
+        && validNote(n, 'walkthrough-notes')
+        && validNote(n, 'branches-notes')
+        && validNote(n, 'collectibles-notes')
+        && validNote(n, 'bestiary-notes')
+        && validNote(n, 'arsenal-notes')
+        && validNote(n, 'base-hard-notes')
+        && validNote(n, 'intermission-notes')
+        && validNote(n, 'ch-3-8-9-route')
+        && validNote(n, 'sim-loadouts');
+    }
+
+    function validPreferences(p) {
+      return p is map
+        && p.size() <= 8
+        && p.keys().hasOnly([
+          'spoilerSafe',
+          'theme',
+          'platform',
+          'reviewedWatchpoints',
+          'activeChapter',
+          'routeBookmark',
+          'hideCompleted',
+          'activeScopes'
+        ])
+        && (!('spoilerSafe' in p) || p.spoilerSafe is bool)
+        && (!('hideCompleted' in p) || p.hideCompleted is bool)
+        && (!('theme' in p) || p.theme in ['light', 'dark'])
+        && (!('platform' in p) || p.platform in ['ps5', 'pc', 'xbox', 'switch2', 'ps4'])
+        && (!('activeChapter' in p) || (p.activeChapter is int && p.activeChapter >= 1 && p.activeChapter <= 20))
+        && (!('routeBookmark' in p) || (p.routeBookmark is string && p.routeBookmark.size() <= 86 && p.routeBookmark.matches('^ch-(?:[1-9]|1[0-9]|20):[a-z0-9-]{1,80}$')))
+        && (!('reviewedWatchpoints' in p) || (p.reviewedWatchpoints is list && p.reviewedWatchpoints.size() <= 8 && p.reviewedWatchpoints.hasOnly([
+          'wp-chapter-select-dress-lockin',
+          'wp-eligor-bladed-staff-steal',
+          'wp-hard-mode-mp-no-items',
+          'wp-ch9-sam-madam-branch-split',
+          'wp-intermission-train-cutoff',
+          'wp-2026-max-materia-warning',
+          'wp-biker-boy-easy-80hp',
+          'wp-weiss-base-ch17-party'
+        ])))
+        && (!('activeScopes' in p) || (p.activeScopes is list && p.activeScopes.size() >= 1 && p.activeScopes.size() <= 6 && p.activeScopes.hasOnly([
+          'base-story',
+          'intermission',
+          'chapter-missable',
+          'hard-mode',
+          'branch-choice',
+          'sim-superboss'
+        ])));
+    }
+
+    function validCheckedKeys(c) {
+      let joined = c.keys().join(',');
+      return c.values().hasOnly([true])
+        && !('constructor' in c)
+        && !('prototype' in c)
+        && joined.size() <= 26000
+        && joined.split(',').size() == c.size()
+        && joined.matches('^[a-z0-9][a-z0-9_-]{0,31}(,[a-z0-9][a-z0-9_-]{0,31})*$');
+    }
+
+    function validChecked(c) {
+      return c is map
+        && c.size() <= 800
+        && (c.size() == 0 || validCheckedKeys(c));
+    }
+
+    function validFf7RemakeDoc() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['checked', 'guideSlug', 'schemaVersion', 'updatedAt'])
+        && data.keys().hasOnly(['checked', 'notes', 'preferences', 'guideSlug', 'schemaVersion', 'updatedAt'])
+        && data.guideSlug == 'ff7-remake'
+        && data.schemaVersion is int
+        && data.schemaVersion == 2
+        && validChecked(data.checked)
+        && data.updatedAt == request.time
+        && (!('notes' in data) || validNotes(data.notes))
+        && (!('preferences' in data) || validPreferences(data.preferences));
+    }
+
+    match /users/{userId}/guides/ff7-remake {
+      allow get, delete: if owns(userId);
+      allow create, update: if owns(userId) && validFf7RemakeDoc();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

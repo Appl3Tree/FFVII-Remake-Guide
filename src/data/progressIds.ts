@@ -78,7 +78,7 @@ export const ALL_TRACKABLE_IDS: string[] = [
   ...ALL_ACHIEVEMENT_IDS,
 ]; // Exact total: 486 IDs (<= 800 MAX_CHECKED_KEYS)
 
-export const VALID_WATCHPOINT_IDS: readonly string[] = [
+export const VALID_WATCHPOINT_IDS = [
   'wp-chapter-select-dress-lockin',
   'wp-eligor-bladed-staff-steal',
   'wp-hard-mode-mp-no-items',
@@ -87,9 +87,11 @@ export const VALID_WATCHPOINT_IDS: readonly string[] = [
   'wp-2026-max-materia-warning',
   'wp-biker-boy-easy-80hp',
   'wp-weiss-base-ch17-party',
-];
+] as const;
 
-export const VALID_NOTE_KEYS: readonly string[] = [
+export type ValidWatchpointId = (typeof VALID_WATCHPOINT_IDS)[number];
+
+export const VALID_NOTE_KEYS = [
   'hub-notes',
   'walkthrough-notes',
   'branches-notes',
@@ -100,7 +102,9 @@ export const VALID_NOTE_KEYS: readonly string[] = [
   'intermission-notes',
   'ch-3-8-9-route',
   'sim-loadouts',
-];
+] as const;
+
+export type ValidNoteKey = (typeof VALID_NOTE_KEYS)[number];
 
 export interface ProgressSummary {
   stepsDone: number;
@@ -151,6 +155,11 @@ function countChecked(checked: Record<string, true>, ids: readonly string[]): nu
   return n;
 }
 
+function calcProgressPercent(done: number, total: number): number {
+  if (total <= 0) return 0;
+  return done >= total ? 100 : Math.min(99, Math.round((done / total) * 100));
+}
+
 export function getProgressSummary(
   checked: Record<string, true>,
   platform: GuidePlatform,
@@ -179,8 +188,7 @@ export function getProgressSummary(
   const platformAchTotal = isPs4Base
     ? BASE_CORE_ACHIEVEMENT_IDS.length
     : INTERGRADE_CORE_ACHIEVEMENT_IDS.length;
-  const platformPercent =
-    platformAchTotal > 0 ? Math.round((platformAchDone / platformAchTotal) * 100) : 0;
+  const platformPercent = calcProgressPercent(platformAchDone, platformAchTotal);
 
   // True 100% Perfect Game Play Log + Trophies (excludes auto-award Master of Fate ach-01)
   const overallDone = isPs4Base
@@ -263,6 +271,6 @@ export function getProgressSummary(
     dlcAchTotal: DLC_ACHIEVEMENT_IDS.length,
     overallDone,
     overallTotal,
-    overallPercent: overallTotal > 0 ? Math.round((overallDone / overallTotal) * 100) : 0,
+    overallPercent: calcProgressPercent(overallDone, overallTotal),
   };
 }

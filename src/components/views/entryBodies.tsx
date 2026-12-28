@@ -1,0 +1,361 @@
+// Strictly ZERO runtime catalog imports — reusable memoized dossier bodies shared by Walkthrough & Directory views.
+import { memo } from 'react';
+import {
+  AlertTriangle,
+  Award,
+  BookOpen,
+  Disc3,
+  Flame,
+  Shield,
+  ShieldAlert,
+  Sparkles,
+  Swords,
+  Target,
+} from 'lucide-react';
+import type {
+  AchievementEntry,
+  BattleIntelEntry,
+  CombatBoutEntry,
+  EnemyIntelEntry,
+  ManuscriptEntry,
+  MusicDiscEntry,
+  OddJobEntry,
+} from '../../types/guide';
+import { SpoilerText } from '../ui/SpoilerText';
+
+export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
+  entry,
+  spoilerSafe,
+}: {
+  entry: EnemyIntelEntry;
+  spoilerSafe?: boolean;
+}) {
+  return (
+    <div className="space-y-2 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span
+          className={`rounded-[2px] px-2 py-0.5 font-mono font-bold ${
+            entry.campaign === 'INTERmission' ? 'mako-badge-violet' : 'mako-badge-teal'
+          }`}
+        >
+          {entry.campaign === 'INTERmission' ? 'DLC' : 'Base'} #
+          {String(entry.intelNumber).padStart(3, '0')}
+        </span>
+        <span className="mako-badge-muted rounded-[2px] px-2 py-0.5 font-medium">
+          {entry.category}
+        </span>
+        {entry.isBoss && (
+          <span className="mako-badge-crimson rounded-[2px] px-2 py-0.5 font-bold">Boss</span>
+        )}
+        {entry.intergradeOnly && (
+          <span className="mako-badge-violet rounded-[2px] px-2 py-0.5 font-bold">
+            Intergrade Only
+          </span>
+        )}
+        {entry.hardModeOnly && (
+          <span className="mako-badge-amber rounded-[2px] px-2 py-0.5 font-bold">Hard Mode</span>
+        )}
+        {entry.enemySkill && (
+          <span className="mako-badge-cyan rounded-[2px] px-2 py-0.5 font-bold">
+            Enemy Skill: {entry.enemySkill}
+          </span>
+        )}
+      </div>
+
+      <dl className="grid gap-1.5 sm:grid-cols-2">
+        <div>
+          <dt className="font-semibold text-[var(--text-primary)]">Chapters / Encounters</dt>
+          <dd>
+            <SpoilerText text={entry.chapters} spoilerSafe={spoilerSafe} allowReveal />
+          </dd>
+        </div>
+        <div>
+          <dt className="inline-flex items-center gap-1 font-semibold text-[var(--text-primary)]">
+            <Flame className="h-3.5 w-3.5 text-[var(--accent-amber-strong)]" aria-hidden="true" />
+            <span>Elemental &amp; Damage Affinities</span>
+          </dt>
+          <dd>
+            <SpoilerText text={entry.weaknessesAndAffinities} spoilerSafe={spoilerSafe} />
+          </dd>
+        </div>
+        <div>
+          <dt className="inline-flex items-center gap-1 font-semibold text-[var(--text-primary)]">
+            <Shield className="h-3.5 w-3.5 text-[var(--accent-cyan-strong)]" aria-hidden="true" />
+            <span>Status Immunities</span>
+          </dt>
+          <dd>{entry.statusImmunities}</dd>
+        </div>
+        <div>
+          <dt className="font-semibold text-[var(--text-primary)]">Drops &amp; Steal</dt>
+          <dd>
+            <SpoilerText text={entry.dropsAndSteal} spoilerSafe={spoilerSafe} />
+          </dd>
+        </div>
+      </dl>
+
+      {entry.criticalSteal && (
+        <div className="mako-callout-crimson flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
+          <AlertTriangle
+            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-crimson-strong)]"
+            aria-hidden="true"
+          />
+          <p className="font-semibold">
+            Critical Steal: <SpoilerText text={entry.criticalSteal} spoilerSafe={spoilerSafe} />
+          </p>
+        </div>
+      )}
+
+      <div className="mako-callout-cyan p-2.5 text-[var(--text-primary)]">
+        <p className="leading-relaxed">
+          <Target
+            className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-cyan-strong)]"
+            aria-hidden="true"
+          />
+          <span className="font-bold text-[var(--accent-cyan-strong)]">Assess / Stagger: </span>
+          <SpoilerText text={entry.staggerMechanics} spoilerSafe={spoilerSafe} allowReveal />
+        </p>
+      </div>
+    </div>
+  );
+});
+
+export const OddJobDossierBody = memo(function OddJobDossierBody({
+  job,
+  spoilerSafe,
+}: {
+  job: OddJobEntry;
+  spoilerSafe?: boolean;
+}) {
+  return (
+    <div className="space-y-2 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="mako-badge-teal rounded-[2px] px-2 py-0.5 font-mono font-bold">
+          Job #{String(job.number).padStart(2, '0')} · Ch. {job.chapter}
+        </span>
+        {job.branch && (
+          <span
+            className={`rounded-[2px] px-2 py-0.5 font-bold ${
+              job.branch === 'Chocobo Sam'
+                ? 'mako-badge-amber'
+                : job.branch === 'Madam M'
+                  ? 'mako-badge-violet'
+                  : 'mako-badge-cyan'
+            }`}
+          >
+            {job.branch} Route
+          </span>
+        )}
+        <span className="mako-badge-muted rounded-[2px] px-2 py-0.5">{job.location}</span>
+      </div>
+      <dl className="grid gap-1.5 sm:grid-cols-2">
+        <div>
+          <dt className="font-semibold text-[var(--text-primary)]">Client</dt>
+          <dd>{job.client}</dd>
+        </div>
+        <div>
+          <dt className="font-semibold text-[var(--text-primary)]">Reward</dt>
+          <dd className="font-semibold text-[var(--accent-mako-strong)]">
+            <SpoilerText text={job.reward} spoilerSafe={spoilerSafe} />
+          </dd>
+        </div>
+        <div className="sm:col-span-2">
+          <dt className="font-semibold text-[var(--text-primary)]">Objective</dt>
+          <dd className="text-[var(--text-primary)]">
+            <SpoilerText text={job.objective} spoilerSafe={spoilerSafe} />
+          </dd>
+        </div>
+      </dl>
+      {job.hardModeManuscript && (
+        <p className="font-semibold text-[var(--accent-amber-strong)]">
+          Hard Mode Manuscript: <SpoilerText text={job.hardModeManuscript} spoilerSafe={spoilerSafe} />
+        </p>
+      )}
+      {job.notes && (
+        <p className="border-t border-[var(--border-subtle)] pt-1.5 leading-relaxed">
+          <SpoilerText text={job.notes} spoilerSafe={spoilerSafe} />
+        </p>
+      )}
+    </div>
+  );
+});
+
+export const MusicDiscDossierBody = memo(function MusicDiscDossierBody({
+  disc,
+}: {
+  disc: MusicDiscEntry;
+}) {
+  return (
+    <div className="space-y-1.5 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="mako-badge-cyan rounded-[2px] px-2 py-0.5 font-mono font-bold">
+          Disc #{String(disc.number).padStart(2, '0')}
+        </span>
+        <span className="mako-badge-teal rounded-[2px] px-2 py-0.5 font-semibold">
+          {disc.chapter}
+        </span>
+        <span className="mako-badge-muted rounded-[2px] px-2 py-0.5">{disc.sourceType}</span>
+        <span className="mako-badge-amber rounded-[2px] px-2 py-0.5 font-mono font-bold">
+          {disc.cost}
+        </span>
+      </div>
+      <p className="text-[var(--text-primary)]">
+        <Disc3 className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-cyan-strong)]" aria-hidden="true" />
+        {disc.location}
+      </p>
+      {disc.notes && <p className="text-[11px] text-[var(--text-muted)]">{disc.notes}</p>}
+    </div>
+  );
+});
+
+export const BattleIntelDossierBody = memo(function BattleIntelDossierBody({
+  intel,
+}: {
+  intel: BattleIntelEntry;
+}) {
+  return (
+    <div className="space-y-1.5 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="mako-badge-teal rounded-[2px] px-2 py-0.5 font-mono font-bold">
+          Report #{String(intel.number).padStart(2, '0')}
+        </span>
+        <span className="mako-badge-cyan rounded-[2px] px-2 py-0.5 font-semibold">
+          Reward: {intel.reward}
+        </span>
+      </div>
+      <p className="font-medium text-[var(--text-primary)]">
+        <Sparkles className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-mako-strong)]" aria-hidden="true" />
+        {intel.condition}
+      </p>
+      {intel.tip && <p className="text-[11px] text-[var(--text-muted)]">{intel.tip}</p>}
+    </div>
+  );
+});
+
+export const ManuscriptDossierBody = memo(function ManuscriptDossierBody({
+  ms,
+  spoilerSafe,
+}: {
+  ms: ManuscriptEntry;
+  spoilerSafe?: boolean;
+}) {
+  return (
+    <div className="space-y-1.5 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span
+          className={`rounded-[2px] px-2 py-0.5 font-bold ${
+            ms.campaign === 'INTERmission' ? 'mako-badge-violet' : 'mako-badge-teal'
+          }`}
+        >
+          {ms.character}
+        </span>
+        <span className="mako-badge-muted rounded-[2px] px-2 py-0.5 font-mono">{ms.chapter}</span>
+        <span
+          className={`rounded-[2px] px-2 py-0.5 font-bold ${
+            ms.difficulty === 'Hard Only' ? 'mako-badge-amber' : 'mako-badge-cyan'
+          }`}
+        >
+          {ms.difficulty}
+        </span>
+        {ms.bookCount === 2 && (
+          <span className="mako-badge-violet rounded-[2px] px-2 py-0.5 font-mono font-bold">
+            Paired Drop (2 Books)
+          </span>
+        )}
+      </div>
+      <p className="text-[var(--text-primary)]">
+        <BookOpen className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-mako-strong)]" aria-hidden="true" />
+        <SpoilerText text={ms.source} spoilerSafe={spoilerSafe} allowReveal />
+      </p>
+      {ms.notes && (
+        <p className="text-[11px] text-[var(--text-muted)]">
+          <SpoilerText text={ms.notes} spoilerSafe={spoilerSafe} />
+        </p>
+      )}
+    </div>
+  );
+});
+
+export const CombatBoutDossierBody = memo(function CombatBoutDossierBody({
+  bout,
+  spoilerSafe,
+}: {
+  bout: CombatBoutEntry;
+  spoilerSafe?: boolean;
+}) {
+  return (
+    <div className="space-y-2 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="mako-badge-cyan rounded-[2px] px-2 py-0.5 font-semibold">{bout.venue}</span>
+        <span className="mako-badge-amber rounded-[2px] px-2 py-0.5 font-mono font-bold">
+          {bout.rank} · {bout.enemyLevel} · {bout.gilCost}
+        </span>
+        {bout.intergradeOnly && (
+          <span className="mako-badge-violet rounded-[2px] px-2 py-0.5 font-bold">
+            Intergrade Only
+          </span>
+        )}
+      </div>
+      <dl className="grid gap-1.5 sm:grid-cols-2">
+        <div>
+          <dt className="font-semibold text-[var(--text-primary)]">Availability</dt>
+          <dd>{bout.availability}</dd>
+        </div>
+        <div>
+          <dt className="font-semibold text-[var(--text-primary)]">First-Clear Reward</dt>
+          <dd className="font-semibold text-[var(--accent-mako-strong)]">
+            <SpoilerText text={bout.reward} spoilerSafe={spoilerSafe} />
+          </dd>
+        </div>
+        <div className="sm:col-span-2">
+          <dt className="font-semibold text-[var(--text-primary)]">Round Lineup</dt>
+          <dd className="text-[var(--text-primary)]">
+            <Swords className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-cyan-strong)]" aria-hidden="true" />
+            <SpoilerText text={bout.rounds} spoilerSafe={spoilerSafe} allowReveal />
+          </dd>
+        </div>
+      </dl>
+      {bout.trophyNote && (
+        <p className="font-semibold text-[var(--accent-amber-strong)]">
+          <SpoilerText text={bout.trophyNote} spoilerSafe={spoilerSafe} />
+        </p>
+      )}
+    </div>
+  );
+});
+
+export const AchievementDossierBody = memo(function AchievementDossierBody({
+  ach,
+  spoilerSafe,
+}: {
+  ach: AchievementEntry;
+  spoilerSafe?: boolean;
+}) {
+  return (
+    <div className="space-y-2 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="mako-badge-amber rounded-[2px] px-2 py-0.5 font-mono font-bold">
+          #{String(ach.number).padStart(2, '0')} · {ach.psGrade}
+        </span>
+        <span
+          className={`rounded-[2px] px-2 py-0.5 font-bold ${
+            ach.campaign === 'INTERmission' ? 'mako-badge-violet' : 'mako-badge-teal'
+          }`}
+        >
+          {ach.campaign}
+        </span>
+        <span className="mako-badge-muted rounded-[2px] px-2 py-0.5 font-semibold">{ach.tag}</span>
+      </div>
+      <p className="font-medium text-[var(--text-primary)]">
+        <Award className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-amber-strong)]" aria-hidden="true" />
+        <SpoilerText text={ach.description} spoilerSafe={spoilerSafe} />
+      </p>
+      <p className="leading-relaxed">
+        <ShieldAlert
+          className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-cyan-strong)]"
+          aria-hidden="true"
+        />
+        <SpoilerText text={ach.guideTip} spoilerSafe={spoilerSafe} allowReveal />
+      </p>
+    </div>
+  );
+});

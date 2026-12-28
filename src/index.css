@@ -103,6 +103,7 @@
     color: var(--text-primary);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
+    scroll-padding-top: 7.5rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -324,7 +325,9 @@
 .mako-progress {
   appearance: none;
   -webkit-appearance: none;
-  border: none;
+  display: block;
+  height: 0.5rem;
+  border: 1px solid var(--border-subtle);
   background-color: var(--bg-inset);
   overflow: hidden;
   border-radius: 1px;
@@ -332,6 +335,14 @@
 
 .mako-progress::-webkit-progress-bar {
   background-color: var(--bg-inset);
+}
+
+.mako-progress::-webkit-progress-value {
+  background-color: var(--accent-mako);
+}
+
+.mako-progress::-moz-progress-bar {
+  background-color: var(--accent-mako);
 }
 
 .mako-progress-teal::-webkit-progress-value {

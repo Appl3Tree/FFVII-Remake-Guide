@@ -331,6 +331,7 @@ export interface SearchResultItem {
     | 'Resolution'
     | 'Happy Turtle Flyer'
     | 'Fort Condor'
+    | 'Minigame'
     | 'Music Disc'
     | 'Battle Intel'
     | 'Manuscript'
