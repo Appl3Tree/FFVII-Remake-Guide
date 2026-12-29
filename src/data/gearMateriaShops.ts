@@ -64,7 +64,8 @@ export const WEAPONS: WeaponEntry[] = [
     character: 'Cloud',
     name: 'Twin Stinger',
     ability: 'Counterstance',
-    acquisition: 'Ch. 17 purple chest in The Drum during Find the Others.',
+    acquisition:
+      'Ch. 17 The Drum (1st Ward, Find Barret): immediately after defeating the M.O.T.H. Unit and exiting through the gate that locks behind you, open the purple chest on the left at the foot of the first staircase.',
   },
 
   // Barret (6)
@@ -263,7 +264,8 @@ export const WEAPONS: WeaponEntry[] = [
     character: 'Yuffie',
     name: 'Steel Reaper',
     ability: 'Banishment',
-    acquisition: 'INTERmission Ch. 1 purple chest in the Storage Depot during Double Back.',
+    acquisition:
+      'INTERmission Ch. 1 Shipping Facility – Lower Level – Ward 1 (Double Back): immediately after defeating Horned Cripshay, climb the yellow pole in the corner and open the purple chest on the left before the yellow climbing wall.',
   },
   {
     id: 'wpn-28',
@@ -293,7 +295,8 @@ export const WEAPONS: WeaponEntry[] = [
     character: 'Sonon',
     name: 'Indurate Staff',
     ability: 'Fighting Spirit',
-    acquisition: 'INTERmission Ch. 1 purple chest during pillar/depot progression (guest party member — excluded from Weapons Expert).',
+    acquisition:
+      'INTERmission Ch. 1 Sector 7 Slums – Shipping Facility Connecting Passage (After Him): purple chest on the right just past the train station fence gate while chasing Zhijie (guest party member — excluded from Weapons Expert).',
   },
   {
     id: 'wpn-31',
@@ -302,7 +305,8 @@ export const WEAPONS: WeaponEntry[] = [
     character: 'Sonon',
     name: 'Djinn Staff',
     ability: 'Incite',
-    acquisition: 'INTERmission Ch. 2 purple chest inside the Shinra Building (guest party member — excluded from Weapons Expert).',
+    acquisition:
+      'INTERmission Ch. 2 B14 – Advanced Weaponry: Maintenance Facilities (The Scent of Materia): purple chest in the corridor immediately after the Armored Magitrooper, beside the giant robot viewing window (guest party member — excluded from Weapons Expert).',
   },
 ];
 
@@ -480,7 +484,8 @@ export const ARMOR: ArmorEntry[] = [
     defense: 20,
     magicDefense: 124,
     slots: '—',
-    acquisition: 'Ch. 17 2nd Ward chest; Jenova Dreamweaver reward; INTERmission Junk Shop (Sets 2 & 4) & Shinra machines (8,000 Gil).',
+    acquisition:
+      'Ch. 17 The Drum 2nd Ward (hallway right past the 2× Zenene room, tucked behind crates/junk); Jenova Dreamweaver reward; INTERmission Junk Shop (Sets 2 & 4) & Shinra machines (8,000 Gil).',
   },
   {
     id: 'arm-20',
@@ -489,7 +494,8 @@ export const ARMOR: ArmorEntry[] = [
     defense: 50,
     magicDefense: 50,
     slots: '○–○ ○–○',
-    acquisition: 'Ch. 17 2nd Ward Control Deck chest — single fixed pickup in Base campaign.',
+    acquisition:
+      'Ch. 17 The Drum 2nd Ward (after rescuing Red XIII past the 3× Sledgeworms, check the far-right corner of the next room before going up the stairs) — single fixed pickup in Base campaign.',
   },
   {
     id: 'arm-21',
@@ -498,7 +504,8 @@ export const ARMOR: ArmorEntry[] = [
     defense: 9,
     magicDefense: 9,
     slots: '○–○ ○–○',
-    acquisition: 'Ch. 17 3rd Ward chest; Swordipede reward; INTERmission Junk Shop (Sets 3 & 4) & Shinra machines (8,000 Gil).',
+    acquisition:
+      'Ch. 17 The Drum 3rd Ward (after the pipe collapses into 2× Zenene, hit the switch at the opposite end of the room before ducking under the lowered gate to unlock the cage chest); Swordipede reward; INTERmission Junk Shop (Sets 3 & 4) & Shinra machines (8,000 Gil).',
   },
 
   // DLC Bonus (3)
@@ -952,7 +959,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Command (Yellow)',
     campaign: 'Base & INTERmission',
     effect: 'MP-free self-heal scaling off missing HP and cures Poison.',
-    acquisition: 'Tifa starts with one; Ch. 8 Church & Ch. 14 Corneo dungeon copies; INTERmission Ch. 1 Stargazer Heights 2F ladder.',
+    acquisition:
+      'Tifa starts with one; Ch. 8 Church & Ch. 14 Corneo dungeon copies; INTERmission Ch. 1 Stargazer Heights 2F rooftop ladder behind the guard dog (after Flyer #2) & Abandoned Talagger Factory (southwest crates / resting bench area).',
   },
   {
     id: 'mat-14',
@@ -976,7 +984,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Command (Yellow)',
     campaign: 'Base & INTERmission',
     effect: 'Party-wide MP-free healing (2 ATB; cornerstone of Hard Mode MP conservation).',
-    acquisition: "Aerith starts with one; Ch. 14 Corneo's Secret Stash; INTERmission Ch. 1 field pickup.",
+    acquisition:
+      "Aerith starts with one; Ch. 14 Corneo's Secret Stash Vault #1 (Steel Mountain — on the ground beside Ruby Tiara & Circlet); INTERmission Ch. 1 Shipping Facility – Upper Level – Ward 3 (Conveyor Belt Bedlam, down the ladder beside the conveyor switch, guarded by 2× Lesser Drakes).",
   },
   {
     id: 'mat-17',
@@ -1012,7 +1021,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Support (Blue)',
     campaign: 'Base & INTERmission',
     effect: 'Weapon link adds elemental damage; armor link halves (Lv. 1), nullifies (Lv. 2), or absorbs (Lv. 3) the linked element.',
-    acquisition: 'Base: Ch. 6 Plate ventilation walkway & Ch. 14 Guardian Angel letter (after clearing all available Ch. 14 Odd Jobs). INTERmission: Ch. 1 Storage Depot.',
+    acquisition:
+      'Base: Ch. 6 Platform H-07 (Collapsed Passageway lower walkway under Sun Lamp 3) & Ch. 14 Guardian Angel letter (Urban Advancement District path to the Wall after clearing all 9 Ch. 14 Odd Jobs). INTERmission: Ch. 1 Shipping Facility – Lower Level – Ward 1 (Double Back yellow-wall switch puzzle center platform).',
     copyLimitNote: 'Strictly limited — 2 Base copies; 1 INTERmission copy.',
   },
   {
@@ -1021,7 +1031,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Support (Blue)',
     campaign: 'Base & INTERmission',
     effect: 'Expands linked Magic Materia spells to target all enemies or all allies (potency penalty shrinks as it levels).',
-    acquisition: 'Base: Ch. 9 Collapsed Expressway (after 3rd mechanical arm). INTERmission: Happy Turtle Ad Campaign reward & Shinra Box Buster SOLDIER Training (10,000 points).',
+    acquisition:
+      'Base: Ch. 9 Collapsed Expressway 3rd robotic arm puzzle (Beyond the Dead End — place container on the right ledge with Arm 1 and lift Aerith onto it). INTERmission: Happy Turtle Ad Campaign turn-in (Sector 7) & Ch. 2 Shinra Box Buster SOLDIER Training (10,000 points).',
     copyLimitNote: 'Strictly limited — 1 Base copy; 2 INTERmission copies.',
   },
   {
@@ -1066,8 +1077,9 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Support (Blue)',
     campaign: 'Base & INTERmission',
     effect: 'Doubles AP earned by the linked Materia.',
-    acquisition: 'Base: Transforms from Pedometer Materia after walking 5,000 steps. INTERmission: Defeat Grandmaster Chadley in Fort Condor (Normal).',
-    copyLimitNote: 'Strictly limited — 1 Base copy; 1 INTERmission copy.',
+    acquisition:
+      'Base: Transforms from Pedometer Materia after walking 5,000 steps. INTERmission (2 copies): (1) Ch. 1 Fort Condor Normal — defeat Grandmaster Chadley; (2) Ch. 2 B13 Materia Research Facility (chair room) — after activating the 3rd power terminal and defeating the Armored Magitrooper + Armored Shock Trooper, interact with the Materia tube machine Yuffie was slammed against before exiting to The Invitation.',
+    copyLimitNote: 'Strictly limited — 1 Base copy; 2 INTERmission copies.',
   },
 
   // Complete (Purple) — 18
@@ -1145,7 +1157,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Complete (Purple)',
     campaign: 'Base & INTERmission',
     effect: 'Starts battle with a large immediate ATB gauge boost.',
-    acquisition: 'Base: Chadley Battle Intel Report 03. INTERmission: Sonon starts with one + Ch. 1 field pickup near Happy Turtle Flyer #6 (Talagger Factory).',
+    acquisition:
+      'Base: Chadley Battle Intel Report 03. INTERmission: Sonon starts with one + Ch. 1 Abandoned Talagger Factory northeast arena with 2× Venomantis (behind breakable crates beside Happy Turtle Flyer #6).',
   },
   {
     id: 'mat-36',
@@ -1201,7 +1214,8 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Complete (Purple)',
     campaign: 'Base & INTERmission',
     effect: 'Grants an ATB surge after using three different ATB commands in sequence.',
-    acquisition: 'Base: Chadley Battle Intel Report 17 (learn 16 weapon abilities). INTERmission: Ch. 2 B15 Advanced Weaponry Materia pod.',
+    acquisition:
+      'Base: Chadley Battle Intel Report 17 (learn 16 weapon abilities). INTERmission: Ch. 2 B15 – Advanced Weaponry Production Compressor Facilities (east walkway Materia pod after restoring power during Find That Materia).',
   },
   {
     id: 'mat-43',
@@ -1614,7 +1628,8 @@ export const ITEMS: ItemEntry[] = [
     name: "Corneo's Vault Key",
     category: 'Currency & Key Item',
     campaign: 'Base',
-    effect: 'Opens Don Corneo’s three hidden vaults (Sector 5 Steel Mountain, Collapsed Expressway, and Sewers) holding Circlet, Prayer Materia, and tiaras.',
+    effect:
+      'Opens Don Corneo’s three hidden vaults: Vault #1 Steel Mountain (Ruby Tiara, Prayer Materia, Circlet), Vault #2 Collapsed Expressway (Diamond Tiara), and Vault #3 Sewers (Emerald Tiara, Elixir, Enfeeblement Ring).',
     sources:
       'Given directly by Kyrie upon completing Ch. 14 Odd Job Tomboy Bandit (unlocks Vault #1 Steel Mountain and Vault #2 Collapsed Expressway immediately; only Vault #3 in the Sewers waits for draining the flooded passage after Mischievous Shoat, then turn all 3 Tiaras in to Marle).',
   },

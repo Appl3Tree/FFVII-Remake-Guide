@@ -18,7 +18,7 @@ import { ENEMY_INTEL_BESTIARY } from '../data/enemyIntelBestiary';
 import { ACCESSORIES, ARMOR, ITEMS, MATERIA, SHOPS, WEAPONS } from '../data/gearMateriaShops';
 import { FF7R_ACHIEVEMENTS } from '../data/trophiesAndEditions';
 import type { SearchResultItem } from '../types/guide';
-import { cleanSpoilerText, safeTitle } from './spoiler';
+import { cleanSpoilerText, formatLoadoutSearchText, safeTitle } from './spoiler';
 import { foldSearch, tokenizeQuery } from './textSearch';
 
 interface FoldedSearchFields {
@@ -122,6 +122,12 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
   for (const step of CAMPAIGN_WALKTHROUGH) {
     const chapterDisplay = chapterDisplayByNumber.get(step.chapter) ?? `Ch. ${step.chapter}`;
     const title = safeTitle(step.title, step.spoilerSafeTitle, spoilerSafe);
+    const routeKeywords = (step.routeGuides ?? [])
+      .map((rg) => `${rg.title} ${rg.badge} ${rg.summary ?? ''} ${rg.steps.join(' ')} ${rg.note ?? ''}`)
+      .join(' ');
+    const loadoutKeywords = (step.bossLoadouts ?? [])
+      .map((bl) => formatLoadoutSearchText(bl, spoilerSafe))
+      .join(' ');
     push({
       id: step.id,
       kind: 'Walkthrough Step',
@@ -135,6 +141,8 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         step.scopes.join(' '),
         step.summary,
         step.objectives.join(' '),
+        routeKeywords,
+        loadoutKeywords,
         step.hardModeTip ?? '',
         step.warningBanner ?? '',
       ].join(' '),
@@ -162,6 +170,7 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         job.reward,
         job.hardModeManuscript ?? '',
         job.notes ?? '',
+        (job.routeSteps ?? []).join(' '),
       ].join(' '),
       targetView: 'branches',
       targetChapter: job.chapter,
@@ -342,6 +351,9 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
   // 12. 29 Combat Bouts (Colosseum + Shinra Combat Simulator Base & INTERmission)
   for (const bout of COMBAT_BOUTS) {
     const name = safeTitle(bout.name, bout.spoilerSafeName, spoilerSafe);
+    const loadoutKeywords = bout.loadoutGuide
+      ? formatLoadoutSearchText(bout.loadoutGuide, spoilerSafe)
+      : '';
     push({
       id: bout.id,
       kind: 'Combat Bout',
@@ -357,6 +369,7 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         bout.rounds,
         bout.reward,
         bout.trophyNote ?? '',
+        loadoutKeywords,
       ].join(' '),
       targetView: 'collectibles',
       targetAnchorId: bout.id,

@@ -287,13 +287,21 @@ export const ODD_JOBS: OddJobEntry[] = [
     chapter: 14,
     name: 'Corneo’s Secret Stash',
     client: 'Damon (Reporter)',
-    location: 'Sector 5 Slums – Center District',
+    location: 'Sector 5 Slums – Sanctuary Way (outside Aerith’s house; or outside Sector 5 Church if Tomboy Bandit is already active)',
     objective:
-      'Obtain Corneo’s Vault Key directly from Kyrie upon completing Tomboy Bandit to open Vault #1 (Steel Mountain — Ruby Tiara) and Vault #2 (Collapsed Expressway — Diamond Tiara) immediately, then drain the flooded Sewer passage after Mischievous Shoat to open Vault #3 (Sewers — Emerald Tiara & Sahagin Prince) and return all 3 Tiaras to Marle.',
-    reward: 'The Art of Swordplay Vol. III (Cloud, Any Difficulty) + Circlet & Prayer Materia in vaults',
-    hardModeManuscript: 'Way of the Fist Vol. XII (Tifa — Sahagin Prince)',
+      'Obtain Corneo’s Vault Key directly from Kyrie upon completing Tomboy Bandit to open Vault #1 (Steel Mountain — Ruby Tiara, Prayer Materia & Circlet) and Vault #2 (Collapsed Expressway — Diamond Tiara) immediately, then drain the flooded Sewer passage after Mischievous Shoat to open Vault #3 (Sewers — Emerald Tiara, Elixir, Enfeeblement Ring & Sahagin Prince) and return all 3 Tiaras to Marle.',
+    reward: 'The Art of Swordplay Vol. III (Cloud, Any Difficulty) + Prayer Materia & Circlet in Vault #1 (Steel Mountain)',
+    hardModeManuscript: 'Way of the Fist Vol. XII (Tifa — Sahagin Prince in Vault #3)',
     notes:
-      'Kyrie hands over Corneo’s Vault Key directly after Tomboy Bandit, opening Steel Mountain & Collapsed Expressway immediately; only Vault #3 (Sewers) waits for the Sewer drain switch after Mischievous Shoat. Turn all 3 Tiaras in to Marle.',
+      'Prayer Materia and Circlet are in Vault #1 (Steel Mountain), NOT Vault #3 (Sewers). Turn all 3 Tiaras in to Marle in Sector 6 Evergreen Park (Tifa’s former Sector 7 apartment landlady — NOT Mireille near Steel Mountain Lookout Point).',
+    routeSteps: [
+      'Quest Start & Key: Speak with Damon outside Aerith’s house (or in front of the Sector 5 Church if Tomboy Bandit is already active), then complete Tomboy Bandit so Kyrie hands over Corneo’s Vault Key directly.',
+      'Vault #1 — Steel Mountain (Sector 5): Head east past the Lesser Drakes to the Steel Mountain Chocobo Stop (east of Sector 5 Station) and open the red/gold dragon gate immediately north of the stop. Loot Prayer Materia (glowing orb on the ground), Ruby Tiara, Circlet, 3× Molotov Cocktails, 4× Adrenalines, 2× Moogle Medals, 2× Maiden’s Kisses, 3,000 Gil, and high-value Corneo boxes (Elixirs / Moogle Medals).',
+      'Vault #2 — Collapsed Expressway (Sector 6): Fast-travel to Collapsed Expressway – Entrance, head east into the tunnel, and take the left (north) fork immediately inside the entrance to open the dragon gate for Diamond Tiara, 2× Moogle Medals, and Corneo boxes.',
+      'Vault #3 — Sewers (Former Disposal Area in the Old Trunk Line – Control Section): Water blocks the steps during your first pass. Continue the main Ch. 14 Sewer chase until you defeat Mischievous Shoat; right before following Leslie up the ladder, flip the console to the right of the ladder to drain the water. Backtrack down the cleared steps, defeat 2× Sahagins + Sahagin Prince (Hard Mode: Way of the Fist Vol. XII; roll away from Salientian Curse Toad AoE and punish Counterattack Mode with Fire), and loot Emerald Tiara, Elixir, and Enfeeblement Ring.',
+      'Sewer Backtracking Recovery (if missed): Re-enter the Sewers via the ladder near Don Corneo’s Mansion in the Urban Advancement District, proceed past the activated middle doors, and watch the minimap around Level 6 / Old Aqueduct for a left-side branch before the upper narrow duct (squeezing through that upper duct loops back to the entrance).',
+      'Turn-In: After returning to the surface, hand all 3 Tiaras to Marle in Sector 6 Evergreen Park (Tifa’s former apartment landlady — NOT Mireille at Steel Mountain Lookout Point) for The Art of Swordplay Vol. III.',
+    ],
   },
   {
     id: 'job-21',
@@ -713,7 +721,7 @@ export const FORT_CONDOR_OPPONENTS: FortCondorOpponentEntry[] = [
     boardUsed: 'Grandmaster Board',
     reward: 'AP Up Materia, Condor Coin ×4, 10,000 Gil (unlocks Grandmaster Board at Old Snapper & Game, Set, Master)',
     strategy:
-      'Chadley has fast 3/3 ATB speed and Stop/Thunder/Aero materia. Easy difficulty is permitted for Game, Set, Master—swarm with cheap 1–2 ATB counters plus Barracks to run down his HQ before boarding the train.',
+      'Chadley has fast 3/3 ATB speed and Stop/Thunder/Aero materia. Buy Assassin Board I + Barracks/Facility units from Old Snapper first (Easy difficulty is permitted for Game, Set, Master), let Chadley deploy first, answer with direct triangle counters (Red > Green > Blue > Red), and push a Barracks-backed lane into his HQ before boarding the train.',
   },
 
   // Hard Difficulty — 7 Opponents (Unlocked after clearing INTERmission Ch. 2; HQ-only win rule, 1-min Sudden Death)
@@ -800,7 +808,7 @@ export const FORT_CONDOR_OPPONENTS: FortCondorOpponentEntry[] = [
     reward:
       'Secrets of the Ninja Vol. VII (Yuffie) + Secrets of the Staff Vol. VII (Sonon), 30,000 Gil (unlocks Condor Queen)',
     strategy:
-      'Hardest board match: Chadley deploys heavy units relentlessly and must lose his HQ within 3:00 (+1:00 Sudden Death max). Run Grandmaster Board with Security Officer, Riot Trooper, Grenadier, Guard Dog, and Sweeper/Barracks—counter every spawn at midfield, save Stop for his HQ defenders, and swarm the HQ.',
+      'Hardest board match (HQ-only victory within 3:00 + 1:00 Sudden Death max). Proven Grandmaster Rush Deck: equip Grandmaster Board (or Assassin Board III), drop Grenadier Barracks in one lane, send a Shock Trooper down the opposite lane to engage the outpost, then deploy a Guard Dog as far forward in the center lane as possible so it charges straight into Chadley’s HQ. Chain Shock Troopers + Guard Dogs and cast Thunder/attack materia directly onto the HQ.',
   },
 ];
 
@@ -892,7 +900,7 @@ export const BASE_AND_DLC_MINIGAMES: MinigameGuideEntry[] = [
     rewards:
       'Normal: AP Up Materia + Grandmaster Board | Hard: 7 paired Ninja + Staff Manuscripts (14 books total) + 30,000 Gil',
     trophyName: 'Game, Set, Master (Normal) / Condor Queen (Hard)',
-    tip: 'Rotate the Northern Junk Shop’s 4 stock sets by starting and forfeiting a match with Jessie so you can buy all 3 shop-exclusive units for 28/28 Play Log units.',
+    tip: 'Hard Rush Deck (Grandmaster Board or Assassin Board III): place Grenadier Barracks in one gap, send Shock Trooper down the opposite side to pull the outpost, drop Guard Dog as far forward in the center as possible to bee-line the HQ, then spam Shock Troopers + Guard Dogs and Thunder onto the HQ. Rotate the Northern Junk Shop’s 4 stock sets by starting and forfeiting a match with Jessie to buy all 3 shop-exclusive units (28/28 Play Log).',
   },
   {
     id: 'mini-box-buster',

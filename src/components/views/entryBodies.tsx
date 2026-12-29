@@ -4,6 +4,8 @@ import {
   AlertTriangle,
   Award,
   BookOpen,
+  ChevronDown,
+  Compass,
   Disc3,
   Flame,
   Shield,
@@ -15,13 +17,141 @@ import {
 import type {
   AchievementEntry,
   BattleIntelEntry,
+  BossLoadoutGuide,
   CombatBoutEntry,
   EnemyIntelEntry,
   ManuscriptEntry,
   MusicDiscEntry,
   OddJobEntry,
+  WalkthroughRouteGuide,
 } from '../../types/guide';
-import { SpoilerText } from '../ui/SpoilerText';
+import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
+
+export const RouteGuideBody = memo(function RouteGuideBody({
+  guide,
+  spoilerSafe,
+}: {
+  guide: WalkthroughRouteGuide;
+  spoilerSafe?: boolean;
+}) {
+  return (
+    <div className="mako-plate space-y-2.5 p-3.5 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="inline-flex items-center gap-1.5 font-hud text-sm font-bold text-[var(--text-primary)] sm:text-base">
+          <Compass
+            className="h-4 w-4 shrink-0 text-[var(--accent-cyan-strong)]"
+            aria-hidden="true"
+          />
+          <span>
+            <SpoilerText text={guide.title} spoilerSafe={spoilerSafe} allowReveal />
+          </span>
+        </h4>
+        <span className="mako-badge-cyan rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+          {guide.badge}
+        </span>
+      </div>
+      {guide.summary && (
+        <p className="leading-relaxed text-[var(--text-secondary)]">
+          <SpoilerText text={guide.summary} spoilerSafe={spoilerSafe} allowReveal />
+        </p>
+      )}
+      <ol className="list-decimal space-y-1.5 pl-5 leading-relaxed text-[var(--text-primary)]">
+        {guide.steps.map((stepText, idx) => (
+          <li key={`${guide.id}-step-${idx}`}>
+            <SpoilerText text={stepText} spoilerSafe={spoilerSafe} allowReveal />
+          </li>
+        ))}
+      </ol>
+      {guide.note && (
+        <div className="mako-callout-amber p-2.5 text-xs leading-relaxed text-[var(--text-primary)]">
+          <span className="font-bold text-[var(--accent-amber-strong)]">Recovery / Note: </span>
+          <SpoilerText text={guide.note} spoilerSafe={spoilerSafe} allowReveal />
+        </div>
+      )}
+    </div>
+  );
+});
+
+export const BossLoadoutBody = memo(function BossLoadoutBody({
+  loadout,
+  spoilerSafe,
+}: {
+  loadout: BossLoadoutGuide;
+  spoilerSafe?: boolean;
+}) {
+  return (
+    <div className="mako-plate space-y-3 p-3.5 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="font-hud text-sm font-bold text-[var(--text-primary)] sm:text-base">
+          <SpoilerRevealTitle
+            safeText={loadout.spoilerSafeBossName ?? loadout.bossName}
+            realText={loadout.bossName}
+            itemLabel={loadout.spoilerSafeBossName ?? loadout.bossName}
+            spoilerSafe={spoilerSafe}
+          />
+        </h4>
+        <span className="mako-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
+          {loadout.contextLabel}
+        </span>
+      </div>
+
+      <div className="grid gap-2.5 md:grid-cols-2 lg:grid-cols-3">
+        {loadout.partyEquipment.map((member) => (
+          <div key={`${loadout.id}-${member.character}`} className="mako-inset space-y-1.5 p-2.5">
+            <div className="flex items-center justify-between gap-1.5 border-b border-[var(--border-subtle)] pb-1">
+              <span className="font-hud text-xs font-bold uppercase tracking-wider text-[var(--accent-mako-strong)]">
+                {member.character}
+              </span>
+            </div>
+            <dl className="space-y-1 text-[11px] leading-relaxed">
+              <div>
+                <dt className="inline font-semibold text-[var(--text-primary)]">Weapon: </dt>
+                <dd className="inline text-[var(--text-secondary)]">{member.weapon}</dd>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-[var(--text-primary)]">Armor: </dt>
+                <dd className="inline text-[var(--text-secondary)]">{member.armor}</dd>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-[var(--text-primary)]">Accessory: </dt>
+                <dd className="inline text-[var(--text-secondary)]">{member.accessory}</dd>
+              </div>
+              <div className="border-t border-[var(--border-subtle)] pt-1">
+                <dt className="font-semibold text-[var(--accent-cyan-strong)]">
+                  Materia &amp; Links:
+                </dt>
+                <dd className="text-[var(--text-primary)]">
+                  <SpoilerText text={member.materia} spoilerSafe={spoilerSafe} allowReveal />
+                </dd>
+              </div>
+            </dl>
+          </div>
+        ))}
+      </div>
+
+      <div className="mako-callout-cyan space-y-1.5 p-3 text-[var(--text-primary)]">
+        <p className="inline-flex items-center gap-1.5 font-hud text-xs font-bold uppercase tracking-wider text-[var(--accent-cyan-strong)]">
+          <Target className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>Tactical Loop &amp; Phase Rules</span>
+        </p>
+        <ol className="list-decimal space-y-1.5 pl-5 leading-relaxed">
+          {loadout.tacticalLoop.map((phaseText, idx) => (
+            <li key={`${loadout.id}-loop-${idx}`}>
+              <SpoilerText text={phaseText} spoilerSafe={spoilerSafe} allowReveal />
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      {loadout.note && (
+        <div className="mako-callout-amber p-2.5 leading-relaxed text-[var(--text-primary)]">
+          <span className="font-bold text-[var(--accent-amber-strong)]">Tactical Note: </span>
+          <SpoilerText text={loadout.note} spoilerSafe={spoilerSafe} allowReveal />
+        </div>
+      )}
+    </div>
+  );
+});
 
 export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
   entry,
@@ -175,6 +305,27 @@ export const OddJobDossierBody = memo(function OddJobDossierBody({
           <SpoilerText text={job.notes} spoilerSafe={spoilerSafe} />
         </p>
       )}
+      {job.routeSteps && job.routeSteps.length > 0 && (
+        <details className="group mako-inset overflow-hidden">
+          <summary className="mako-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] [&::-webkit-details-marker]:hidden">
+            <span className="inline-flex items-center gap-1.5 font-hud uppercase tracking-wider text-[var(--accent-cyan-strong)]">
+              <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Exact Vault Locations, Full Loot &amp; Sewer Backtrack</span>
+            </span>
+            <ChevronDown
+              className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <ol className="list-decimal space-y-1.5 border-t border-[var(--border-subtle)] bg-[var(--bg-ground)] py-2.5 pl-8 pr-3 leading-relaxed text-[var(--text-primary)]">
+            {job.routeSteps.map((stepText, idx) => (
+              <li key={`${job.id}-route-${idx}`}>
+                <SpoilerText text={stepText} spoilerSafe={spoilerSafe} allowReveal />
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
     </div>
   );
 });
@@ -318,6 +469,23 @@ export const CombatBoutDossierBody = memo(function CombatBoutDossierBody({
         <p className="font-semibold text-[var(--accent-amber-strong)]">
           <SpoilerText text={bout.trophyNote} spoilerSafe={spoilerSafe} />
         </p>
+      )}
+      {bout.loadoutGuide && (
+        <details className="group mako-inset overflow-hidden">
+          <summary className="mako-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] [&::-webkit-details-marker]:hidden">
+            <span className="inline-flex items-center gap-1.5 font-hud uppercase tracking-wider text-[var(--accent-crimson-strong)]">
+              <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Recommended Hard Mode Loadout &amp; Phase Loop</span>
+            </span>
+            <ChevronDown
+              className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-ground)] p-2.5">
+            <BossLoadoutBody loadout={bout.loadoutGuide} spoilerSafe={spoilerSafe} />
+          </div>
+        </details>
       )}
     </div>
   );

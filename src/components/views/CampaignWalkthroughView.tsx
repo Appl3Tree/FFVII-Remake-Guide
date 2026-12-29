@@ -8,6 +8,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Compass,
   Disc3,
   EyeOff,
   FileText,
@@ -45,6 +46,7 @@ import { ALL_SCOPES, parseRouteBookmark } from '../../lib/storage';
 import type {
   AchievementEntry,
   BattleIntelEntry,
+  BossLoadoutGuide,
   BridalDressEntry,
   ChapterMeta,
   CombatBoutEntry,
@@ -71,11 +73,13 @@ import { scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
 import {
   AchievementDossierBody,
   BattleIntelDossierBody,
+  BossLoadoutBody,
   CombatBoutDossierBody,
   EnemyIntelDossierBody,
   ManuscriptDossierBody,
   MusicDiscDossierBody,
   OddJobDossierBody,
+  RouteGuideBody,
 } from './entryBodies';
 
 // Module-level O(1) lookup maps built once on lazy chunk load
@@ -270,8 +274,20 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
     [step.linkedAchievementIds],
   );
 
+  const routeGuides = step.routeGuides ?? [];
+  const allBossLoadouts = useMemo<BossLoadoutGuide[]>(() => {
+    const out: BossLoadoutGuide[] = [];
+    if (step.bossLoadouts) out.push(...step.bossLoadouts);
+    for (const bout of sims) {
+      if (bout.loadoutGuide) out.push(bout.loadoutGuide);
+    }
+    return out;
+  }, [step.bossLoadouts, sims]);
+
   const hasAnyDossiers =
     isWallMarketDecisionStep ||
+    routeGuides.length > 0 ||
+    allBossLoadouts.length > 0 ||
     enemies.length > 0 ||
     jobs.length > 0 ||
     dresses.length > 0 ||
@@ -430,6 +446,56 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
             Inline Step Dossiers — Expand &amp; Check Off Without Leaving This Chapter
           </p>
+
+          {/* Step-by-Step Corridor Puzzles, Vaults & Field Pickups */}
+          {routeGuides.length > 0 && (
+            <InlineDossierDrawer
+              title="Corridor Puzzles, Vaults & Field Pickups"
+              countLabel={
+                routeGuides.length === 1
+                  ? '1 Step-by-Step Route'
+                  : `${routeGuides.length} Step-by-Step Routes`
+              }
+              accentBadgeClass="mako-badge-cyan"
+              alertLabel="Exact Route"
+              icon={
+                <Compass
+                  className="h-4 w-4 shrink-0 text-[var(--accent-cyan-strong)]"
+                  aria-hidden="true"
+                />
+              }
+              renderBody={() =>
+                routeGuides.map((guide) => (
+                  <RouteGuideBody key={guide.id} guide={guide} spoilerSafe={spoilerSafe} />
+                ))
+              }
+            />
+          )}
+
+          {/* Hard Mode Walls, Top Secrets & Superboss Loadouts */}
+          {allBossLoadouts.length > 0 && (
+            <InlineDossierDrawer
+              title="Hard Mode & Superboss Loadouts"
+              countLabel={
+                allBossLoadouts.length === 1
+                  ? '1 Complete Build'
+                  : `${allBossLoadouts.length} Complete Builds`
+              }
+              accentBadgeClass="mako-badge-crimson"
+              alertLabel={step.id === 'step-22' ? '3-Phase Superboss' : 'Gear & Materia'}
+              icon={
+                <ShieldAlert
+                  className="h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]"
+                  aria-hidden="true"
+                />
+              }
+              renderBody={() =>
+                allBossLoadouts.map((loadout) => (
+                  <BossLoadoutBody key={loadout.id} loadout={loadout} spoilerSafe={spoilerSafe} />
+                ))
+              }
+            />
+          )}
 
           {/* Ch. 9 Wall Market Guaranteed Decision Recipes (step-11) */}
           {isWallMarketDecisionStep && (

@@ -27,7 +27,7 @@ import {
 } from '../../data/collectiblesAndSim';
 import { getProgressSummary } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
-import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
+import { cleanSpoilerText, formatLoadoutSearchText, safeTitle } from '../../lib/spoiler';
 import { foldSearch, tokenizeQuery } from '../../lib/textSearch';
 import type { CombatBoutEntry, ManuscriptEntry, MusicDiscEntry } from '../../types/guide';
 import { HardModeAndSimProgressionSvg } from '../svg/HardModeAndSimProgressionSvg';
@@ -254,6 +254,7 @@ export function CollectiblesAndSimView({
             cleanSpoilerText(bout.rounds, spoilerSafe),
             cleanSpoilerText(bout.reward, spoilerSafe),
             bout.trophyNote ? cleanSpoilerText(bout.trophyNote, spoilerSafe) : '',
+            bout.loadoutGuide ? formatLoadoutSearchText(bout.loadoutGuide, spoilerSafe) : '',
           ].join(' '),
         ),
       );
@@ -1217,7 +1218,7 @@ export function CollectiblesAndSimView({
                   type="search"
                   value={simQuery}
                   onChange={(e) => setSimQuery(e.target.value)}
-                  placeholder="Filter by bout name, venue, enemies, chapter, or reward…"
+                  placeholder="Filter by bout name, venue, enemies, chapter, reward, or loadout…"
                   className="mako-control w-full pl-9 pr-9 text-sm"
                 />
                 {simQuery && (

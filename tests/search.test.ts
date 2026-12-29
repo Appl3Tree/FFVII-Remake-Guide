@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { COMBAT_BOUTS } from '../src/data/collectiblesAndSim';
 import { ALL_TRACKABLE_IDS } from '../src/data/progressIds';
 import { getProgressLabel } from '../src/data/progressLabels';
 import { getSearchIndex, runSearchWithTotal } from '../src/lib/search';
+import { formatLoadoutSearchText } from '../src/lib/spoiler';
 
 const BANNED_SPOILERS: readonly [string, RegExp][] = [
   ['Sephiroth', /\bSephiroth\b/i],
@@ -233,5 +235,24 @@ describe('runSearchWithTotal', () => {
     expect(limited.items).toHaveLength(5);
     expect(limited.total).toBe(full.total);
     expect(limited.total).toBeGreaterThan(5);
+  });
+
+  it('sanitizes Combat Bout loadout search text under spoilerSafe while keeping tactical terms', () => {
+    const weissBout = COMBAT_BOUTS.find((b) => b.id === 'sim-26');
+    expect(weissBout?.loadoutGuide).toBeDefined();
+
+    const safeText = formatLoadoutSearchText(weissBout!.loadoutGuide!, true);
+    const fullText = formatLoadoutSearchText(weissBout!.loadoutGuide!, false);
+
+    for (const [name, pattern] of [...BANNED_SPOILERS, ...EXTRA_LEAK_PATTERNS]) {
+      expect(pattern.test(safeText), `leaked "${name}" in safe loadout text`).toBe(false);
+    }
+
+    expect(safeText).toContain('Parry');
+    expect(safeText).toContain('Lustrous Shield');
+    expect(fullText).toContain('Weiss');
+    expect(fullText).toContain('Azul Stance');
+    expect(fullText).toContain('Rosso Stance');
+    expect(fullText).toContain('Immaculate End');
   });
 });

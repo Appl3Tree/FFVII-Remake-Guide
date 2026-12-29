@@ -273,6 +273,7 @@ export function BranchesAndJobsView({
         job.branch ?? '',
         job.hardModeManuscript ?? '',
         job.notes ?? '',
+        (job.routeSteps ?? []).join(' '),
       ]
         .join(' ')
         .toLowerCase();
@@ -1213,6 +1214,25 @@ export function BranchesAndJobsView({
                 <em>Secrets of the Ninja Vol. I–VII</em> + Sonon’s{' '}
                 <em>Secrets of the Staff Vol. I–VII</em>; note Shinra Middle Manager drops Vol. II
                 while Johnny drops Vol. III).
+              </p>
+            </div>
+
+            <div className="mako-callout-teal space-y-1 p-3 text-xs text-[var(--text-primary)]">
+              <p className="font-bold text-[var(--accent-mako-strong)]">
+                Proven Grandmaster Rush Deck (Hard Mode HQ-Only)
+              </p>
+              <p className="leading-relaxed">
+                Equip <span className="font-bold">Grandmaster Board</span> (or{' '}
+                <span className="font-bold">Assassin Board III</span> from DLC Ch. 1 Ward 2) with{' '}
+                <span className="font-bold">Grenadier Barracks</span>,{' '}
+                <span className="font-bold">Shock Trooper</span>,{' '}
+                <span className="font-bold">Guard Dog</span>, and cheap triangle counters. Drop{' '}
+                <span className="font-bold">Grenadier Barracks</span> in one lane, send a{' '}
+                <span className="font-bold">Shock Trooper</span> down the opposite side to draw the
+                outpost, deploy a <span className="font-bold">Guard Dog</span> as far forward in the
+                center lane as possible to charge straight into the enemy HQ, then chain Shock
+                Troopers + Guard Dogs and cast <span className="font-bold">Thunder</span> directly
+                onto the HQ!
               </p>
             </div>
 

@@ -80,6 +80,33 @@ export interface ChapterMeta {
   summary: string;
 }
 
+export interface WalkthroughRouteGuide {
+  id: string;
+  title: string;
+  badge: string;
+  summary?: string;
+  steps: string[];
+  note?: string;
+}
+
+export interface BossLoadoutPartyMember {
+  character: string;
+  weapon: string;
+  armor: string;
+  accessory: string;
+  materia: string;
+}
+
+export interface BossLoadoutGuide {
+  id: string;
+  bossName: string;
+  spoilerSafeBossName?: string;
+  contextLabel: string;
+  partyEquipment: BossLoadoutPartyMember[];
+  tacticalLoop: string[];
+  note?: string;
+}
+
 export interface WalkthroughStep {
   id: string; // step-01..step-28
   chapter: number; // 1..20
@@ -91,6 +118,8 @@ export interface WalkthroughStep {
   scopes: GuideScopeTag[];
   summary: string;
   objectives: string[];
+  routeGuides?: WalkthroughRouteGuide[];
+  bossLoadouts?: BossLoadoutGuide[];
   hardModeTip?: string;
   warningBanner?: string;
   linkedJobIds?: string[];
@@ -119,6 +148,7 @@ export interface OddJobEntry {
   reward: string;
   hardModeManuscript?: string;
   notes?: string;
+  routeSteps?: string[];
 }
 
 export interface BridalDressEntry {
@@ -211,6 +241,7 @@ export interface CombatBoutEntry {
   reward: string;
   trophyNote?: string;
   intergradeOnly?: boolean;
+  loadoutGuide?: BossLoadoutGuide;
 }
 
 export type EnemyIntelCategory =

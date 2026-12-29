@@ -1216,7 +1216,7 @@ export const ENEMY_INTEL_BESTIARY: EnemyIntelEntry[] = [
     name: 'Eligor',
     category: 'Bosses, VR & Finale',
     chapters: 'Ch. 11 (Train Graveyard Switchyard final boss)',
-    weaknessesAndAffinities: 'Unreadable (Undead) — Weak to Ice; weak to Wind while flying; lesser resistance to physical; damaged by curatives.',
+    weaknessesAndAffinities: 'Unreadable — Weak to Ice; weak to Wind while flying; lesser resistance to physical; NOT undead (reflected curative spells heal it — strip Hard Mode party Reflect with Breach or heal via Prayer/Chakra).',
     statusImmunities: 'Immune to Silence, Sleep, and Slow — Stop WORKS!',
     staggerMechanics: 'Wind magic while airborne rapidly fills stagger; in the final phase, cripple its wheels to enable stagger. CRITICAL STEAL: Equip Steal Materia and steal Aerith’s Bladed Staff BEFORE finishing it!',
     dropsAndSteal: 'Drop: Echo Mist (Hard Mode: Way of the Fist Vol. VIII) / Steal: Bladed Staff (ONLY source of Aerith’s Bladed Staff!)',

@@ -1613,6 +1613,45 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
     rounds: 'R1 Shiva | R2 Fat Chocobo (Tonberries) | R3 Leviathan | R4 Bahamut (summons Ifrit at 50% HP) | R5 Pride and Joy Prototype (weak to Lightning)',
     reward: 'Götterdämmerung x1',
     trophyNote: 'Unlocks Ultimate Weapon (Gold). Clearing Top Secrets before Hard Mode makes Ch. 1–18 dramatically smoother.',
+    loadoutGuide: {
+      id: 'loadout-top-secrets',
+      bossName: 'Top Secrets — Pride and Joy Prototype (5-Round Gauntlet)',
+      spoilerSafeBossName: 'Top Secrets — Endgame VR Gauntlet (5 Rounds)',
+      contextLabel: 'Ch. 17 Hard Sim ★7',
+      partyEquipment: [
+        {
+          character: 'Cloud',
+          weapon: 'Buster Sword',
+          armor: 'Chain Bangle',
+          accessory: 'Champion Belt',
+          materia:
+            'Elemental + Fire (Armor — absorbs Ifrit & Pride and Joy fire!), Healing, Prayer, Steadfast Block, Revival, Barrier, Lightning, Bahamut',
+        },
+        {
+          character: 'Tifa',
+          weapon: 'Leather Gloves',
+          armor: 'Supreme Bracer',
+          accessory: 'Transference Module',
+          materia:
+            'Skill Master, HP Up, Lightning, Deadly Dodge, Revival, Prayer, Healing, Leviathan',
+        },
+        {
+          character: 'Barret',
+          weapon: 'Big Bertha',
+          armor: 'Cog Bangle',
+          accessory: 'Healing Carcanet',
+          materia: 'Magnify + Healing, Barrier, Lightning, HP Up',
+        },
+      ],
+      tacticalLoop: [
+        'Round 1 — Shiva: Pressure with Fire magic and clear Frost Familiars immediately before Diamond Dust; conserve MP with Prayer/Chakra once staggered.',
+        'Round 2 — Fat Chocobo: Build stagger quickly with Tifa’s Unbridled Strength / True Strike and instantly wipe summoned Plush Tonberries before Chef’s Knife (keep Assess ready if you still need rare Cactuar #103).',
+        'Round 3 — Leviathan: Keep Magnify + Healing and Barrier active; pelt with Lightning and Barret’s ranged skills whenever it flies, and stagger during Aquatic Focus to cancel Tidal Wave.',
+        'Round 4 — Bahamut + Ifrit: Maxed Elemental + Fire on Cloud’s armor turns Ifrit’s attacks into free HP healing! Unload heavy burst during Bahamut’s countdowns to pressure/finish before Megaflare #2 (keep Manawall / Weapon Lv. 6 Reprieve up if a Megaflare lands).',
+        'Round 5 — Pride and Joy Prototype: Circle directly behind it to stay clear of Beam Cannon and grabs, shred its legs with Lightning to topple and stagger it, and immediately focus its arm if it grabs a teammate.',
+      ],
+      note: 'Bring Weapon Lv. 6 Reprieve where unlocked and maxed Elemental (Lv. 3) linked to Fire on Armor so Round 4 Ifrit and Round 5 fire puddles heal rather than drain MP.',
+    },
   },
 
   // Shinra Combat Simulator — Intergrade-Only Secret Superboss (sim-26)
@@ -1630,6 +1669,45 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
     trophyNote:
       'Unlocks Corrupter of the Immaculate (Silver) and Base Enemy Intel #115. Tip: despite the tooltip warning, Götterdämmerung still grants roughly half a starting Limit gauge and accelerated Limit buildup here.',
     intergradeOnly: true,
+    loadoutGuide: {
+      id: 'loadout-weiss',
+      bossName: 'Weiss the Immaculate (3-Phase Superboss)',
+      spoilerSafeBossName: 'Post-INTERmission Simulator Superboss (3 Phases)',
+      contextLabel: 'Ch. 17 Intergrade Hard Sim ★7',
+      partyEquipment: [
+        {
+          character: 'Cloud',
+          weapon: 'Twin Stinger or Hardedge',
+          armor: 'Chain Bangle',
+          accessory: 'Healing Carcanet or Götterdämmerung',
+          materia:
+            'Magnify + Time (Haste), Healing, First Strike, Barrier, Lightning, Ice, MP Up ×2, Revival, Leviathan',
+        },
+        {
+          character: 'Tifa',
+          weapon: 'Sonic Strikers',
+          armor: 'Cog Bangle',
+          accessory: 'Champion Belt',
+          materia:
+            'Parry (MANDATORY!), Elemental + Fire, HP Up ×2, Time, MP Up, Healing, Revival, Chocobo & Moogle',
+        },
+        {
+          character: 'Aerith',
+          weapon: 'Reinforced Staff (or Mythril Rod)',
+          armor: 'Rune Armlet',
+          accessory: 'Circlet',
+          materia:
+            'Lightning, Ice, MP Up ×2, HP Up, Revival, Magic Up ×2, Healing, Bahamut',
+        },
+      ],
+      tacticalLoop: [
+        'Phase 1 — Dual Katanas (Dodge → Parry Stagger Race): Control Tifa exclusively (Weiss locks onto whoever you control). Open with Cloud’s Magnify + Haste and keep Barrier active on Tifa via R2. Slide with Parry (R1+○) to evade Stab (dodge toward him to vault over), Crosswise Cleave (dodge sideways), and Evisceration (dodge straight back) → Weiss turns Pressured → land 3–4× □ + Focused Strike. Stack Unbridled Strength ×2 and bank 2 ATB on all three heroes BEFORE staggering!',
+        'Phase 1 Stagger Burst (50%+ HP Delete): You must stagger before Phase Shift (otherwise restart). Immediately fire Tifa’s True Strike ×2 → Rise and Fall (△) → Whirling Uppercuts to rocket the multiplier to 250–300% while issuing 4× Thundaga from Cloud/Aerith (plus Ascension if Götterdämmerung filled Cloud’s Limit).',
+        'Phase 2 — Azul Stance (Two-Handed Gun · Magic Only + Bahamut): Weiss becomes immune to physical hits and fires Dehabilitation Silence puddles + Rejuvenation (drains his stagger bar). Drop Lustrous Shield (blocks projectiles) and Arcane Ward with Aerith, summon Bahamut for Megaflare burst, kite Weiss away from the ward with Tifa’s Parry-slide (building ATB from behind), and spam double Thundaga / Firaga from the ward to disrupt and finish him before Phase 3!',
+        'Phase 3 — Rosso Stance (Dual Sabers · Healing & Immaculate End Race): If reached, Weiss shifts and casts Immaculate End (9,999 party-wide wipe — survivable only with Manawall/Barrier at >8,000 HP, Weapon Lv. 6 Reprieve, Revival Earrings, or Carbuncle’s Ruby Rebirth), then becomes immune to magic and siphons HP on melee hits (Decimation, Extermination, Crimson Whirl). Burn every Limit Break (Ascension / Dolphin Flurry) and punish every dodge immediately before he heals and chains another Immaculate End!',
+      ],
+      note: 'Despite the in-game tooltip, Götterdämmerung still starts its wearer at ~50% Limit gauge and accelerates Limit gain during this fight.',
+    },
   },
 
   // Episode INTERmission — 3 Ch. 2 Shinra Combat Simulator Bouts (sim-27..sim-29)

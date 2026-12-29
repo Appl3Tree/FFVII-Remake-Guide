@@ -374,6 +374,57 @@ async function main() {
         cleanSpoilerText(step.objectives[i], true),
       );
     }
+    for (const guide of step.routeGuides ?? []) {
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].routeGuides[${guide.id}].title`,
+        cleanSpoilerText(guide.title, true),
+      );
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].routeGuides[${guide.id}].summary`,
+        cleanSpoilerText(guide.summary ?? '', true),
+      );
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].routeGuides[${guide.id}].note`,
+        cleanSpoilerText(guide.note ?? '', true),
+      );
+      for (let i = 0; i < guide.steps.length; i += 1) {
+        assertNoSpoilers(
+          `CAMPAIGN_WALKTHROUGH[${step.id}].routeGuides[${guide.id}].steps[${i}]`,
+          cleanSpoilerText(guide.steps[i], true),
+        );
+      }
+    }
+    for (const loadout of step.bossLoadouts ?? []) {
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].bossLoadouts[${loadout.id}].bossName`,
+        safeTitle(loadout.bossName, loadout.spoilerSafeBossName, true),
+      );
+      for (const m of loadout.partyEquipment) {
+        assertNoSpoilers(
+          `CAMPAIGN_WALKTHROUGH[${step.id}].bossLoadouts[${loadout.id}].${m.character}.materia`,
+          cleanSpoilerText(m.materia, true),
+        );
+      }
+      for (let i = 0; i < loadout.tacticalLoop.length; i += 1) {
+        assertNoSpoilers(
+          `CAMPAIGN_WALKTHROUGH[${step.id}].bossLoadouts[${loadout.id}].tacticalLoop[${i}]`,
+          cleanSpoilerText(loadout.tacticalLoop[i], true),
+        );
+      }
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].bossLoadouts[${loadout.id}].note`,
+        cleanSpoilerText(loadout.note ?? '', true),
+      );
+    }
+  }
+
+  for (const job of ODD_JOBS) {
+    for (let i = 0; i < (job.routeSteps ?? []).length; i += 1) {
+      assertNoSpoilers(
+        `ODD_JOBS[${job.id}].routeSteps[${i}]`,
+        cleanSpoilerText(job.routeSteps[i], true),
+      );
+    }
   }
 
   for (const bout of COMBAT_BOUTS) {
@@ -384,6 +435,29 @@ async function main() {
       `COMBAT_BOUTS[${bout.id}].trophyNote`,
       cleanSpoilerText(bout.trophyNote ?? '', true),
     );
+    if (bout.loadoutGuide) {
+      const loadout = bout.loadoutGuide;
+      assertNoSpoilers(
+        `COMBAT_BOUTS[${bout.id}].loadoutGuide.bossName`,
+        safeTitle(loadout.bossName, loadout.spoilerSafeBossName, true),
+      );
+      for (const m of loadout.partyEquipment) {
+        assertNoSpoilers(
+          `COMBAT_BOUTS[${bout.id}].loadoutGuide.${m.character}.materia`,
+          cleanSpoilerText(m.materia, true),
+        );
+      }
+      for (let i = 0; i < loadout.tacticalLoop.length; i += 1) {
+        assertNoSpoilers(
+          `COMBAT_BOUTS[${bout.id}].loadoutGuide.tacticalLoop[${i}]`,
+          cleanSpoilerText(loadout.tacticalLoop[i], true),
+        );
+      }
+      assertNoSpoilers(
+        `COMBAT_BOUTS[${bout.id}].loadoutGuide.note`,
+        cleanSpoilerText(loadout.note ?? '', true),
+      );
+    }
   }
 
   for (const enemy of ENEMY_INTEL_BESTIARY) {

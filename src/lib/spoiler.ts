@@ -1,3 +1,5 @@
+import type { BossLoadoutGuide } from '../types/guide';
+
 // Final Fantasy VII Remake Intergrade spoiler redaction rules.
 // Protects late-game fate entities, Chapter 17–18 boss reveals, post-credits mystery
 // reveals, Top Secrets superboss names, and Episode INTERmission boss/companion outcomes
@@ -37,6 +39,8 @@ const SPOILER_REPLACEMENTS: readonly [RegExp, string][] = [
   [/(?:\bThe\s+)?\bCrimson\s+Mare\b/gi, 'INTERmission Ch. 2 Mech Boss'],
   [/\b(?:the\s+)?Mare\b/gi, 'the Mech Boss'],
   [/\bScarlet\b(?!['’]s\s+Theme)/gi, 'INTERmission Ch. 2 Antagonist'],
+  [/\bAzul\s+Stance\b/gi, 'Phase 2 Gun Stance'],
+  [/\bRosso\s+Stance\b/gi, 'Phase 3 Twinblade Stance'],
   [/\b(?:Azul|Rosso)\b/gi, 'Phase Stance'],
   [/\bNero['’]s\b/gi, "INTERmission Final Boss's"],
   [/\bNero\b/gi, 'INTERmission Final Boss'],
@@ -78,6 +82,19 @@ export function safeTitle(
 ): string {
   if (!spoilerSafe) return realTitle;
   return spoilerSafeTitle ? redactSpoilers(spoilerSafeTitle, true) : redactSpoilers(realTitle, true);
+}
+
+export function formatLoadoutSearchText(loadout: BossLoadoutGuide, spoilerSafe: boolean): string {
+  const safeBossName = safeTitle(loadout.bossName, loadout.spoilerSafeBossName, spoilerSafe);
+  const details = [
+    loadout.contextLabel,
+    ...loadout.partyEquipment.map(
+      (m) => `${m.character} ${m.weapon} ${m.armor} ${m.accessory} ${m.materia}`,
+    ),
+    ...loadout.tacticalLoop,
+    loadout.note ?? '',
+  ].join(' ');
+  return `${safeBossName} ${cleanSpoilerText(details, spoilerSafe)}`;
 }
 
 export function prefersReducedMotion(): boolean {
