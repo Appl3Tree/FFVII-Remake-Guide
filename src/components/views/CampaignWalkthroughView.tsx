@@ -1,25 +1,16 @@
 import { memo, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   AlertTriangle,
-  Award,
   Bookmark,
-  BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Compass,
   Disc3,
   EyeOff,
   FileText,
-  Flame,
-  GitBranch,
   Heart,
   ShieldAlert,
-  Skull,
-  Sparkles,
-  Swords,
-  Trophy,
 } from 'lucide-react';
 import {
   BRIDAL_DRESSES,
@@ -63,6 +54,16 @@ import type {
   WeaponEntry,
 } from '../../types/guide';
 import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
+import {
+  AssessReticleIcon,
+  BridalRibbonIcon,
+  BusterSwordIcon,
+  ChadleyPrismIcon,
+  MateriaOrbIcon,
+  MidgarReactorIcon,
+  PlayLogTrophyIcon,
+  WeaponRackIcon,
+} from '../ui/GameIcons';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
 import { MateriaSocketStrip } from '../ui/MateriaSocketStrip';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
@@ -459,10 +460,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
               accentBadgeClass="mako-badge-cyan"
               alertLabel="Exact Route"
               icon={
-                <Compass
-                  className="h-4 w-4 shrink-0 text-[var(--accent-cyan-strong)]"
-                  aria-hidden="true"
-                />
+                <MidgarReactorIcon className="h-4 w-4 shrink-0 text-[var(--accent-cyan-strong)]" />
               }
               renderBody={() =>
                 routeGuides.map((guide) => (
@@ -505,10 +503,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
               accentBadgeClass="mako-badge-amber"
               alertLabel="Mutually Exclusive"
               icon={
-                <GitBranch
-                  className="h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]"
-                  aria-hidden="true"
-                />
+                <BridalRibbonIcon className="h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]" />
               }
               renderBody={() => (
                 <div className="grid gap-3 md:grid-cols-2">
@@ -562,10 +557,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
               }
               alertLabel={enemyHasCriticalSteal ? 'Critical Steal' : undefined}
               icon={
-                <Skull
-                  className="h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]"
-                  aria-hidden="true"
-                />
+                <AssessReticleIcon className="h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]" />
               }
               renderBody={() =>
                 enemies.map((enemy) => {
@@ -605,10 +597,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
               countLabel={`${jobsDone}/${jobs.length} Complete`}
               accentBadgeClass={jobsDone === jobs.length ? 'mako-badge-teal' : 'mako-badge-amber'}
               icon={
-                <GitBranch
-                  className="h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]"
-                  aria-hidden="true"
-                />
+                <BridalRibbonIcon className="h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]" />
               }
               renderBody={() =>
                 jobs.map((job) => {
@@ -642,10 +631,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                 dressesDone === dresses.length ? 'mako-badge-teal' : 'mako-badge-violet'
               }
               icon={
-                <Sparkles
-                  className="h-4 w-4 shrink-0 text-[var(--accent-violet-strong)]"
-                  aria-hidden="true"
-                />
+                <BridalRibbonIcon className="h-4 w-4 shrink-0 text-[var(--accent-violet-strong)]" />
               }
               renderBody={() =>
                 dresses.map((dress) => {
@@ -799,12 +785,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
               accentBadgeClass={
                 fortCondorDone === fortCondor.length ? 'mako-badge-teal' : 'mako-badge-violet'
               }
-              icon={
-                <Swords
-                  className="h-4 w-4 shrink-0 text-[var(--accent-violet-strong)]"
-                  aria-hidden="true"
-                />
-              }
+              icon={<MateriaOrbIcon tone="complete" className="h-4 w-4 shrink-0" />}
               renderBody={() =>
                 fortCondor.map((fc) => {
                   const checked = Boolean(checkedMap[fc.id]);
@@ -905,10 +886,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                 intelsDone === intels.length ? 'mako-badge-teal' : 'mako-badge-cyan'
               }
               icon={
-                <Sparkles
-                  className="h-4 w-4 shrink-0 text-[var(--accent-mako-strong)]"
-                  aria-hidden="true"
-                />
+                <ChadleyPrismIcon className="h-4 w-4 shrink-0 text-[var(--accent-mako-strong)]" />
               }
               renderBody={() =>
                 intels.map((intel) => {
@@ -945,12 +923,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
               accentBadgeClass={
                 msBooksDone === msBooksTotal ? 'mako-badge-teal' : 'mako-badge-amber'
               }
-              icon={
-                <BookOpen
-                  className="h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]"
-                  aria-hidden="true"
-                />
-              }
+              icon={<MateriaOrbIcon tone="command" className="h-4 w-4 shrink-0" />}
               renderBody={() =>
                 manuscripts.map((ms) => {
                   const checked = Boolean(checkedMap[ms.id]);
@@ -981,10 +954,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
               countLabel={`${simsDone}/${sims.length} Cleared`}
               accentBadgeClass={simsDone === sims.length ? 'mako-badge-teal' : 'mako-badge-cyan'}
               icon={
-                <Flame
-                  className="h-4 w-4 shrink-0 text-[var(--accent-cyan-strong)]"
-                  aria-hidden="true"
-                />
+                <ChadleyPrismIcon className="h-4 w-4 shrink-0 text-[var(--accent-cyan-strong)]" />
               }
               renderBody={() =>
                 sims.map((bout) => {
@@ -1031,10 +1001,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
               }
               alertLabel={weaponHasStealWarning ? 'Steal Required' : undefined}
               icon={
-                <Swords
-                  className="h-4 w-4 shrink-0 text-[var(--accent-mako-strong)]"
-                  aria-hidden="true"
-                />
+                <WeaponRackIcon className="h-4 w-4 shrink-0 text-[var(--accent-mako-strong)]" />
               }
               renderBody={() =>
                 weapons.map((wpn) => {
@@ -1115,10 +1082,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                 achDone === achievements.length ? 'mako-badge-teal' : 'mako-badge-amber'
               }
               icon={
-                <Award
-                  className="h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]"
-                  aria-hidden="true"
-                />
+                <PlayLogTrophyIcon className="h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]" />
               }
               renderBody={() =>
                 achievements.map((ach) => {
@@ -1392,7 +1356,7 @@ export function CampaignWalkthroughView({
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div className="min-w-0 space-y-2">
             <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
-              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              <BusterSwordIcon className="h-4 w-4" />
               <span>Sector 1 · Story &amp; Hard Mode Route</span>
             </p>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -1556,7 +1520,7 @@ export function CampaignWalkthroughView({
         </div>
       ) : (
         <div className="mako-plate flex flex-col items-center justify-center gap-3 p-8 text-center">
-          <Trophy className="h-8 w-8 text-[var(--accent-mako-strong)]" aria-hidden="true" />
+          <PlayLogTrophyIcon className="h-8 w-8 text-[var(--accent-mako-strong)]" />
           <div className="space-y-1">
             <p className="font-hud text-lg font-bold uppercase tracking-wider text-[var(--text-primary)]">
               No Visible Steps in {chapterMeta.displayNumber}

@@ -21,28 +21,74 @@
   --bg-inset: #dde7f0;
   --scrim: rgba(7, 16, 34, 0.66);
 
-  /* Shinra Lab Brushed Titanium window & masthead gradients */
-  --bg-window-grad: linear-gradient(155deg, #ffffff 0%, #f5f9fc 65%, #e8f0f7 100%);
-  --bg-hero-grad: linear-gradient(150deg, #ffffff 0%, #eff5fb 62%, #e1ecf6 100%);
-  --bg-masthead-grad: linear-gradient(180deg, #fbfdff 0%, #eaf1f8 100%);
-  --bg-ground-grid: rgba(29, 67, 122, 0.055);
+  /* Shinra Blueprint Porcelain-Slate Menu Chrome (Light Mode) */
+  --bg-window-grad: linear-gradient(160deg, #ffffff 0%, #f1f6fc 54%, #e2edf8 100%);
+  --bg-hero-grad: linear-gradient(152deg, #ffffff 0%, #eaf3fc 52%, #d8e7f6 100%);
+  --bg-masthead-grad: linear-gradient(180deg, #fcfdff 0%, #e7f0fa 100%);
+  --bg-nav-grad: linear-gradient(180deg, #edf4fb 0%, #dfeaf6 100%);
+  --bg-menu-active: linear-gradient(90deg, #cfe9f7 0%, #d8f4ec 58%, #e6f2fc 100%);
+  --bg-menu-hover: linear-gradient(90deg, #e1eefb 0%, #ebf4fc 100%);
+  --bg-ground-grid: rgba(23, 58, 112, 0.06);
   --bg-ground-glow-a: rgba(0, 110, 84, 0.09);
-  --bg-ground-glow-b: rgba(12, 92, 168, 0.09);
+  --bg-ground-glow-b: rgba(12, 92, 168, 0.11);
 
-  --text-primary: #0a1628;
-  --text-secondary: #1f3652;
-  --text-muted: #3b5370;
+  --text-primary: #091529;
+  --text-secondary: #1d3554;
+  --text-muted: #395370;
 
-  --border-subtle: #a4b8cc;
-  --border-steel: #5c7794; /* >= 4.1:1 non-text contrast */
-  --border-silver: #1d437a; /* Classic FFVII Cobalt-Steel bevel edge in Light */
+  --border-subtle: #9cb4cc;
+  --border-steel: #3f608a; /* Crisp cobalt-steel outer bevel in Light */
+  --border-silver: #1b3f78; /* Classic FFVII Cobalt-Steel bevel edge in Light */
   --border-mako: #006e54;
-  --border-control: #4b6582; /* >= 4.8:1 non-text contrast */
-  --frame-silver-inner: rgba(29, 67, 122, 0.16);
-  --mako-glow: rgba(0, 110, 84, 0.22);
-  --mako-glow-strong: rgba(0, 110, 84, 0.32);
+  --border-control: #436185; /* >= 4.8:1 non-text contrast */
+  --frame-silver-inner: rgba(27, 63, 120, 0.18);
+  --frame-mako-inner: rgba(0, 110, 84, 0.24);
+  --frame-bevel-top: rgba(255, 255, 255, 0.92);
+  --mako-glow: rgba(0, 110, 84, 0.24);
+  --mako-glow-strong: rgba(0, 110, 84, 0.36);
   --badge-sheen: rgba(255, 255, 255, 0.65);
   --orb-socket-ring: #29415e;
+
+  /* Classic FFVII Pointing-Glove Cursor Tokens (Light Mode) */
+  --cursor-fill: #ffffff;
+  --cursor-outline: #0d254d;
+  --cursor-shade: #8ea9c9;
+  --cursor-cuff: #006e54;
+
+  /* Theme-Aware Main-Menu Mako Meteor Emblem Tokens (Light Mode) */
+  --emblem-plate-start: #ffffff;
+  --emblem-plate-end: #dceaf7;
+  --emblem-tail-deep: #13407d;
+  --emblem-tail-cyan: #0e74b8;
+  --emblem-tail-mako: #008c6a;
+  --emblem-core-mako: #00b889;
+  --emblem-core-white: #ebfff9;
+  --emblem-core-ring: #0f3a6e;
+  --emblem-ring: #1d4c85;
+  --emblem-ring-subtle: rgba(29, 76, 133, 0.34);
+
+  /* Canonical 5 Materia Orb Gradients (Light Mode) */
+  --materia-magic-hi: #c6ffef;
+  --materia-magic-mid: #009c74;
+  --materia-magic-deep: #034d3a;
+  --materia-command-hi: #fef9c3;
+  --materia-command-mid: #d49600;
+  --materia-command-deep: #784700;
+  --materia-complete-hi: #f3e8ff;
+  --materia-complete-mid: #7e3ff2;
+  --materia-complete-deep: #431887;
+  --materia-summon-hi: #ffe4e6;
+  --materia-summon-mid: #dc264c;
+  --materia-summon-deep: #7f0d28;
+  --materia-support-hi: #e0f2fe;
+  --materia-support-mid: #0c78c8;
+  --materia-support-deep: #084070;
+
+  /* Main-Menu Title-Screen Wordmark Tokens (Light Mode) */
+  --title-ink: #07152e;
+  --title-numeral: #006b52;
+  --title-sub: #0b4a8a;
+  --title-halo: rgba(255, 255, 255, 0.92);
 
   /* Mako Reactor Teal / Green Magick Materia */
   --accent-mako: #006e54;
@@ -92,28 +138,74 @@
   --bg-inset: #050a16;
   --scrim: rgba(2, 5, 13, 0.84);
 
-  /* Classic FFVII Silver-Framed Deep-Cobalt Menu Window Gradient */
-  --bg-window-grad: linear-gradient(155deg, #0b1938 0%, #070d1c 65%, #050811 100%);
-  --bg-hero-grad: linear-gradient(155deg, #10244e 0%, #081228 58%, #050811 100%);
-  --bg-masthead-grad: linear-gradient(180deg, #0d1e42 0%, #060c1b 100%);
-  --bg-ground-grid: rgba(56, 189, 248, 0.048);
-  --bg-ground-glow-a: rgba(0, 229, 168, 0.09);
-  --bg-ground-glow-b: rgba(30, 88, 196, 0.16);
+  /* Classic FFVII Royal-Navy-to-Deep-Cobalt Menu Window Gradient (Dark Mode) */
+  --bg-window-grad: linear-gradient(162deg, #0f275c 0%, #09173a 48%, #040918 100%);
+  --bg-hero-grad: linear-gradient(154deg, #133172 0%, #09183c 50%, #030816 100%);
+  --bg-masthead-grad: linear-gradient(180deg, #122d68 0%, #071330 100%);
+  --bg-nav-grad: linear-gradient(180deg, #0c2150 0%, #061028 100%);
+  --bg-menu-active: linear-gradient(90deg, rgba(0, 229, 168, 0.22) 0%, rgba(56, 189, 248, 0.18) 65%, rgba(15, 39, 92, 0.4) 100%);
+  --bg-menu-hover: linear-gradient(90deg, rgba(56, 189, 248, 0.14) 0%, rgba(19, 49, 114, 0.45) 100%);
+  --bg-ground-grid: rgba(56, 189, 248, 0.052);
+  --bg-ground-glow-a: rgba(0, 229, 168, 0.11);
+  --bg-ground-glow-b: rgba(28, 92, 214, 0.22);
 
   --text-primary: #eef6ff;
-  --text-secondary: #bfd3ea;
-  --text-muted: #8ea9c9;
+  --text-secondary: #c2d7ef;
+  --text-muted: #93afd0;
 
-  --border-subtle: #243b61;
-  --border-steel: #4f6b94; /* >= 3.68:1 non-text contrast */
-  --border-silver: #94b4d8; /* Classic FFVII brushed silver outer frame highlight */
+  --border-subtle: #264373;
+  --border-steel: #5878a8; /* >= 3.8:1 non-text contrast */
+  --border-silver: #b3cce8; /* Classic FFVII brushed silver-steel outer frame bevel */
   --border-mako: #00e5a8;
-  --border-control: #6585ad; /* >= 4.38:1 non-text contrast */
-  --frame-silver-inner: rgba(148, 180, 216, 0.24);
-  --mako-glow: rgba(0, 229, 168, 0.3);
-  --mako-glow-strong: rgba(0, 229, 168, 0.5);
-  --badge-sheen: rgba(255, 255, 255, 0.14);
+  --border-control: #6e90bd; /* >= 4.5:1 non-text contrast */
+  --frame-silver-inner: rgba(179, 204, 232, 0.34);
+  --frame-mako-inner: rgba(0, 229, 168, 0.26);
+  --frame-bevel-top: rgba(226, 241, 255, 0.24);
+  --mako-glow: rgba(0, 229, 168, 0.32);
+  --mako-glow-strong: rgba(0, 229, 168, 0.56);
+  --badge-sheen: rgba(255, 255, 255, 0.16);
   --orb-socket-ring: #030711;
+
+  /* Classic FFVII Pointing-Glove Cursor Tokens (Dark Mode) */
+  --cursor-fill: #f8fbff;
+  --cursor-outline: #050d22;
+  --cursor-shade: #8ea9c9;
+  --cursor-cuff: #00e5a8;
+
+  /* Theme-Aware Main-Menu Mako Meteor Emblem Tokens (Dark Mode) */
+  --emblem-plate-start: #122d68;
+  --emblem-plate-end: #050b1c;
+  --emblem-tail-deep: #0b4a8a;
+  --emblem-tail-cyan: #22b8f5;
+  --emblem-tail-mako: #00e5a8;
+  --emblem-core-mako: #5efcd0;
+  --emblem-core-white: #f2fffb;
+  --emblem-core-ring: #c6ffef;
+  --emblem-ring: #67d8ff;
+  --emblem-ring-subtle: rgba(148, 198, 242, 0.38);
+
+  /* Canonical 5 Materia Orb Gradients (Dark Mode) */
+  --materia-magic-hi: #c6ffef;
+  --materia-magic-mid: #00e5a8;
+  --materia-magic-deep: #046c50;
+  --materia-command-hi: #fef9c3;
+  --materia-command-mid: #facc15;
+  --materia-command-deep: #92400e;
+  --materia-complete-hi: #f3e8ff;
+  --materia-complete-mid: #c084fc;
+  --materia-complete-deep: #581c87;
+  --materia-summon-hi: #ffe4e6;
+  --materia-summon-mid: #fb7185;
+  --materia-summon-deep: #9f1239;
+  --materia-support-hi: #e0f2fe;
+  --materia-support-mid: #38bdf8;
+  --materia-support-deep: #075985;
+
+  /* Main-Menu Title-Screen Wordmark Tokens (Dark Mode) */
+  --title-ink: #f7fbff;
+  --title-numeral: #7effdc;
+  --title-sub: #7dd3fc;
+  --title-halo: rgba(3, 10, 26, 0.92);
 
   /* Mako Reactor Teal / Green Magick Materia (opaque soft fills preserve nested contrast) */
   --accent-mako: #00e5a8;
@@ -211,14 +303,23 @@
 }
 
 @layer components {
-  /* Persistent Shinra Midgar Masthead Chrome */
+  /* Persistent FFVII Cobalt-Steel Masthead Chrome */
   .mako-masthead {
     background-color: var(--bg-plate);
     background-image: var(--bg-masthead-grad);
-    border-bottom: 2px solid var(--border-steel);
+    border-bottom: 2px solid var(--border-silver);
     box-shadow:
-      inset 0 -1px 0 var(--frame-silver-inner),
-      0 6px 22px rgba(2, 6, 16, 0.24);
+      inset 0 1px 0 var(--frame-bevel-top),
+      inset 0 -1px 0 var(--frame-mako-inner),
+      0 8px 24px rgba(2, 8, 24, 0.32);
+  }
+
+  /* Desktop Sector Navigation Bar Chrome */
+  .mako-sector-nav-bar {
+    background-color: var(--bg-elevated);
+    background-image: var(--bg-nav-grad);
+    border-top: 1px solid var(--frame-silver-inner);
+    box-shadow: inset 0 1px 0 var(--frame-bevel-top);
   }
 
   /* Persistent Hub Return Link: Chamfered Shinra Tactical Plate */
@@ -260,18 +361,20 @@
     outline-offset: 2px;
   }
 
-  /* Classic FFVII Silver-Framed Deep-Cobalt Window + Shinra Steel Plate */
+  /* Classic FFVII Silver-Bevelled Royal-Cobalt Menu Box */
   .mako-plate {
     background-color: var(--bg-plate);
     background-image: var(--bg-window-grad);
-    border: 2px solid var(--border-steel);
-    border-radius: 2px;
+    border: 2px solid var(--border-silver);
+    border-radius: 3px;
     box-shadow:
+      inset 0 1px 0 var(--frame-bevel-top),
       inset 0 0 0 1px var(--frame-silver-inner),
-      0 4px 16px rgba(2, 6, 16, 0.22);
+      inset 0 0 18px -12px var(--frame-mako-inner),
+      0 6px 20px rgba(2, 8, 24, 0.28);
   }
 
-  /* Asymmetric Diagonal Chamfered Hero / Primary HUD Window (Top-Right + Bottom-Left Bevels) */
+  /* Asymmetric Diagonal Chamfered Hero / Primary FFVII Menu Window */
   .mako-hud-rule {
     position: relative;
     background-color: var(--bg-plate);
@@ -280,7 +383,7 @@
     background-image:
       linear-gradient(225deg, var(--border-silver) 0 15px, transparent 15.2px),
       linear-gradient(45deg, var(--border-silver) 0 15px, transparent 15.2px),
-      linear-gradient(90deg, var(--accent-mako) 0%, var(--accent-cyan) 42%, transparent 88%),
+      linear-gradient(90deg, var(--accent-mako) 0%, var(--accent-cyan) 48%, transparent 90%),
       var(--bg-hero-grad);
     background-position: top right, bottom left, top left, 0 0;
     background-size: 24px 24px, 24px 24px, 100% 2px, 100% 100%;
@@ -297,8 +400,67 @@
       0 calc(100% - 18px)
     );
     box-shadow:
+      inset 0 1px 0 var(--frame-bevel-top),
       inset 0 0 0 1px var(--frame-silver-inner),
-      inset 6px 0 22px -10px var(--mako-glow-strong);
+      inset 8px 0 26px -10px var(--mako-glow-strong);
+  }
+
+  /* ========================================================================
+     FFVII Remake Main-Menu Title-Screen Hero Lockup Typography & Framing
+     ======================================================================== */
+  .ff7-title-stage {
+    border-bottom: 1px solid var(--frame-silver-inner);
+    background-image:
+      radial-gradient(ellipse 68% 72% at 52% 40%, var(--mako-glow), transparent 72%);
+  }
+
+  .ff7-title-wordmark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: -0.65rem;
+    text-shadow: 0 2px 10px var(--title-halo);
+  }
+
+  .ff7-title-main {
+    font-family: Georgia, 'Times New Roman', Cambria, serif;
+    font-weight: 700;
+    font-size: clamp(1.38rem, 4.4vw, 3.05rem);
+    line-height: 1.06;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--title-ink);
+  }
+
+  .ff7-title-numeral {
+    color: var(--title-numeral);
+    letter-spacing: 0.06em;
+  }
+
+  .ff7-title-sub {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.55rem;
+    font-family: 'Chakra Petch', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(0.84rem, 1.65vw, 1.12rem);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--title-sub);
+  }
+
+  .ff7-title-sub::before,
+  .ff7-title-sub::after {
+    content: '';
+    display: block;
+    width: clamp(1.5rem, 6vw, 4.5rem);
+    height: 1.5px;
+    background-image: linear-gradient(90deg, transparent, var(--border-silver), var(--accent-mako));
+  }
+
+  .ff7-title-sub::after {
+    background-image: linear-gradient(270deg, transparent, var(--border-silver), var(--accent-mako));
   }
 
   /* Compact Chamfered Shinra KPI / Telemetry Card (12px Diagonal Corner Bevels) */
@@ -429,29 +591,106 @@
     box-shadow: inset 4px 0 12px -6px var(--mako-glow-strong);
   }
 
-  /* Sector-Plate Horizontal HUD Nav Tab */
+  /* Sector-Plate Horizontal HUD Nav Tab + FFVII Pointing-Glove Cursor */
   .mako-sector-tab {
+    position: relative;
     border-bottom: 3px solid transparent;
     border-top: 2px solid transparent;
     color: var(--text-secondary);
     font-family: 'Chakra Petch', system-ui, sans-serif;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.025em;
     text-transform: uppercase;
-    transition: color 120ms ease, border-color 120ms ease, background-color 120ms ease;
+    transition:
+      color 120ms ease,
+      border-color 120ms ease,
+      background-color 120ms ease,
+      box-shadow 120ms ease;
   }
 
-  .mako-sector-tab:hover {
+  .mako-menu-cursor {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 130ms ease, transform 130ms ease;
+  }
+
+  .mako-sector-tab .mako-menu-cursor {
+    position: absolute;
+    left: 0.125rem;
+    top: 50%;
+    transform: translate(-4px, -50%);
+    pointer-events: none;
+  }
+
+  .mako-sector-tab:hover,
+  .mako-sector-tab:focus-visible {
     color: var(--text-primary);
-    background-color: var(--bg-elevated);
+    background-image: var(--bg-menu-hover);
     border-bottom-color: var(--border-silver);
+  }
+
+  .mako-sector-tab:hover .mako-menu-cursor,
+  .mako-sector-tab:focus-visible .mako-menu-cursor,
+  .mako-sector-tab[aria-current='page'] .mako-menu-cursor {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+
+  .mako-menu-row:hover .mako-menu-cursor,
+  .mako-menu-row:focus-visible .mako-menu-cursor,
+  .mako-menu-row[aria-current='page'] .mako-menu-cursor {
+    opacity: 1;
+    transform: translateX(0);
   }
 
   .mako-sector-tab[aria-current='page'] {
     border-bottom-color: var(--accent-mako);
-    background-color: var(--accent-mako-soft);
+    background-image: var(--bg-menu-active);
     color: var(--accent-mako-strong);
     font-weight: 700;
-    box-shadow: inset 0 -6px 14px -8px var(--mako-glow-strong);
+    box-shadow:
+      inset 0 1px 0 var(--frame-mako-inner),
+      inset 0 -8px 16px -8px var(--mako-glow-strong);
+  }
+
+  .mako-menu-row {
+    position: relative;
+    transition:
+      border-color 120ms ease,
+      background-image 120ms ease,
+      box-shadow 120ms ease,
+      color 120ms ease;
+  }
+
+  .mako-menu-row:hover:not([aria-current='page']) {
+    background-image: var(--bg-menu-hover);
+    border-color: var(--accent-cyan);
+  }
+
+  .mako-menu-row[aria-current='page'] {
+    background-image: var(--bg-menu-active);
+    border-color: var(--accent-mako);
+    border-left: 4px solid var(--accent-mako);
+    color: var(--accent-mako-strong);
+    box-shadow:
+      inset 0 1px 0 var(--frame-mako-inner),
+      inset 6px 0 18px -8px var(--mako-glow-strong);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mako-menu-cursor {
+      transform: none;
+      transition: opacity 100ms ease;
+    }
+    .mako-sector-tab .mako-menu-cursor,
+    .mako-sector-tab:hover .mako-menu-cursor,
+    .mako-sector-tab:focus-visible .mako-menu-cursor,
+    .mako-sector-tab[aria-current='page'] .mako-menu-cursor {
+      transform: translateY(-50%);
+    }
   }
 
   /* ========================================================================

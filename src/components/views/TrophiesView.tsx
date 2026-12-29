@@ -2,14 +2,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowUpRight,
-  Award,
   CheckCircle2,
   ChevronDown,
   Layers,
   Monitor,
   RotateCcw,
   Search,
-  Trophy,
   X,
 } from 'lucide-react';
 import { getProgressSummary } from '../../data/progressIds';
@@ -24,6 +22,7 @@ import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import { foldSearch, tokenizeQuery } from '../../lib/textSearch';
 import type { AchievementEntry, ActiveView, GuidePlatform } from '../../types/guide';
 import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
+import { PlayLogTrophyIcon } from '../ui/GameIcons';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
@@ -212,8 +211,9 @@ export function TrophiesView({
       <section className="mako-plate mako-hud-rule space-y-4 p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-amber-strong)]">
-              Sector 6 · Completion Metrics &amp; Edition Intel
+            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-amber-strong)]">
+              <PlayLogTrophyIcon className="h-4 w-4" />
+              <span>Sector 6 · Completion Metrics &amp; Edition Intel</span>
             </p>
             <h1 className="mt-1 font-hud text-2xl font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-3xl">
               Trophies, Achievements &amp; Edition Differences
@@ -393,7 +393,7 @@ export function TrophiesView({
         <div className="mako-plate space-y-3 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="inline-flex items-center gap-2 font-hud text-xl font-bold uppercase tracking-wide text-[var(--text-primary)]">
-              <Trophy className="h-5 w-5 text-[var(--accent-amber-strong)]" aria-hidden="true" />
+              <PlayLogTrophyIcon className="h-5 w-5 text-[var(--accent-amber-strong)]" />
               <span>All 63 Trophies &amp; Achievements Checklist</span>
             </h2>
             <p role="status" className="font-mono text-xs text-[var(--text-muted)]">
@@ -669,7 +669,7 @@ export function TrophiesView({
       <section className="mako-plate space-y-4 p-4 sm:p-5">
         <div>
           <h2 className="inline-flex items-center gap-2 font-hud text-xl font-bold uppercase tracking-wide text-[var(--text-primary)]">
-            <Award className="h-5 w-5 text-[var(--accent-mako-strong)]" aria-hidden="true" />
+            <PlayLogTrophyIcon className="h-5 w-5 text-[var(--accent-mako-strong)]" />
             <span>Platform &amp; Edition Matrix</span>
           </h2>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">

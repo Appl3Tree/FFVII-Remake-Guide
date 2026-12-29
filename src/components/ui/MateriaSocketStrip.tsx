@@ -16,12 +16,36 @@ const ORB_GRADIENT_COLORS: Record<
   MateriaOrbTone,
   { hi: string; mid: string; deep: string }
 > = {
-  magic: { hi: '#b8ffea', mid: '#00e5a8', deep: '#046c50' },
-  command: { hi: '#fef3c7', mid: '#facc15', deep: '#92400e' },
-  support: { hi: '#e0f2fe', mid: '#38bdf8', deep: '#075985' },
-  complete: { hi: '#f3e8ff', mid: '#c084fc', deep: '#581c87' },
-  summon: { hi: '#ffe4e6', mid: '#fb7185', deep: '#9f1239' },
-  empty: { hi: '#334866', mid: '#172438', deep: '#070d18' },
+  magic: {
+    hi: 'var(--materia-magic-hi)',
+    mid: 'var(--materia-magic-mid)',
+    deep: 'var(--materia-magic-deep)',
+  },
+  command: {
+    hi: 'var(--materia-command-hi)',
+    mid: 'var(--materia-command-mid)',
+    deep: 'var(--materia-command-deep)',
+  },
+  support: {
+    hi: 'var(--materia-support-hi)',
+    mid: 'var(--materia-support-mid)',
+    deep: 'var(--materia-support-deep)',
+  },
+  complete: {
+    hi: 'var(--materia-complete-hi)',
+    mid: 'var(--materia-complete-mid)',
+    deep: 'var(--materia-complete-deep)',
+  },
+  summon: {
+    hi: 'var(--materia-summon-hi)',
+    mid: 'var(--materia-summon-mid)',
+    deep: 'var(--materia-summon-deep)',
+  },
+  empty: {
+    hi: 'var(--border-steel)',
+    mid: 'var(--bg-elevated)',
+    deep: 'var(--bg-inset)',
+  },
 };
 
 /**
@@ -53,7 +77,9 @@ export const MateriaSocketStrip = memo(function MateriaSocketStrip({
     cursor += 15;
   }
 
-  const totalWidth = Math.max(24, cursor - 6);
+  const lastSlot = slots[slots.length - 1];
+  const totalWidth = lastSlot ? lastSlot.cx + 9 : 18;
+  const tonesUsed = Array.from(new Set(slots.map((slot) => slot.tone)));
 
   return (
     <svg
@@ -66,7 +92,7 @@ export const MateriaSocketStrip = memo(function MateriaSocketStrip({
       className={`inline-block shrink-0 ${className}`}
     >
       <defs>
-        {(Object.keys(ORB_GRADIENT_COLORS) as MateriaOrbTone[]).map((tone) => {
+        {tonesUsed.map((tone) => {
           const colors = ORB_GRADIENT_COLORS[tone];
           return (
             <radialGradient key={tone} id={`${uid}-${tone}`} cx="35%" cy="30%" r="70%">
@@ -118,9 +144,12 @@ export const MateriaSocketStrip = memo(function MateriaSocketStrip({
             cy="9"
             r="4.6"
             fill={`url(#${uid}-${slot.tone})`}
-            stroke={slot.tone === 'empty' ? 'var(--border-subtle)' : 'rgba(255,255,255,0.28)'}
+            stroke={slot.tone === 'empty' ? 'var(--border-subtle)' : 'var(--orb-socket-ring)'}
             strokeWidth="0.6"
           />
+          {slot.tone !== 'empty' && (
+            <circle cx={slot.cx - 1.5} cy="7.3" r="1.2" fill="#ffffff" fillOpacity="0.82" />
+          )}
         </g>
       ))}
     </svg>

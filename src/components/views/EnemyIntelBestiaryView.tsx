@@ -22,6 +22,7 @@ import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import { foldSearch, tokenizeQuery } from '../../lib/textSearch';
 import type { EnemyIntelCategory, EnemyIntelEntry } from '../../types/guide';
 import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
+import { AssessReticleIcon, MateriaOrbIcon } from '../ui/GameIcons';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
@@ -233,8 +234,9 @@ export function EnemyIntelBestiaryView({
       <section className="mako-plate mako-hud-rule p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
-              Sector 4 · Tactical Combat Analysis
+            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
+              <AssessReticleIcon className="h-4 w-4" />
+              <span>Sector 4 · Tactical Combat Analysis</span>
             </p>
             <h1 className="mt-1 font-hud text-2xl font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-3xl">
               Enemy Intel Bestiary (115 Base + 48 INTERmission)
@@ -310,10 +312,7 @@ export function EnemyIntelBestiaryView({
         <details className="mako-plate group">
           <summary className="mako-touch flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left [&::-webkit-details-marker]:hidden">
             <span className="flex items-center gap-2.5">
-              <Sparkles
-                className="h-4 w-4 shrink-0 text-[var(--accent-cyan-strong)]"
-                aria-hidden="true"
-              />
+              <MateriaOrbIcon tone="command" className="h-4 w-4 shrink-0" />
               <span className="block">
                 <span className="block font-hud text-base font-bold uppercase tracking-wide text-[var(--text-primary)]">
                   4 Base Enemy Skills Tracker (Master of Mimicry)

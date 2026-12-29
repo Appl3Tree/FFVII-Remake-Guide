@@ -10,27 +10,31 @@ import {
 } from 'react';
 import {
   Archive,
-  Award,
-  BookOpen,
   Cloud,
-  Compass,
-  Disc3,
   Eye,
   EyeOff,
-  GitBranch,
   Menu,
   Moon,
   Search,
-  Shield,
-  Skull,
   Sun,
-  Swords,
   X,
 } from 'lucide-react';
 import { CHAPTER_META } from './data/chapterMeta';
 import { getProgressSummary } from './data/progressIds';
 import { useGuideProgress } from './hooks/useGuideProgress';
-import { MakoCrestSvg } from './components/svg/MakoCrestSvg';
+import { AtbStaggerGauge } from './components/ui/AtbStaggerGauge';
+import { MeteorCrestSvg } from './components/ui/GameEmblem';
+import {
+  AssessReticleIcon,
+  BridalRibbonIcon,
+  BusterSwordIcon,
+  ChadleyPrismIcon,
+  LinkedMateriaOrbsIcon,
+  MenuCursorIcon,
+  MidgarReactorIcon,
+  PlayLogTrophyIcon,
+  WeaponRackIcon,
+} from './components/ui/GameIcons';
 import { lockBodyScroll, ModalShell } from './components/ui/ModalShell';
 import { ModalErrorBoundary, ViewBoundary } from './components/ui/ViewBoundary';
 import type { NavigationRequest } from './components/ui/tabListNav';
@@ -84,48 +88,48 @@ const SECTOR_TABS: readonly {
   sectorCode: string;
   icon: ComponentType<{ className?: string }>;
 }[] = [
-  { id: 'hub', label: 'Command Hub', shortLabel: 'Hub', sectorCode: 'S0', icon: Compass },
+  { id: 'hub', label: 'Command Hub', shortLabel: 'Hub', sectorCode: 'S0', icon: MidgarReactorIcon },
   {
     id: 'walkthrough',
     label: 'Campaign Walkthrough',
     shortLabel: 'Walkthrough',
     sectorCode: 'S1',
-    icon: BookOpen,
+    icon: BusterSwordIcon,
   },
   {
     id: 'branches',
     label: 'Branches, Dresses & Jobs',
     shortLabel: 'Branches & Jobs',
     sectorCode: 'S2',
-    icon: GitBranch,
+    icon: BridalRibbonIcon,
   },
   {
     id: 'collectibles',
     label: 'Discs, Intel, Books & Sim',
     shortLabel: 'Collectibles & Sim',
     sectorCode: 'S3',
-    icon: Disc3,
+    icon: ChadleyPrismIcon,
   },
   {
     id: 'bestiary',
     label: 'Enemy Intel Bestiary',
     shortLabel: 'Enemy Intel',
     sectorCode: 'S4',
-    icon: Skull,
+    icon: AssessReticleIcon,
   },
   {
     id: 'arsenal',
     label: 'Gear, Materia & Shops',
     shortLabel: 'Gear & Shops',
     sectorCode: 'S5',
-    icon: Swords,
+    icon: WeaponRackIcon,
   },
   {
     id: 'trophies',
     label: 'Trophies & Editions',
     shortLabel: 'Trophies',
     sectorCode: 'S6',
-    icon: Award,
+    icon: PlayLogTrophyIcon,
   },
 ];
 
@@ -145,7 +149,7 @@ function ViewLoadingFallback({ label }: { label: string }) {
       aria-live="polite"
       className="mako-plate flex min-h-[240px] flex-col items-center justify-center gap-2 p-8 text-center"
     >
-      <MakoCrestSvg size={38} />
+      <MeteorCrestSvg size={42} />
       <p className="font-hud text-base font-bold uppercase tracking-wider text-[var(--text-primary)]">
         Loading {label}…
       </p>
@@ -531,7 +535,7 @@ export function App() {
                 onClick={() => navigateTo('hub')}
                 className="mako-touch inline-flex max-w-full items-center gap-2 text-left"
               >
-                <MakoCrestSvg size={32} className="shrink-0" />
+                <MeteorCrestSvg size={34} className="shrink-0" />
                 <span className="truncate sm:hidden">FF7R</span>
                 <span className="hidden truncate sm:inline xl:hidden">FFVII Remake</span>
                 <span className="hidden truncate xl:inline">
@@ -542,9 +546,20 @@ export function App() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
-            <span className="mako-badge-teal hidden rounded-[2px] px-2.5 py-1 font-mono text-xs font-bold lg:inline-flex">
-              {summary.overallPercent}% Play Log
-            </span>
+            <div className="mako-inset hidden items-center gap-2 px-2.5 py-1 lg:flex">
+              <div className="w-24">
+                <AtbStaggerGauge
+                  value={summary.overallDone}
+                  max={summary.overallTotal}
+                  variant="atb"
+                  size="sm"
+                  ariaLabel={`Play Log progress: ${summary.overallPercent}%`}
+                />
+              </div>
+              <span className="font-mono text-xs font-bold tabular-nums text-[var(--accent-mako-strong)]">
+                {summary.overallPercent}%
+              </span>
+            </div>
 
             <button
               type="button"
@@ -609,11 +624,11 @@ export function App() {
         </div>
 
         {/* Desktop lg+ Sector-Plate Horizontal HUD Mode Bar */}
-        <div className="hidden border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] lg:block">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 xl:px-5">
+        <div className="mako-sector-nav-bar hidden lg:block">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 xl:px-5">
             <nav
               aria-label="Midgar Tactical HUD sections"
-              className="flex min-w-0 items-center gap-0.5 overflow-x-auto"
+              className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto"
             >
               {SECTOR_TABS.map((tab) => {
                 const Icon = tab.icon;
@@ -624,20 +639,12 @@ export function App() {
                     type="button"
                     aria-current={current ? 'page' : undefined}
                     onClick={() => navigateTo(tab.id)}
-                    className="mako-sector-tab mako-touch inline-flex shrink-0 items-center gap-1 px-2 py-2 text-[11px] font-bold xl:gap-1.5 xl:px-2.5"
+                    className="mako-sector-tab mako-touch inline-flex shrink-0 items-center gap-1 py-2 pl-5 pr-1.5 text-[10.5px] font-bold xl:gap-1.5 xl:pl-[22px] xl:pr-2 xl:text-[11.5px]"
                   >
-                    {current && (
-                      <span
-                        aria-hidden="true"
-                        className="font-mono text-[10px] leading-none text-[var(--accent-mako)]"
-                      >
-                        ▸
-                      </span>
-                    )}
-                    <span className="hidden font-mono text-[10px] text-[var(--text-muted)] xl:inline">
-                      {tab.sectorCode}
+                    <span className="mako-menu-cursor" aria-hidden="true">
+                      <MenuCursorIcon className="h-3.5 w-4" />
                     </span>
-                    <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <Icon className="h-3.5 w-3.5 shrink-0 xl:h-4 xl:w-4" />
                     <span>{tab.shortLabel}</span>
                   </button>
                 );
@@ -681,7 +688,7 @@ export function App() {
         </div>
 
         {/* <lg Compact Tactical Utility Strip */}
-        <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] lg:hidden">
+        <div className="mako-sector-nav-bar lg:hidden">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-1.5 sm:px-5">
             <div className="flex items-center gap-1.5">
               <button
@@ -812,8 +819,8 @@ export function App() {
             Final Fantasy VII Remake Intergrade · Shinra / Mako Tactical HUD (PS5 / PC / Xbox /
             Switch 2 / PS4)
           </p>
-          <p className="inline-flex items-center gap-1.5 font-mono font-semibold text-[var(--text-secondary)]">
-            <Shield className="h-3.5 w-3.5 text-[var(--accent-mako-strong)]" aria-hidden="true" />
+          <p className="inline-flex items-center gap-2 font-mono font-semibold text-[var(--text-secondary)]">
+            <LinkedMateriaOrbsIcon className="h-4 w-6" />
             <span>
               {summary.overallDone}/{summary.overallTotal} Play Log ({summary.overallPercent}%)
             </span>
@@ -838,9 +845,9 @@ export function App() {
             tabIndex={-1}
             className="mako-modal-window flex h-full w-full max-w-xs flex-col border-y-0 border-r-0"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3">
+            <div className="mako-sector-nav-bar flex items-center justify-between border-b border-[var(--border-subtle)] px-4 py-3">
               <div className="flex items-center gap-2">
-                <MakoCrestSvg size={28} />
+                <MeteorCrestSvg size={30} />
                 <span className="font-hud text-base font-bold uppercase tracking-wider text-[var(--text-primary)]">
                   Sector Terminal
                 </span>
@@ -870,14 +877,17 @@ export function App() {
                         navigateTo(tab.id);
                         focusMainContent();
                       }}
-                      className={`mako-touch flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-xs font-bold ${
+                      className={`mako-menu-row mako-touch flex w-full items-center gap-2 px-2.5 py-2.5 text-left text-xs font-bold ${
                         current ? 'mako-btn-active' : 'mako-btn-ghost'
                       }`}
                     >
+                      <span className="mako-menu-cursor" aria-hidden="true">
+                        <MenuCursorIcon className="h-3.5 w-4" />
+                      </span>
                       <span className="font-mono text-[10px] text-[var(--text-muted)]">
                         {tab.sectorCode}
                       </span>
-                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <Icon className="h-4 w-4 shrink-0" />
                       <span>{tab.label}</span>
                     </button>
                   );

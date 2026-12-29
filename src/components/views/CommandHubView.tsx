@@ -1,20 +1,12 @@
-import { useMemo } from 'react';
+import { useMemo, type ComponentType } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
-  Award,
   Bookmark,
-  BookOpen,
   CheckCircle2,
-  Compass,
-  Disc3,
-  Flame,
-  GitBranch,
   Monitor,
   Play,
   ShieldAlert,
-  Skull,
-  Swords,
 } from 'lucide-react';
 import { CHAPTER_META, CRITICAL_WATCHPOINTS } from '../../data/chapterMeta';
 import { ALL_STEP_IDS, getProgressSummary } from '../../data/progressIds';
@@ -23,9 +15,21 @@ import { safeTitle } from '../../lib/spoiler';
 import { parseRouteBookmark } from '../../lib/storage';
 import type { ActiveView, ChapterMeta, GuidePlatform } from '../../types/guide';
 import { ChapterSelectAndDressSvg } from '../svg/ChapterSelectAndDressSvg';
-import { MakoCrestSvg } from '../svg/MakoCrestSvg';
 import { MidgarSectorPlateSvg } from '../svg/MidgarSectorPlateSvg';
 import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
+import { MainMenuTitleLockup } from '../ui/GameEmblem';
+import {
+  AssessReticleIcon,
+  BridalRibbonIcon,
+  BusterSwordIcon,
+  ChadleyPrismIcon,
+  LinkedMateriaOrbsIcon,
+  MateriaOrbIcon,
+  MenuCursorIcon,
+  MidgarReactorIcon,
+  PlayLogTrophyIcon,
+  WeaponRackIcon,
+} from '../ui/GameIcons';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
@@ -95,13 +99,13 @@ const QUICK_LAUNCH_VIEWS: readonly {
   view: ActiveView;
   label: string;
   sectorCode: string;
-  icon: typeof GitBranch;
+  icon: ComponentType<{ className?: string }>;
 }[] = [
-  { view: 'branches', label: 'Branches & Dresses', sectorCode: 'S2', icon: GitBranch },
-  { view: 'collectibles', label: 'Collectibles & Sim', sectorCode: 'S3', icon: Disc3 },
-  { view: 'bestiary', label: 'Enemy Intel', sectorCode: 'S4', icon: Skull },
-  { view: 'arsenal', label: 'Gear & Shops', sectorCode: 'S5', icon: Swords },
-  { view: 'trophies', label: 'Trophies & Editions', sectorCode: 'S6', icon: Award },
+  { view: 'branches', label: 'Branches & Dresses', sectorCode: 'S2', icon: BridalRibbonIcon },
+  { view: 'collectibles', label: 'Collectibles & Sim', sectorCode: 'S3', icon: ChadleyPrismIcon },
+  { view: 'bestiary', label: 'Enemy Intel', sectorCode: 'S4', icon: AssessReticleIcon },
+  { view: 'arsenal', label: 'Gear & Shops', sectorCode: 'S5', icon: WeaponRackIcon },
+  { view: 'trophies', label: 'Trophies & Editions', sectorCode: 'S6', icon: PlayLogTrophyIcon },
 ];
 
 const VALID_STEP_IDS = new Set<string>(ALL_STEP_IDS);
@@ -169,33 +173,39 @@ export function CommandHubView({
 
   return (
     <div className="space-y-6">
-      {/* Sector 0 Command Center Banner */}
-      <section className="mako-plate mako-hud-rule p-4 sm:p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-start gap-3.5">
-            <MakoCrestSvg size={46} className="mt-0.5 shrink-0" />
-            <div className="min-w-0 space-y-1.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="mako-badge-teal rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-widest">
-                  Sector 0 // Command Hub
-                </span>
-                <span className="mako-badge-cyan rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
-                  {activePlatformOption.label} · {activePlatformOption.badge}
-                </span>
-              </div>
-              <h1 className="font-hud text-2xl font-bold uppercase tracking-wider text-[var(--text-primary)] sm:text-3xl">
-                Final Fantasy VII Remake Intergrade — Tactical HUD
-              </h1>
-              <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
-                Complete 100% Play Log and completion route spanning the Base Campaign (Ch. 1–18),
-                Episode INTERmission (DLC Ch. 1–2), Hard Mode Manuscripts, Bridal Dress &amp;
-                Chapter 14 Resolution lock-ins, Enemy Intel Bestiary, and Shinra Combat Simulator
-                trials—with inline step dossiers so you never lose your place.
-              </p>
+      {/* Main-Menu Meteor Title-Screen Hero Lockup + Tactical Play Log Telemetry */}
+      <section className="mako-plate mako-hud-rule overflow-hidden">
+        <MainMenuTitleLockup
+          platformLabel={activePlatformOption.label}
+          platformBadge={activePlatformOption.badge}
+        />
+
+        <div className="flex flex-col gap-4 px-4 py-4 sm:px-6 sm:py-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0 space-y-2.5">
+            <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
+              Complete 100% Play Log and completion route spanning the Base Campaign (Ch. 1–18),
+              Episode INTERmission (DLC Ch. 1–2), Hard Mode Manuscripts, Bridal Dress &amp;
+              Chapter 14 Resolution lock-ins, Enemy Intel Bestiary, and Shinra Combat Simulator
+              trials—with inline step dossiers so you never lose your place.
+            </p>
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-semibold text-[var(--text-muted)]">
+              <span className="inline-flex items-center gap-1.5">
+                <LinkedMateriaOrbsIcon className="h-3.5 w-5" />
+                <span>Linked Materia Slots</span>
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1">
+                <MateriaOrbIcon tone="magic" className="h-3.5 w-3.5" />
+                <MateriaOrbIcon tone="command" className="h-3.5 w-3.5" />
+                <MateriaOrbIcon tone="support" className="h-3.5 w-3.5" />
+                <MateriaOrbIcon tone="complete" className="h-3.5 w-3.5" />
+                <MateriaOrbIcon tone="summon" className="h-3.5 w-3.5" />
+                <span className="ml-0.5">5 Canonical Materia Colors</span>
+              </span>
             </div>
           </div>
 
-          <div className="mako-inset flex shrink-0 items-center gap-3.5 px-4 py-3 sm:min-w-[290px]">
+          <div className="mako-inset flex shrink-0 items-center gap-3.5 px-4 py-3 sm:min-w-[300px]">
             <MidgarSectorPlateSvg size={68} className="hidden shrink-0 sm:block" />
             <div className="min-w-0 flex-1 space-y-2">
               <div className="flex items-baseline justify-between gap-3">
@@ -282,7 +292,7 @@ export function CommandHubView({
             id="hub-launch-heading"
             className="inline-flex items-center gap-2 font-hud text-base font-bold uppercase tracking-wider text-[var(--text-primary)]"
           >
-            <Compass className="h-4 w-4 text-[var(--accent-mako-strong)]" aria-hidden="true" />
+            <MidgarReactorIcon className="h-4 w-4 text-[var(--accent-mako-strong)]" />
             <span>Resume &amp; Quick Launch</span>
           </h2>
           {parsedBookmark && bookmarkedChapterMeta && (
@@ -339,12 +349,15 @@ export function CommandHubView({
                 key={item.view}
                 type="button"
                 onClick={() => onNavigateView(item.view)}
-                className="mako-btn-ghost mako-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold"
+                className="mako-menu-row mako-btn-ghost mako-touch inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-bold"
               >
+                <span className="mako-menu-cursor" aria-hidden="true">
+                  <MenuCursorIcon className="h-3 w-3.5" />
+                </span>
                 <span className="font-mono text-[10px] text-[var(--text-muted)]">
                   {item.sectorCode}
                 </span>
-                <Icon className="h-3.5 w-3.5 text-[var(--accent-mako-strong)]" aria-hidden="true" />
+                <Icon className="h-4 w-4 text-[var(--accent-mako-strong)]" />
                 <span>{item.label}</span>
               </button>
             );
@@ -432,10 +445,7 @@ export function CommandHubView({
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-hud text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                  <BookOpen
-                    className="h-4 w-4 text-[var(--accent-mako-strong)]"
-                    aria-hidden="true"
-                  />
+                  <BusterSwordIcon className="h-4 w-4 text-[var(--accent-mako-strong)]" />
                   <span>Story Steps</span>
                 </span>
                 <span className="font-mono text-xs font-bold tabular-nums text-[var(--accent-mako-strong)]">
@@ -467,10 +477,7 @@ export function CommandHubView({
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-hud text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                  <GitBranch
-                    className="h-4 w-4 text-[var(--accent-amber-strong)]"
-                    aria-hidden="true"
-                  />
+                  <BridalRibbonIcon className="h-4 w-4 text-[var(--accent-amber-strong)]" />
                   <span>Jobs, Dresses &amp; Ch. 14</span>
                 </span>
                 <span className="font-mono text-xs font-bold tabular-nums text-[var(--accent-amber-strong)]">
@@ -519,7 +526,7 @@ export function CommandHubView({
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-hud text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                  <Disc3 className="h-4 w-4 text-[var(--accent-cyan-strong)]" aria-hidden="true" />
+                  <ChadleyPrismIcon className="h-4 w-4 text-[var(--accent-cyan-strong)]" />
                   <span>Discs, Intel &amp; Books</span>
                 </span>
                 <span className="font-mono text-xs font-bold tabular-nums text-[var(--accent-cyan-strong)]">
@@ -568,7 +575,7 @@ export function CommandHubView({
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-hud text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                  <Flame className="h-4 w-4 text-[var(--accent-cyan-strong)]" aria-hidden="true" />
+                  <MateriaOrbIcon tone="summon" className="h-4 w-4" />
                   <span>Combat Sim &amp; Colosseum</span>
                 </span>
                 <span className="font-mono text-xs font-bold tabular-nums text-[var(--accent-cyan-strong)]">
@@ -601,7 +608,7 @@ export function CommandHubView({
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-hud text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                  <Skull className="h-4 w-4 text-[var(--accent-mako-strong)]" aria-hidden="true" />
+                  <AssessReticleIcon className="h-4 w-4 text-[var(--accent-mako-strong)]" />
                   <span>Enemy Intel &amp; Weapons</span>
                 </span>
                 <span className="font-mono text-xs font-bold tabular-nums text-[var(--accent-mako-strong)]">
@@ -657,10 +664,7 @@ export function CommandHubView({
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-hud text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                  <Swords
-                    className="h-4 w-4 text-[var(--accent-violet-strong)]"
-                    aria-hidden="true"
-                  />
+                  <MateriaOrbIcon tone="complete" className="h-4 w-4" />
                   <span>INTERmission Side Ops</span>
                 </span>
                 <span className="font-mono text-xs font-bold tabular-nums text-[var(--accent-violet-strong)]">

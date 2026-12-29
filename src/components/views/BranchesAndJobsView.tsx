@@ -2,19 +2,14 @@ import { useCallback, useEffect, useId, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Award,
-  Briefcase,
   Calculator,
   CheckCircle2,
-  Crown,
   EyeOff,
   Gamepad2,
-  GitBranch,
   Heart,
   RotateCcw,
   Search,
   ShieldAlert,
-  Sparkles,
-  Swords,
   X,
 } from 'lucide-react';
 import {
@@ -38,6 +33,10 @@ import type {
 } from '../../types/guide';
 import { SamMadamMDressMatrixSvg } from '../svg/SamMadamMDressMatrixSvg';
 import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
+import {
+  BridalRibbonIcon,
+  MateriaOrbIcon,
+} from '../ui/GameIcons';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
@@ -354,7 +353,7 @@ export function BranchesAndJobsView({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
-              <GitBranch className="h-3.5 w-3.5" aria-hidden="true" />
+              <BridalRibbonIcon className="h-4 w-4" />
               <span>Sector 2 · Branch Routes, Side Quests &amp; Challenges</span>
             </p>
             <h1 className="font-hud text-2xl font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-3xl">
@@ -479,7 +478,7 @@ export function BranchesAndJobsView({
           <section className="mako-plate p-3.5 sm:p-4">
             <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
               <h2 className="inline-flex items-center gap-2 font-hud text-base font-bold uppercase tracking-wider text-[var(--accent-mako-strong)]">
-                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <BridalRibbonIcon className="h-4 w-4" />
                 <span>Bridal Dress, Ch. 9 Score &amp; Ch. 14 Resolution Schematic</span>
               </h2>
               <span className="font-mono text-[11px] text-[var(--text-muted)]">
@@ -688,7 +687,7 @@ export function BranchesAndJobsView({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="inline-flex items-center gap-2 font-hud text-lg font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                  <Crown className="h-5 w-5 text-[var(--accent-mako-strong)]" aria-hidden="true" />
+                  <BridalRibbonIcon className="h-5 w-5 text-[var(--accent-mako-strong)]" />
                   <span>9 Bridal Dresses Checklist (Dressed to the Nines)</span>
                 </h2>
                 <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
@@ -881,10 +880,7 @@ export function BranchesAndJobsView({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="inline-flex items-center gap-2 font-hud text-lg font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                  <Briefcase
-                    className="h-5 w-5 text-[var(--accent-amber-strong)]"
-                    aria-hidden="true"
-                  />
+                  <BridalRibbonIcon className="h-5 w-5 text-[var(--accent-amber-strong)]" />
                   <span>All 26 Base Odd Jobs (Best in the Business)</span>
                 </h2>
                 <p className="text-xs text-[var(--text-secondary)]">
@@ -1186,10 +1182,7 @@ export function BranchesAndJobsView({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="inline-flex items-center gap-2 font-hud text-lg font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                  <Swords
-                    className="h-5 w-5 text-[var(--accent-violet-strong)]"
-                    aria-hidden="true"
-                  />
+                  <MateriaOrbIcon tone="complete" className="h-5 w-5" />
                   <span>14 Fort Condor Matches (7 Normal + 7 Hard)</span>
                 </h2>
                 <p className="mt-0.5 text-xs text-[var(--text-secondary)]">

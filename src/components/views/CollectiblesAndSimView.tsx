@@ -2,7 +2,6 @@ import { useEffect, useId, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Award,
-  BookOpen,
   CheckCircle2,
   ClipboardList,
   Disc3,
@@ -11,8 +10,6 @@ import {
   RotateCcw,
   Search,
   ShieldAlert,
-  Sparkles,
-  Swords,
   X,
 } from 'lucide-react';
 import {
@@ -32,6 +29,7 @@ import { foldSearch, tokenizeQuery } from '../../lib/textSearch';
 import type { CombatBoutEntry, ManuscriptEntry, MusicDiscEntry } from '../../types/guide';
 import { HardModeAndSimProgressionSvg } from '../svg/HardModeAndSimProgressionSvg';
 import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
+import { ChadleyPrismIcon, MateriaOrbIcon } from '../ui/GameIcons';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
@@ -390,7 +388,7 @@ export function CollectiblesAndSimView({
       <header className="mako-plate mako-hud-rule p-4 sm:p-5">
         <div className="space-y-1">
           <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
-            <Disc3 className="h-3.5 w-3.5" aria-hidden="true" />
+            <ChadleyPrismIcon className="h-4 w-4" />
             <span>Sector 3 · Collectibles, SP Economy &amp; Shinra Combat Simulator</span>
           </p>
           <h1 className="font-hud text-2xl font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-3xl">
@@ -473,7 +471,7 @@ export function CollectiblesAndSimView({
       <section className="mako-plate p-3.5 sm:p-4">
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
           <h2 className="inline-flex items-center gap-2 font-hud text-base font-bold uppercase tracking-wider text-[var(--accent-mako-strong)]">
-            <Swords className="h-4 w-4" aria-hidden="true" />
+            <ChadleyPrismIcon className="h-4 w-4" />
             <span>Hard Mode Rules, SP Economy &amp; Combat Simulator Flow</span>
           </h2>
           <span className="font-mono text-[11px] text-[var(--text-muted)]">
@@ -688,10 +686,7 @@ export function CollectiblesAndSimView({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="inline-flex items-center gap-2 font-hud text-lg font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                  <Sparkles
-                    className="h-5 w-5 text-[var(--accent-mako-strong)]"
-                    aria-hidden="true"
-                  />
+                  <ChadleyPrismIcon className="h-5 w-5 text-[var(--accent-mako-strong)]" />
                   <span>20 Chadley Battle Intel Reports (Intelligence Agent)</span>
                 </h2>
                 <p className="text-xs text-[var(--text-secondary)]">
@@ -857,7 +852,7 @@ export function CollectiblesAndSimView({
           {/* SP Economy Callout */}
           <section className="mako-callout-teal space-y-2.5 p-4 text-xs">
             <h2 className="inline-flex items-center gap-2 font-hud text-base font-bold uppercase tracking-wider text-[var(--accent-mako-strong)]">
-              <BookOpen className="h-4 w-4" aria-hidden="true" />
+              <MateriaOrbIcon tone="command" className="h-4 w-4" />
               <span>Weapon SP Economy &amp; Hard Mode Manuscript Rules</span>
             </h2>
             <div className="grid gap-2 md:grid-cols-3">
@@ -1165,10 +1160,7 @@ export function CollectiblesAndSimView({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="inline-flex items-center gap-2 font-hud text-lg font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                  <Swords
-                    className="h-5 w-5 text-[var(--accent-violet-strong)]"
-                    aria-hidden="true"
-                  />
+                  <ChadleyPrismIcon className="h-5 w-5 text-[var(--accent-violet-strong)]" />
                   <span>29 Combat Bouts (11 Colosseum + 15 Base Sim + 3 INTERmission Sim)</span>
                 </h2>
                 <p className="text-xs text-[var(--text-secondary)]">

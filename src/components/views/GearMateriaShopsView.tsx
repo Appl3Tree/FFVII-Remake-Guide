@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -7,9 +7,7 @@ import {
   RotateCcw,
   Search,
   Shield,
-  Sparkles,
   Store,
-  Swords,
   X,
 } from 'lucide-react';
 import {
@@ -37,6 +35,13 @@ import type {
   WeaponEntry,
 } from '../../types/guide';
 import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
+import {
+  BusterSwordIcon,
+  LinkedMateriaOrbsIcon,
+  MateriaOrbIcon,
+  WeaponRackIcon,
+  type MateriaTone,
+} from '../ui/GameIcons';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
 import { MateriaSocketStrip, type MateriaOrbTone } from '../ui/MateriaSocketStrip';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
@@ -109,16 +114,24 @@ const ITEM_CATEGORY_OPTIONS: readonly ItemCategoryFilter[] = [
 
 const SHOP_CAMPAIGN_OPTIONS: readonly ShopCampaignFilter[] = ['All', 'Base', 'INTERmission'];
 
+const MATERIA_FILTER_TONES: Readonly<Partial<Record<MateriaColorFilter, MateriaTone>>> = {
+  'Magic (Green)': 'magic',
+  'Command (Yellow)': 'command',
+  'Support (Blue)': 'support',
+  'Complete (Purple)': 'complete',
+  'Summoning (Red)': 'summon',
+};
+
 const TAB_META: readonly {
   id: ArsenalTab;
   label: string;
   count: number;
-  icon: typeof Swords;
+  icon: ComponentType<{ className?: string }>;
 }[] = [
-  { id: 'weapons', label: 'Weapons', count: WEAPONS.length, icon: Swords },
+  { id: 'weapons', label: 'Weapons', count: WEAPONS.length, icon: BusterSwordIcon },
   { id: 'armor', label: 'Armor', count: ARMOR.length, icon: Shield },
   { id: 'accessories', label: 'Accessories', count: ACCESSORIES.length, icon: Gem },
-  { id: 'materia', label: 'Materia', count: MATERIA.length, icon: Sparkles },
+  { id: 'materia', label: 'Materia', count: MATERIA.length, icon: LinkedMateriaOrbsIcon },
   { id: 'items', label: 'Items', count: ITEMS.length, icon: Backpack },
   { id: 'shops', label: 'Shops', count: SHOPS.length, icon: Store },
 ];
@@ -615,8 +628,9 @@ export function GearMateriaShopsView({
       <section className="mako-plate mako-hud-rule p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
-              Sector 5 · Shinra Quartermaster &amp; Materia Armory
+            <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
+              <WeaponRackIcon className="h-4 w-4" />
+              <span>Sector 5 · Shinra Quartermaster &amp; Materia Armory</span>
             </p>
             <h1 className="mt-1 font-hud text-2xl font-bold uppercase tracking-wide text-[var(--text-primary)] sm:text-3xl">
               Weapons, Armor, Accessories, Materia, Items &amp; Shops
@@ -677,7 +691,9 @@ export function GearMateriaShopsView({
                 active ? 'mako-btn-active' : 'mako-btn-ghost'
               }`}
             >
-              <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <Icon
+                className={tab.id === 'materia' ? 'h-4 w-6 shrink-0' : 'h-4 w-4 shrink-0'}
+              />
               <span>{tab.label}</span>
               <span className="mako-badge-muted rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-bold">
                 {tab.count}
@@ -1264,8 +1280,9 @@ export function GearMateriaShopsView({
         >
           <div className="mako-plate space-y-3 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-hud text-lg font-bold uppercase tracking-wide text-[var(--text-primary)]">
-                Materia ({MATERIA.length} Orbs Across All 5 Colors)
+              <h2 className="inline-flex items-center gap-2 font-hud text-lg font-bold uppercase tracking-wide text-[var(--text-primary)]">
+                <LinkedMateriaOrbsIcon className="h-4 w-6" />
+                <span>Materia ({MATERIA.length} Orbs Across All 5 Colors)</span>
               </h2>
               <span role="status" className="font-mono text-xs text-[var(--text-muted)]">
                 Showing {visibleMateria.length} of {filteredMateria.length}
@@ -1318,22 +1335,26 @@ export function GearMateriaShopsView({
                   Materia Color
                 </span>
                 <div role="group" aria-label="Filter materia by color" className="flex flex-wrap gap-1.5">
-                  {MATERIA_COLOR_OPTIONS.map((color) => (
-                    <button
-                      key={color}
-                      type="button"
-                      aria-pressed={materiaColor === color}
-                      onClick={() => {
-                        setMateriaColor(color);
-                        setMateriaLimit(MATERIA_PAGE_SIZE);
-                      }}
-                      className={`mako-touch px-2.5 py-1.5 text-xs font-bold ${
-                        materiaColor === color ? 'mako-btn-active' : 'mako-btn-ghost'
-                      }`}
-                    >
-                      {color}
-                    </button>
-                  ))}
+                  {MATERIA_COLOR_OPTIONS.map((color) => {
+                    const orbTone = MATERIA_FILTER_TONES[color];
+                    return (
+                      <button
+                        key={color}
+                        type="button"
+                        aria-pressed={materiaColor === color}
+                        onClick={() => {
+                          setMateriaColor(color);
+                          setMateriaLimit(MATERIA_PAGE_SIZE);
+                        }}
+                        className={`mako-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold ${
+                          materiaColor === color ? 'mako-btn-active' : 'mako-btn-ghost'
+                        }`}
+                      >
+                        {orbTone && <MateriaOrbIcon tone={orbTone} className="h-3.5 w-3.5" />}
+                        <span>{color}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
