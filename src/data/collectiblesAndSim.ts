@@ -72,7 +72,7 @@ export const MUSIC_DISCS: MusicDiscEntry[] = [
     title: 'Bombing Mission',
     chapter: 'Ch. 7',
     sourceType: 'Vending Machine',
-    location: 'Mako Reactor 5 — Gate Office (behind the 3-switch delta-level security door)',
+    location: 'Mako Reactor 5 — Gate Office (beyond the required synchronized switch pull)',
     cost: '50 Gil',
     notes: 'Unlock the optional security lock during Waste Recovery (In Lockstep) to access this machine.',
   },

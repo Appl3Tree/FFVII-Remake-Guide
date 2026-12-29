@@ -6,11 +6,16 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Crosshair,
   Disc3,
   EyeOff,
   FileText,
   Heart,
   ShieldAlert,
+  ShieldCheck,
+  ShoppingBag,
+  Smartphone,
+  Sun,
 } from 'lucide-react';
 import {
   BRIDAL_DRESSES,
@@ -29,9 +34,13 @@ import {
   WEAPON_MANUSCRIPTS,
 } from '../../data/collectiblesAndSim';
 import { ENEMY_INTEL_BESTIARY } from '../../data/enemyIntelBestiary';
-import { WEAPONS } from '../../data/gearMateriaShops';
+import { SHOPS, WEAPONS } from '../../data/gearMateriaShops';
+import { getPlaystyleProgress, isStepIncludedInPlaystyle } from '../../data/progressIds';
 import { FF7R_ACHIEVEMENTS } from '../../data/trophiesAndEditions';
+import { useCompanionMode } from '../../hooks/useCompanionMode';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
+import { useWakeLock } from '../../hooks/useWakeLock';
+import { countRemainingCutoffChecks } from '../../lib/cutoffGates';
 import { safeTitle } from '../../lib/spoiler';
 import { ALL_SCOPES, parseRouteBookmark } from '../../lib/storage';
 import type {
@@ -43,17 +52,19 @@ import type {
   CombatBoutEntry,
   EnemyIntelEntry,
   FortCondorOpponentEntry,
-  GuidePreferences,
   GuideScopeTag,
   HappyTurtleFlyerEntry,
   ManuscriptEntry,
   MusicDiscEntry,
   OddJobEntry,
+  PlaystyleMode,
   ResolutionEntry,
+  ShopEntry,
   WalkthroughStep,
   WeaponEntry,
 } from '../../types/guide';
 import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
+import { BossQuickCardPanel } from '../ui/BossQuickCardPanel';
 import {
   AssessReticleIcon,
   BridalRibbonIcon,
@@ -66,6 +77,9 @@ import {
 } from '../ui/GameIcons';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
 import { MateriaSocketStrip } from '../ui/MateriaSocketStrip';
+import { PlaystyleSelector } from '../ui/PlaystyleSelector';
+import { PreCutoffGatePanel } from '../ui/PreCutoffGatePanel';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { ScopeFilterBar } from '../ui/scopeFilter';
@@ -77,6 +91,7 @@ import {
   BossLoadoutBody,
   CombatBoutDossierBody,
   EnemyIntelDossierBody,
+  InlineShopHighlightBody,
   ManuscriptDossierBody,
   MusicDiscDossierBody,
   OddJobDossierBody,
@@ -100,6 +115,7 @@ const intelMap = new Map<string, BattleIntelEntry>(
 const msMap = new Map<string, ManuscriptEntry>(WEAPON_MANUSCRIPTS.map((e) => [e.id, e]));
 const simMap = new Map<string, CombatBoutEntry>(COMBAT_BOUTS.map((e) => [e.id, e]));
 const wpnMap = new Map<string, WeaponEntry>(WEAPONS.map((e) => [e.id, e]));
+const shopMap = new Map<string, ShopEntry>(SHOPS.map((e) => [e.id, e]));
 const achMap = new Map<string, AchievementEntry>(FF7R_ACHIEVEMENTS.map((e) => [e.id, e]));
 const enemyMap = new Map<string, EnemyIntelEntry>(ENEMY_INTEL_BESTIARY.map((e) => [e.id, e]));
 
@@ -190,10 +206,16 @@ function InlineDossierDrawer({
 
 interface StepCardProps {
   step: WalkthroughStep;
+  playstyle: PlaystyleMode;
   spoilerSafe: boolean;
   isBookmarked: boolean;
   checkedMap: Readonly<Record<string, boolean>>;
+  gatePickups: Readonly<Record<string, boolean>>;
+  runConfirmations: Readonly<Record<string, string>>;
   toggleChecked: (id: string) => void;
+  toggleGatePickup: (pickupId: string) => void;
+  setRunConfirmation: (checkId: string, optionId: string | null) => void;
+  resetRunConfirmations: (checkIds: readonly string[]) => void;
   onToggleBookmark: (step: WalkthroughStep) => void;
 }
 
@@ -209,20 +231,68 @@ function areIdListsEqualInCheckedMap(
   return true;
 }
 
+function areGateTargetsEqual(
+  step: WalkthroughStep,
+  prevChecked: Readonly<Record<string, boolean>>,
+  nextChecked: Readonly<Record<string, boolean>>,
+  prevPickups: Readonly<Record<string, boolean>>,
+  nextPickups: Readonly<Record<string, boolean>>,
+  prevRunChoices: Readonly<Record<string, string>>,
+  nextRunChoices: Readonly<Record<string, string>>,
+): boolean {
+  const gate = step.preCutoffGate;
+  if (!gate) return true;
+  for (const check of gate.checks) {
+    if (check.kind === 'runChoice') {
+      if (prevRunChoices[check.id] !== nextRunChoices[check.id]) return false;
+    } else if (check.kind === 'localPickup') {
+      if (!areIdListsEqualInCheckedMap(check.targetIds, prevPickups, nextPickups)) return false;
+      if (
+        check.alreadyAcquiredId &&
+        prevChecked[check.alreadyAcquiredId] !== nextChecked[check.alreadyAcquiredId]
+      ) {
+        return false;
+      }
+    } else if (!areIdListsEqualInCheckedMap(check.targetIds, prevChecked, nextChecked)) {
+      return false;
+    }
+  }
+  return true;
+}
+
 function areStepCardPropsEqual(prev: StepCardProps, next: StepCardProps): boolean {
   if (
     prev.step !== next.step ||
+    prev.playstyle !== next.playstyle ||
     prev.spoilerSafe !== next.spoilerSafe ||
     prev.isBookmarked !== next.isBookmarked ||
     prev.toggleChecked !== next.toggleChecked ||
+    prev.toggleGatePickup !== next.toggleGatePickup ||
+    prev.setRunConfirmation !== next.setRunConfirmation ||
+    prev.resetRunConfirmations !== next.resetRunConfirmations ||
     prev.onToggleBookmark !== next.onToggleBookmark
   ) {
     return false;
   }
-  if (prev.checkedMap === next.checkedMap) return true;
   const { step } = next;
+  if (
+    prev.checkedMap === next.checkedMap &&
+    prev.gatePickups === next.gatePickups &&
+    prev.runConfirmations === next.runConfirmations
+  ) {
+    return true;
+  }
   if (Boolean(prev.checkedMap[step.id]) !== Boolean(next.checkedMap[step.id])) return false;
   return (
+    areGateTargetsEqual(
+      step,
+      prev.checkedMap,
+      next.checkedMap,
+      prev.gatePickups,
+      next.gatePickups,
+      prev.runConfirmations,
+      next.runConfirmations,
+    ) &&
     areIdListsEqualInCheckedMap(step.linkedBestiaryIds, prev.checkedMap, next.checkedMap) &&
     areIdListsEqualInCheckedMap(step.linkedJobIds, prev.checkedMap, next.checkedMap) &&
     areIdListsEqualInCheckedMap(step.linkedDressIds, prev.checkedMap, next.checkedMap) &&
@@ -240,10 +310,16 @@ function areStepCardPropsEqual(prev: StepCardProps, next: StepCardProps): boolea
 
 const WalkthroughStepCard = memo(function WalkthroughStepCard({
   step,
+  playstyle,
   spoilerSafe,
   isBookmarked,
   checkedMap,
+  gatePickups,
+  runConfirmations,
   toggleChecked,
+  toggleGatePickup,
+  setRunConfirmation,
+  resetRunConfirmations,
   onToggleBookmark,
 }: StepCardProps) {
   const stepDone = Boolean(checkedMap[step.id]);
@@ -276,6 +352,8 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
   );
 
   const routeGuides = step.routeGuides ?? [];
+  const inlineShops = step.inlineShops ?? [];
+  const bossQuickCards = step.bossQuickCards ?? [];
   const allBossLoadouts = useMemo<BossLoadoutGuide[]>(() => {
     const out: BossLoadoutGuide[] = [];
     if (step.bossLoadouts) out.push(...step.bossLoadouts);
@@ -287,6 +365,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
 
   const hasAnyDossiers =
     isWallMarketDecisionStep ||
+    inlineShops.length > 0 ||
     routeGuides.length > 0 ||
     allBossLoadouts.length > 0 ||
     enemies.length > 0 ||
@@ -357,6 +436,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
               >
                 {kindMeta.label}
               </span>
+              {step.recoveryStatus && <RecoveryBadge status={step.recoveryStatus} compact />}
               {step.scopes.map((scope) => (
                 <span
                   key={scope}
@@ -409,6 +489,11 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
         <SpoilerText text={step.summary} spoilerSafe={spoilerSafe} allowReveal />
       </p>
 
+      {/* Compact Mid-Combat Boss Quick-Cards (Top of Major Boss Steps, 100% Spoiler-Safe) */}
+      {bossQuickCards.length > 0 && (
+        <BossQuickCardPanel cards={bossQuickCards} spoilerSafe={spoilerSafe} />
+      )}
+
       {/* Key Actions / Objectives */}
       <div className="mako-inset p-3.5">
         <h3 className="mb-2 font-hud text-xs font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
@@ -447,6 +532,36 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
             Inline Step Dossiers — Expand &amp; Check Off Without Leaving This Chapter
           </p>
+
+          {/* New Shop Stock & Recommended Buys (Inline <details> — Zero Tab Redirects!) */}
+          {inlineShops.length > 0 && (
+            <InlineDossierDrawer
+              title="New Shop Stock & Recommended Buys"
+              countLabel={
+                inlineShops.length === 1
+                  ? '1 Vendor Unlocked'
+                  : `${inlineShops.length} Vendors Unlocked`
+              }
+              accentBadgeClass="mako-badge-teal"
+              alertLabel="Recommended Buys"
+              icon={
+                <ShoppingBag
+                  className="h-4 w-4 shrink-0 text-[var(--accent-mako-strong)]"
+                  aria-hidden="true"
+                />
+              }
+              renderBody={() =>
+                inlineShops.map((highlight, idx) => (
+                  <InlineShopHighlightBody
+                    key={`${step.id}-shop-${highlight.shopId}-${idx}`}
+                    highlight={highlight}
+                    linkedShop={shopMap.get(highlight.shopId)}
+                    spoilerSafe={spoilerSafe}
+                  />
+                ))
+              }
+            />
+          )}
 
           {/* Step-by-Step Corridor Puzzles, Vaults & Field Pickups */}
           {routeGuides.length > 0 && (
@@ -1114,6 +1229,22 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           )}
         </div>
       )}
+
+      {/* Live "Before You Leave / Safe to Advance?" Pre-Cutoff Gate */}
+      {step.preCutoffGate && (
+        <PreCutoffGatePanel
+          gate={step.preCutoffGate}
+          playstyle={playstyle}
+          spoilerSafe={spoilerSafe}
+          checkedMap={checkedMap}
+          gatePickups={gatePickups}
+          runConfirmations={runConfirmations}
+          toggleChecked={toggleChecked}
+          toggleGatePickup={toggleGatePickup}
+          setRunConfirmation={setRunConfirmation}
+          resetRunConfirmations={resetRunConfirmations}
+        />
+      )}
     </article>
   );
 }, areStepCardPropsEqual);
@@ -1135,13 +1266,73 @@ export function CampaignWalkthroughView({
     updatePreferences,
   } = useGuideProgress();
 
-  const { activeChapter, activeScopes, hideCompleted, routeBookmark, spoilerSafe } =
+  const { activeChapter, activeScopes, hideCompleted, platform, routeBookmark, spoilerSafe } =
     state.preferences;
+
+  const {
+    playstyle,
+    focusMode,
+    gatePickups,
+    setPlaystyle,
+    toggleFocusMode,
+    toggleGatePickup,
+    syncCompanionTelemetry,
+  } = useCompanionMode();
+
+  const wakeLock = useWakeLock();
+
+  const [focusedStepId, setFocusedStepId] = useState<string | null>(null);
+  const [inspectedStepId, setInspectedStepId] = useState<string | null>(null);
+  const [runState, setRunState] = useState<{
+    chapter: number;
+    confirmations: Record<string, string>;
+  }>({ chapter: activeChapter, confirmations: {} });
+
+  // Reset current-run route confirmations whenever the player visits/replays another chapter
+  const runConfirmations: Readonly<Record<string, string>> = useMemo(
+    () => (runState.chapter === activeChapter ? runState.confirmations : {}),
+    [runState, activeChapter],
+  );
+
+  const setRunConfirmation = useCallback(
+    (checkId: string, optionId: string | null) => {
+      setRunState((prev) => {
+        const base = prev.chapter === activeChapter ? prev.confirmations : {};
+        const next = { ...base };
+        if (optionId === null) delete next[checkId];
+        else next[checkId] = optionId;
+        return { chapter: activeChapter, confirmations: next };
+      });
+    },
+    [activeChapter],
+  );
+
+  const resetRunConfirmations = useCallback(
+    (checkIds: readonly string[]) => {
+      setRunState((prev) => {
+        if (prev.chapter !== activeChapter) return { chapter: activeChapter, confirmations: {} };
+        const next = { ...prev.confirmations };
+        for (const id of checkIds) delete next[id];
+        return { chapter: activeChapter, confirmations: next };
+      });
+    },
+    [activeChapter],
+  );
 
   const [bookmarkJumpAnchor, setBookmarkJumpAnchor] = useState<{
     anchorId: string;
     nonce: number;
   } | null>(null);
+
+  const playstyleProgress = useMemo(
+    () => getPlaystyleProgress(state.checked, platform, playstyle),
+    [state.checked, platform, playstyle],
+  );
+
+  const orderedPlaystyleSteps = useMemo(
+    () => CAMPAIGN_WALKTHROUGH.filter((step) => isStepIncludedInPlaystyle(step, playstyle, platform)),
+    [playstyle, platform],
+  );
 
   const chapterMeta = chapterMetaMap.get(activeChapter) ?? CHAPTER_META[0]!;
   const prevChapterMeta = chapterMetaMap.get(activeChapter - 1) ?? null;
@@ -1151,24 +1342,114 @@ export function CampaignWalkthroughView({
     [activeChapter],
   );
 
+  const playstyleChapterSteps = useMemo(
+    () => orderedPlaystyleSteps.filter((step) => step.chapter === activeChapter),
+    [orderedPlaystyleSteps, activeChapter],
+  );
+
+  const trimmedByPlaystyleCount = chapterSteps.length - playstyleChapterSteps.length;
+
   const chapterDoneCount = useMemo(
-    () => chapterSteps.filter((step) => Boolean(state.checked[step.id])).length,
-    [chapterSteps, state.checked],
+    () => playstyleChapterSteps.filter((step) => Boolean(state.checked[step.id])).length,
+    [playstyleChapterSteps, state.checked],
   );
 
   const checkedFilter = hideCompleted ? state.checked : null;
 
   const visibleSteps = useMemo(
-    () =>
-      chapterSteps.filter((step) => {
-        if (!matchesScope(step.scopes, activeScopes)) return false;
-        if (checkedFilter && checkedFilter[step.id]) return false;
-        return true;
-      }),
-    [chapterSteps, activeScopes, checkedFilter],
+    () => chapterSteps.filter((step) => {
+      if (step.id === inspectedStepId) return true;
+      if (!isStepIncludedInPlaystyle(step, playstyle, platform)) return false;
+      if (step.preCutoffGate || step.recoveryStatus === 'permanent-save-trap') return true;
+      return matchesScope(step.scopes, activeScopes) && !checkedFilter?.[step.id];
+    }),
+    [chapterSteps, inspectedStepId, playstyle, platform, activeScopes, checkedFilter],
   );
 
-  const hiddenStepCount = chapterSteps.length - visibleSteps.length;
+  const explicitStep = stepByIdMap.get(inspectedStepId ?? focusedStepId ?? '');
+  const activeFocusStep =
+    explicitStep?.chapter === activeChapter &&
+    (explicitStep.id === inspectedStepId || playstyleChapterSteps.includes(explicitStep))
+      ? explicitStep
+      : playstyleChapterSteps.find((step) => !state.checked[step.id]) ?? playstyleChapterSteps.at(-1);
+  const activeFocusOrder = activeFocusStep?.order ?? chapterSteps[0]?.order ?? 1;
+  const activeFocusIndex = activeFocusStep ? orderedPlaystyleSteps.indexOf(activeFocusStep) : -1;
+  let previousFocusStep: WalkthroughStep | undefined;
+  for (let i = orderedPlaystyleSteps.length - 1; i >= 0; i -= 1) {
+    if (orderedPlaystyleSteps[i]!.order < activeFocusOrder) {
+      previousFocusStep = orderedPlaystyleSteps[i];
+      break;
+    }
+  }
+  const nextUncheckedFocusStep = orderedPlaystyleSteps.find(
+    (step) => step.order > activeFocusOrder && !state.checked[step.id],
+  );
+
+  // Compute live "Next Missable Cutoff" starting from current active step
+  const nextUpcomingCutoff = useMemo(() => {
+    for (const candidate of orderedPlaystyleSteps) {
+      if (candidate.order < activeFocusOrder || !candidate.preCutoffGate) continue;
+      const remaining = countRemainingCutoffChecks(
+        candidate.preCutoffGate,
+        state.checked,
+        playstyle,
+        gatePickups,
+        candidate.chapter === activeChapter ? runConfirmations : {},
+      );
+      if (remaining > 0) {
+        const meta = chapterMetaMap.get(candidate.chapter);
+        return {
+          step: candidate,
+          chapterDisplay: meta?.displayNumber ?? `Ch. ${candidate.chapter}`,
+          title: candidate.preCutoffGate.title,
+          remaining,
+        };
+      }
+    }
+    return null;
+  }, [
+    orderedPlaystyleSteps,
+    activeFocusOrder,
+    activeChapter,
+    state.checked,
+    playstyle,
+    gatePickups,
+    runConfirmations,
+  ]);
+
+  const activeFocusGateRemaining = useMemo(() => {
+    if (!activeFocusStep?.preCutoffGate) return 0;
+    return countRemainingCutoffChecks(
+      activeFocusStep.preCutoffGate,
+      state.checked,
+      playstyle,
+      gatePickups,
+      runConfirmations,
+    );
+  }, [activeFocusStep, state.checked, playstyle, gatePickups, runConfirmations]);
+
+  // Keep local-only companion telemetry (currentLabel & nextCutoff) fresh without touching cloud sync
+  useEffect(() => {
+    const targetStep = activeFocusStep ?? playstyleChapterSteps[0] ?? chapterSteps[0];
+    const currentLabel = targetStep
+      ? `${chapterMeta.displayNumber} · Step ${String(targetStep.order).padStart(2, '0')}: ${safeTitle(
+          targetStep.title,
+          targetStep.spoilerSafeTitle,
+          true,
+        )}`
+      : chapterMeta.displayNumber;
+    const nextCutoffLabel = nextUpcomingCutoff
+      ? `${nextUpcomingCutoff.chapterDisplay}: ${safeTitle(nextUpcomingCutoff.title, undefined, true)} (${nextUpcomingCutoff.remaining} left)`
+      : 'All upcoming cutoffs cleared';
+    syncCompanionTelemetry(currentLabel, nextCutoffLabel);
+  }, [
+    activeFocusStep,
+    playstyleChapterSteps,
+    chapterSteps,
+    chapterMeta.displayNumber,
+    nextUpcomingCutoff,
+    syncCompanionTelemetry,
+  ]);
   const parsedBookmark = useMemo(() => parseRouteBookmark(routeBookmark), [routeBookmark]);
   const bookmarkedChapterMeta = parsedBookmark
     ? chapterMetaMap.get(parsedBookmark.chapter) ?? null
@@ -1180,42 +1461,17 @@ export function CampaignWalkthroughView({
     if (!pendingNav || pendingNav.view !== 'walkthrough') return;
 
     const targetStep = pendingNav.anchorId ? stepByIdMap.get(pendingNav.anchorId) : undefined;
-    const targetChapter = pendingNav.chapter ?? targetStep?.chapter;
-
-    const patch: Partial<GuidePreferences> = {};
+    const targetChapter = targetStep?.chapter ?? pendingNav.chapter;
+    setFocusedStepId(null);
+    setInspectedStepId(targetStep?.id ?? null);
     if (targetChapter !== undefined && targetChapter !== activeChapter) {
-      patch.activeChapter = targetChapter;
-    }
-    if (targetStep) {
-      if (hideCompleted && Boolean(state.checked[targetStep.id])) {
-        patch.hideCompleted = false;
-      }
-      if (!matchesScope(targetStep.scopes, activeScopes)) {
-        patch.activeScopes = [...ALL_SCOPES];
-      }
-    }
-
-    if (Object.keys(patch).length > 0) {
-      updatePreferences(patch);
+      setActiveChapter(targetChapter);
       return;
     }
-
-    if (pendingNav.anchorId) {
-      return scheduleAnchorFocus(pendingNav.anchorId, onConsumeNav, {
-        fallbackId: 'walkthrough-chapter-heading',
-      });
-    }
-
-    return scheduleAnchorFocus('walkthrough-chapter-heading', onConsumeNav);
-  }, [
-    pendingNav,
-    activeChapter,
-    hideCompleted,
-    activeScopes,
-    state.checked,
-    updatePreferences,
-    onConsumeNav,
-  ]);
+    return scheduleAnchorFocus(pendingNav.anchorId ?? 'walkthrough-chapter-heading', onConsumeNav, {
+      fallbackId: 'walkthrough-chapter-heading',
+    });
+  }, [pendingNav, activeChapter, setActiveChapter, onConsumeNav]);
 
   // Handle in-view "Jump to Bookmark" smooth focus after chapter/filter state updates
   useEffect(() => {
@@ -1240,35 +1496,46 @@ export function CampaignWalkthroughView({
   const handleJumpToBookmark = useCallback(() => {
     if (!parsedBookmark) return;
     const targetStep = stepByIdMap.get(parsedBookmark.stepId);
-    const patch: Partial<GuidePreferences> = {};
-    if (parsedBookmark.chapter !== activeChapter) {
-      patch.activeChapter = parsedBookmark.chapter;
-    }
-    if (targetStep) {
-      if (hideCompleted && Boolean(state.checked[targetStep.id])) {
-        patch.hideCompleted = false;
-      }
-      if (!matchesScope(targetStep.scopes, activeScopes)) {
-        patch.activeScopes = [...ALL_SCOPES];
-      }
-    }
-    if (Object.keys(patch).length > 0) {
-      updatePreferences(patch);
-    }
+    setFocusedStepId(null);
+    setInspectedStepId(targetStep?.id ?? null);
+    setActiveChapter(targetStep?.chapter ?? parsedBookmark.chapter);
     setBookmarkJumpAnchor({
-      anchorId: targetStep ? targetStep.id : 'walkthrough-chapter-heading',
+      anchorId: targetStep?.id ?? 'walkthrough-chapter-heading',
       nonce: Date.now(),
     });
-  }, [parsedBookmark, activeChapter, hideCompleted, activeScopes, state.checked, updatePreferences]);
+  }, [parsedBookmark, setActiveChapter]);
 
   const handleResetScopes = useCallback(() => {
     updatePreferences({ activeScopes: [...ALL_SCOPES] });
   }, [updatePreferences]);
 
+  const chooseChapter = (chapter: number) => {
+    setFocusedStepId(null);
+    setInspectedStepId(null);
+    setActiveChapter(chapter);
+  };
+
+  const jumpToStep = (target: WalkthroughStep, anchorId = target.id) => {
+    setInspectedStepId(null);
+    setFocusedStepId(target.id);
+    setActiveChapter(target.chapter);
+    setBookmarkJumpAnchor({ anchorId, nonce: Date.now() });
+  };
+
+  const handleFocusCompleteAndAdvance = () => {
+    if (!activeFocusStep) return;
+    if (!state.checked[activeFocusStep.id]) toggleChecked(activeFocusStep.id);
+    if (nextUncheckedFocusStep) jumpToStep(nextUncheckedFocusStep);
+  };
+
   const renderChapterButton = (ch: ChapterMeta) => {
-    const chSteps = stepsByChapterMap.get(ch.chapter) ?? [];
-    const done = chSteps.filter((s) => Boolean(state.checked[s.id])).length;
-    const total = chSteps.length;
+    let total = 0;
+    let done = 0;
+    for (const step of stepsByChapterMap.get(ch.chapter) ?? []) {
+      if (!isStepIncludedInPlaystyle(step, playstyle, platform)) continue;
+      total += 1;
+      if (state.checked[step.id]) done += 1;
+    }
     const allDone = total > 0 && done === total;
     const isCurrent = ch.chapter === activeChapter;
     const safeName = safeTitle(ch.title, ch.spoilerSafeTitle, spoilerSafe);
@@ -1280,7 +1547,7 @@ export function CampaignWalkthroughView({
         aria-current={isCurrent ? 'true' : undefined}
         aria-label={`${ch.displayNumber}: ${safeName} (${done} of ${total} steps complete)`}
         title={`${ch.displayNumber}: ${safeName}`}
-        onClick={() => setActiveChapter(ch.chapter)}
+        onClick={() => chooseChapter(ch.chapter)}
         className={`mako-touch flex flex-col items-center justify-center gap-0.5 px-2.5 py-1.5 text-center transition-colors ${
           isCurrent ? 'mako-btn-active' : 'mako-btn-ghost'
         }`}
@@ -1306,6 +1573,7 @@ export function CampaignWalkthroughView({
     <div className="space-y-5">
       {/* Chapter Selector Rail (Base Ch. 1–18 + INTERmission DLC Ch. 1–2) */}
       <nav
+        hidden={focusMode && Boolean(activeFocusStep)}
         aria-label="Chapter selector"
         className="mako-plate space-y-3 p-3.5 sm:p-4"
       >
@@ -1317,7 +1585,7 @@ export function CampaignWalkthroughView({
             <button
               type="button"
               disabled={!prevChapterMeta}
-              onClick={() => prevChapterMeta && setActiveChapter(prevChapterMeta.chapter)}
+              onClick={() => prevChapterMeta && chooseChapter(prevChapterMeta.chapter)}
               className="mako-btn-ghost mako-touch inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold disabled:opacity-45"
             >
               <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1326,7 +1594,7 @@ export function CampaignWalkthroughView({
             <button
               type="button"
               disabled={!nextChapterMeta}
-              onClick={() => nextChapterMeta && setActiveChapter(nextChapterMeta.chapter)}
+              onClick={() => nextChapterMeta && chooseChapter(nextChapterMeta.chapter)}
               className="mako-btn-ghost mako-touch inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold disabled:opacity-45"
             >
               <span>{nextChapterMeta ? nextChapterMeta.displayNumber : 'End'}</span>
@@ -1433,26 +1701,131 @@ export function CampaignWalkthroughView({
                 Chapter Progress
               </span>
               <span className="font-mono text-lg font-bold tabular-nums text-[var(--text-primary)]">
-                {chapterDoneCount}/{chapterSteps.length}
+                {chapterDoneCount}/{playstyleChapterSteps.length}
               </span>
             </div>
             <AtbStaggerGauge
               value={chapterDoneCount}
-              max={Math.max(1, chapterSteps.length)}
+              max={Math.max(1, playstyleChapterSteps.length)}
               variant={chapterMeta.campaign === 'INTERmission' ? 'violet' : 'atb'}
               showScaleTags
-              ariaLabel={`${chapterMeta.displayNumber} step progress: ${chapterDoneCount} of ${chapterSteps.length}`}
+              ariaLabel={`${chapterMeta.displayNumber} step progress: ${chapterDoneCount} of ${playstyleChapterSteps.length}`}
             />
             <span className="font-mono text-[11px] text-[var(--text-muted)]">
-              {chapterDoneCount === chapterSteps.length
-                ? 'All steps cleared'
-                : `${chapterSteps.length - chapterDoneCount} step(s) remaining`}
+              {chapterDoneCount === playstyleChapterSteps.length
+                ? 'All active steps cleared'
+                : `${playstyleChapterSteps.length - chapterDoneCount} step(s) remaining`}
             </span>
           </div>
         </div>
       </section>
 
-      {/* Filter & Controls Bar */}
+      {/* Couch / Phone Side-by-Side Companion & Playstyle Control Bar */}
+      <section
+        className="mako-plate space-y-3 p-4"
+        aria-label="Playstyle mode and couch companion controls"
+      >
+        <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+          <div className="space-y-1">
+            <p className="inline-flex items-center gap-1.5 font-hud text-xs font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
+              <Smartphone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Companion Mode &amp; Playstyle Target</span>
+            </p>
+            <PlaystyleSelector
+              playstyle={playstyle}
+              onSelect={setPlaystyle}
+              progress={playstyleProgress}
+              compact
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              aria-pressed={focusMode}
+              onClick={toggleFocusMode}
+              className={`mako-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold ${
+                focusMode ? 'mako-btn-active' : 'mako-btn-ghost'
+              }`}
+            >
+              <Crosshair className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{focusMode ? 'Focus Mode: ON' : 'Focus / Current Step'}</span>
+            </button>
+
+            <button
+              type="button"
+              aria-pressed={wakeLock.enabled}
+              disabled={!wakeLock.supported}
+              title={
+                wakeLock.supported
+                  ? 'Prevents your phone or tablet screen from dimming while playing'
+                  : 'Screen Wake Lock is not supported in this browser'
+              }
+              onClick={wakeLock.toggle}
+              className={`mako-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold disabled:opacity-55 ${
+                wakeLock.active ? 'mako-btn-active' : 'mako-btn-ghost'
+              }`}
+            >
+              <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                {!wakeLock.supported
+                  ? 'Wake Lock Unavailable'
+                  : wakeLock.active
+                    ? 'Screen Awake: ON'
+                    : wakeLock.enabled ? 'Wake Lock Paused' : 'Keep Screen Awake'}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        {wakeLock.error && (
+          <p role="status" className="text-xs text-[var(--accent-amber-strong)]">
+            {wakeLock.error}
+          </p>
+        )}
+
+        {/* Live Next Missable Cutoff Callout */}
+        {nextUpcomingCutoff ? (
+          <div className="mako-callout-amber flex flex-col gap-2 p-3 text-xs sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-2">
+              <AlertTriangle
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]"
+                aria-hidden="true"
+              />
+              <div className="space-y-0.5">
+                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-amber-strong)]">
+                  Next Missable Cutoff · {nextUpcomingCutoff.chapterDisplay} (
+                  {nextUpcomingCutoff.remaining} Unchecked)
+                </p>
+                <p className="font-semibold text-[var(--text-primary)]">
+                  <SpoilerText text={nextUpcomingCutoff.title} spoilerSafe={spoilerSafe} />
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => jumpToStep(nextUpcomingCutoff.step, nextUpcomingCutoff.step.preCutoffGate?.id)}
+              className="mako-btn-ghost mako-touch inline-flex shrink-0 items-center gap-1 self-start px-3 py-1.5 text-xs font-bold sm:self-center"
+            >
+              <span>Inspect Cutoff Gate</span>
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        ) : (
+          <div className="mako-callout-teal flex items-center gap-2 p-2.5 text-xs text-[var(--text-primary)]">
+            <ShieldCheck
+              className="h-4 w-4 shrink-0 text-[var(--accent-mako-strong)]"
+              aria-hidden="true"
+            />
+            <span className="font-semibold">
+              All upcoming Pre-Cutoff Gates for {playstyleProgress.shortLabel} mode are cleared!
+            </span>
+          </div>
+        )}
+      </section>
+
+      {/* Filter & Controls Bar (Hidden while Focus Mode isolates a single step) */}
+      {!focusMode && (
       <section className="mako-plate space-y-3 p-4" aria-label="Walkthrough filters and bookmark">
         <ScopeFilterBar
           activeScopes={activeScopes}
@@ -1494,14 +1867,88 @@ export function CampaignWalkthroughView({
           </div>
 
           <span className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
-            Showing {visibleSteps.length} of {chapterSteps.length} step(s)
-            {hiddenStepCount > 0 ? ` (${hiddenStepCount} hidden)` : ''}
+            Showing {visibleSteps.length} of {chapterSteps.length} steps
           </span>
         </div>
       </section>
+      )}
 
-      {/* Step Cards */}
-      {visibleSteps.length > 0 ? (
+      {/* Focus Mode Isolated Current-Step Companion View OR Standard Chapter Step List */}
+      {focusMode && activeFocusStep ? (
+        <div className="space-y-4">
+          <div className="mako-plate flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mako-badge-teal rounded-[2px] px-2 py-0.5 font-mono text-xs font-bold">
+                {activeFocusIndex < 0 ? 'Inspecting optional step' : `Focus Step ${activeFocusIndex + 1} / ${orderedPlaystyleSteps.length}`}
+              </span>
+              <span className="font-mono text-xs text-[var(--text-secondary)]">
+                {chapterMeta.displayNumber} · {playstyleProgress.shortLabel} Mode
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={toggleFocusMode}
+              className="mako-btn-ghost mako-touch px-3 py-1.5 text-xs font-bold"
+            >
+              Show Full Chapter List
+            </button>
+          </div>
+
+          <WalkthroughStepCard
+            key={activeFocusStep.id}
+            step={activeFocusStep}
+            playstyle={playstyle}
+            spoilerSafe={spoilerSafe}
+            isBookmarked={routeBookmark === `ch-${activeFocusStep.chapter}:${activeFocusStep.id}`}
+            checkedMap={state.checked}
+            gatePickups={gatePickups}
+            runConfirmations={runConfirmations}
+            toggleChecked={toggleChecked}
+            toggleGatePickup={toggleGatePickup}
+            setRunConfirmation={setRunConfirmation}
+            resetRunConfirmations={resetRunConfirmations}
+            onToggleBookmark={handleToggleBookmark}
+          />
+
+          {/* Thumb-Friendly Couch / Phone Step Navigation */}
+          <div className="mako-plate sticky bottom-2 z-30 flex flex-col gap-2 p-3 sm:flex-row sm:items-center sm:justify-between">
+            <button
+              type="button"
+              disabled={!previousFocusStep}
+              onClick={() => previousFocusStep && jumpToStep(previousFocusStep)}
+              className="mako-btn-ghost mako-touch inline-flex min-h-[48px] items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold disabled:opacity-45 sm:min-w-[150px]"
+            >
+              <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>← Prev</span>
+            </button>
+
+            <div className="flex flex-col items-center text-center font-mono text-xs">
+              <span className="font-bold text-[var(--text-primary)]">
+                Step {String(activeFocusStep.order).padStart(2, '0')} ·{' '}
+                {state.checked[activeFocusStep.id] ? 'Completed' : 'In Progress'}
+              </span>
+              {activeFocusGateRemaining > 0 && (
+                <span className="font-bold text-[var(--accent-crimson-strong)]">
+                  {activeFocusGateRemaining} Pre-Cutoff check(s) remaining above
+                </span>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleFocusCompleteAndAdvance}
+              disabled={Boolean(state.checked[activeFocusStep.id]) && !nextUncheckedFocusStep}
+              className="mako-btn-primary mako-touch inline-flex min-h-[48px] items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold disabled:opacity-60 sm:min-w-[230px]"
+            >
+              <span>
+                {nextUncheckedFocusStep
+                  ? state.checked[activeFocusStep.id] ? 'Advance to Next Step →' : 'Complete Step & Advance →'
+                  : state.checked[activeFocusStep.id] ? 'No unchecked steps ahead' : 'Complete Step'}
+              </span>
+            </button>
+          </div>
+        </div>
+      ) : visibleSteps.length > 0 ? (
         <div className="space-y-4">
           {visibleSteps.map((step) => {
             const isBookmarked = routeBookmark === `ch-${step.chapter}:${step.id}`;
@@ -1509,14 +1956,36 @@ export function CampaignWalkthroughView({
               <WalkthroughStepCard
                 key={step.id}
                 step={step}
+                playstyle={playstyle}
                 spoilerSafe={spoilerSafe}
                 isBookmarked={isBookmarked}
                 checkedMap={state.checked}
+                gatePickups={gatePickups}
+                runConfirmations={runConfirmations}
                 toggleChecked={toggleChecked}
+                toggleGatePickup={toggleGatePickup}
+                setRunConfirmation={setRunConfirmation}
+                resetRunConfirmations={resetRunConfirmations}
                 onToggleBookmark={handleToggleBookmark}
               />
             );
           })}
+          {trimmedByPlaystyleCount > 0 && (
+            <div className="mako-inset flex flex-wrap items-center justify-between gap-2 p-3 text-xs text-[var(--text-secondary)]">
+              <span>
+                {trimmedByPlaystyleCount} Hard Mode / Postgame step(s) in this chapter are hidden in{' '}
+                <strong className="text-[var(--text-primary)]">{playstyleProgress.shortLabel}</strong>{' '}
+                mode (all permanent missables &amp; cutoff gates remain visible).
+              </span>
+              <button
+                type="button"
+                onClick={() => setPlaystyle('100%')}
+                className="mako-btn-ghost mako-touch px-3 py-1.5 text-xs font-bold"
+              >
+                Show All (True 100%)
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <div className="mako-plate flex flex-col items-center justify-center gap-3 p-8 text-center">
@@ -1526,11 +1995,20 @@ export function CampaignWalkthroughView({
               No Visible Steps in {chapterMeta.displayNumber}
             </p>
             <p className="text-xs text-[var(--text-secondary)]">
-              Your active scope filters or Hide Completed toggle are hiding {chapterSteps.length}{' '}
-              step(s) in this chapter.
+              Your active Playstyle Mode, scope filters, or Hide Completed toggle are hiding{' '}
+              {chapterSteps.length} step(s) in this chapter.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2">
+            {trimmedByPlaystyleCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setPlaystyle('100%')}
+                className="mako-btn-primary mako-touch px-3.5 py-2 text-xs"
+              >
+                Switch to True 100%
+              </button>
+            )}
             {hideCompleted && (
               <button
                 type="button"
@@ -1553,14 +2031,15 @@ export function CampaignWalkthroughView({
         </div>
       )}
 
-      {/* Bottom Prev / Next Chapter Bar */}
+      {/* Bottom Prev / Next Chapter Bar (hidden when Focus Mode sticky step controls are active) */}
+      {!focusMode && (
       <div className="mako-plate flex flex-wrap items-center justify-between gap-2 p-3.5">
         <button
           type="button"
           disabled={!prevChapterMeta}
           onClick={() => {
             if (prevChapterMeta) {
-              setActiveChapter(prevChapterMeta.chapter);
+              chooseChapter(prevChapterMeta.chapter);
               window.scrollTo({ top: 0, behavior: 'auto' });
             }
           }}
@@ -1575,7 +2054,7 @@ export function CampaignWalkthroughView({
         </button>
 
         <span className="font-mono text-xs font-bold text-[var(--text-muted)]">
-          {chapterMeta.displayNumber} · {chapterDoneCount}/{chapterSteps.length} Complete
+          {chapterMeta.displayNumber} · {chapterDoneCount}/{playstyleChapterSteps.length} Complete
         </span>
 
         <button
@@ -1583,7 +2062,7 @@ export function CampaignWalkthroughView({
           disabled={!nextChapterMeta}
           onClick={() => {
             if (nextChapterMeta) {
-              setActiveChapter(nextChapterMeta.chapter);
+              chooseChapter(nextChapterMeta.chapter);
               window.scrollTo({ top: 0, behavior: 'auto' });
             }
           }}
@@ -1595,6 +2074,7 @@ export function CampaignWalkthroughView({
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
+      )}
 
       {/* Chapter Tactical Notes */}
       <ScratchpadBox

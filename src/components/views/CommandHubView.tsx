@@ -9,7 +9,8 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { CHAPTER_META, CRITICAL_WATCHPOINTS } from '../../data/chapterMeta';
-import { ALL_STEP_IDS, getProgressSummary } from '../../data/progressIds';
+import { ALL_STEP_IDS, getPlaystyleProgress, getProgressSummary } from '../../data/progressIds';
+import { usePlaystyleMode } from '../../hooks/useCompanionMode';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { safeTitle } from '../../lib/spoiler';
 import { parseRouteBookmark } from '../../lib/storage';
@@ -31,6 +32,8 @@ import {
   WeaponRackIcon,
 } from '../ui/GameIcons';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
+import { PlaystyleSelector } from '../ui/PlaystyleSelector';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 
@@ -121,12 +124,18 @@ export function CommandHubView({
   onNavigateView: (view: ActiveView, chapter?: number, anchorId?: string) => void;
 }) {
   const { state, setPlatform, toggleReviewedWatchpoint } = useGuideProgress();
+  const { playstyle, setPlaystyle } = usePlaystyleMode();
   const { platform, activeChapter, routeBookmark, reviewedWatchpoints, spoilerSafe } =
     state.preferences;
 
   const summary = useMemo(
     () => getProgressSummary(state.checked, platform),
     [state.checked, platform],
+  );
+
+  const playstyleProgress = useMemo(
+    () => getPlaystyleProgress(state.checked, platform, playstyle),
+    [state.checked, platform, playstyle],
   );
 
   const activePlatformOption =
@@ -210,22 +219,25 @@ export function CommandHubView({
             <div className="min-w-0 flex-1 space-y-2">
               <div className="flex items-baseline justify-between gap-3">
                 <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
-                  Sector 7 // Play Log
+                  {playstyleProgress.shortLabel} Target
                 </span>
                 <span className="font-mono text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-                  {summary.overallPercent}%
+                  {playstyleProgress.percent}%
                 </span>
               </div>
               <AtbStaggerGauge
-                value={summary.overallDone}
-                max={summary.overallTotal}
+                value={playstyleProgress.done}
+                max={playstyleProgress.total}
                 variant="atb"
                 size="md"
                 showScaleTags
-                ariaLabel={`Overall Play Log progress: ${summary.overallDone} of ${summary.overallTotal}`}
+                ariaLabel={`${playstyleProgress.label} progress: ${playstyleProgress.done} of ${playstyleProgress.total}`}
               />
               <span className="block font-mono text-xs tabular-nums text-[var(--text-muted)]">
-                {summary.overallDone} / {summary.overallTotal} tracked entries
+                {playstyleProgress.done} / {playstyleProgress.total} in active mode
+                {playstyle !== '100%'
+                  ? ` · ${summary.overallDone}/${summary.overallTotal} Play Log`
+                  : ''}
               </span>
             </div>
           </div>
@@ -283,6 +295,15 @@ export function CommandHubView({
           </span>
           <SpoilerText text={activePlatformOption.scopeNote} spoilerSafe={spoilerSafe} />
         </div>
+      </section>
+
+      {/* Playstyle Mode Selector (Local-Only Device Preference) */}
+      <section className="mako-plate p-4 sm:p-5" aria-label="Playstyle completion mode selector">
+        <PlaystyleSelector
+          playstyle={playstyle}
+          onSelect={setPlaystyle}
+          progress={playstyleProgress}
+        />
       </section>
 
       {/* Resume / Quick Launch Strip */}
@@ -384,24 +405,24 @@ export function CommandHubView({
           <div className="mako-chamfer p-4 sm:p-5">
             <div className="mb-2 flex items-baseline justify-between gap-2">
               <span className="font-hud text-sm font-bold uppercase tracking-wider text-[var(--accent-mako-strong)]">
-                Overall 100% Play Log
+                {playstyleProgress.label}
               </span>
               <span className="font-mono text-sm font-bold tabular-nums text-[var(--text-primary)]">
-                {summary.overallDone}/{summary.overallTotal} ({summary.overallPercent}%)
+                {playstyleProgress.done}/{playstyleProgress.total} ({playstyleProgress.percent}%)
               </span>
             </div>
             <AtbStaggerGauge
-              value={summary.overallDone}
-              max={summary.overallTotal}
+              value={playstyleProgress.done}
+              max={playstyleProgress.total}
               variant="atb"
               size="lg"
               showScaleTags
-              ariaLabel={`Overall Play Log: ${summary.overallDone} of ${summary.overallTotal}`}
+              ariaLabel={`${playstyleProgress.label}: ${playstyleProgress.done} of ${playstyleProgress.total}`}
             />
             <p className="mt-2.5 text-xs text-[var(--text-secondary)]">
-              Tracks every story milestone, Odd Job, dress, resolution, collectible, combat bout,
-              Base weapon ability, Enemy Intel assessment, and core{' '}
-              {activePlatformOption.achievementNoun.toLowerCase()}.
+              {playstyle === '100%'
+                ? `Tracks every story milestone, Odd Job, dress, resolution, collectible, combat bout, Base weapon ability, Enemy Intel assessment, and core ${activePlatformOption.achievementNoun.toLowerCase()}.`
+                : `Active ${playstyleProgress.shortLabel} target (${playstyleProgress.stepsDone}/${playstyleProgress.stepsTotal} route steps). Lifetime 100% Play Log: ${summary.overallDone}/${summary.overallTotal} (${summary.overallPercent}%).`}
             </p>
           </div>
 
@@ -767,6 +788,7 @@ export function CommandHubView({
                       <span className="mako-badge-muted rounded-[2px] px-2 py-0.5 font-mono text-[10px] font-bold">
                         {wp.chapterLabel}
                       </span>
+                      {wp.recoveryStatus && <RecoveryBadge status={wp.recoveryStatus} compact />}
                       {reviewed && (
                         <span className="mako-badge-teal inline-flex items-center gap-1 rounded-[2px] px-2 py-0.5 font-mono text-[10px] font-bold">
                           <CheckCircle2 className="h-3 w-3" aria-hidden="true" />

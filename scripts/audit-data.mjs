@@ -383,7 +383,7 @@ async function main() {
   checkUniqueIds('ACCESSORIES', ACCESSORIES, globalIds);
   checkUniqueIds('MATERIA', MATERIA, globalIds);
   checkUniqueIds('ITEMS', ITEMS, globalIds);
-  checkUniqueIds('SHOPS', SHOPS, globalIds);
+  const shopIds = checkUniqueIds('SHOPS', SHOPS, globalIds);
   const achIds = checkUniqueIds('FF7R_ACHIEVEMENTS', FF7R_ACHIEVEMENTS, globalIds);
 
   const trackableWeapons = WEAPONS.filter((w) => w.trackableForWeaponsExpert);
@@ -444,6 +444,7 @@ async function main() {
     { field: 'linkedManuscriptIds', targetIds: msIds, requireAll: true },
     { field: 'linkedSimIds', targetIds: simIds, requireAll: true },
     { field: 'linkedWeaponIds', targetIds: weaponIds, requireAll: true },
+    { field: 'linkedShopIds', targetIds: shopIds, requireAll: true },
     { field: 'linkedBestiaryIds', targetIds: bestiaryIds, requireAll: true },
     { field: 'linkedAchievementIds', targetIds: achIds, requireAll: true },
   ];
@@ -535,8 +536,80 @@ async function main() {
     }
   }
 
-  // 6. Zero placeholder shop pricing
+  // 6. Zero placeholder shop pricing (catalog SHOPS + inline walkthrough shops)
   const placeholderPriceRe = /\b(?:varies|standard\s+rate|tbd|todo|lorem)\b/i;
+  const trackableIdSet = new Set(ALL_TRACKABLE_IDS);
+  const seenLocalPickupIds = new Set();
+  for (const step of CAMPAIGN_WALKTHROUGH) {
+    for (const qc of step.bossQuickCards ?? []) {
+      if (qc.enemyIntelId) {
+        check(
+          bestiaryIds.has(qc.enemyIntelId),
+          `[Walkthrough ${step.id}.bossQuickCards[${qc.id}]] Unknown enemyIntelId: ${qc.enemyIntelId}`,
+        );
+      }
+    }
+    for (const inlineShop of step.inlineShops ?? []) {
+      check(
+        shopIds.has(inlineShop.shopId),
+        `[Walkthrough ${step.id}.inlineShops] Unknown shopId: ${inlineShop.shopId}`,
+      );
+      check(
+        inlineShop.recommendedBuys.length > 0,
+        `[Walkthrough ${step.id}.inlineShops[${inlineShop.shopId}]] Empty recommendedBuys`,
+      );
+      for (const buy of inlineShop.recommendedBuys) {
+        check(
+          typeof buy.price === 'string' && buy.price.trim().length > 0 && !placeholderPriceRe.test(buy.price),
+          `[Walkthrough ${step.id}.inlineShops] Invalid/placeholder price "${buy.price}" on "${buy.item}"`,
+        );
+      }
+    }
+    if (step.preCutoffGate) {
+      check(
+        step.preCutoffGate.checks.length > 0,
+        `[Walkthrough ${step.id}.preCutoffGate] Must contain at least one checkable item`,
+      );
+      for (const item of step.preCutoffGate.checks) {
+        if (item.kind === 'runChoice') {
+          const choices = new Set(item.options.map((option) => option.id));
+          check(
+            choices.size > 0 && choices.size === item.options.length,
+            `[Walkthrough ${step.id}.preCutoffGate.${item.id}] Expected distinct current-run choices`,
+          );
+          continue;
+        }
+        check(
+          item.targetIds.length > 0,
+          `[Walkthrough ${step.id}.preCutoffGate.${item.id}] Empty targetIds`,
+        );
+        if (item.kind === 'localPickup') {
+          check(
+            item.targetIds.length === 1 && /^pickup-[a-z0-9][a-z0-9-]{0,40}$/.test(item.targetIds[0]),
+            `[Walkthrough ${step.id}.preCutoffGate.${item.id}] Invalid localPickup ID: ${item.targetIds.join(',')}`,
+          );
+          if (item.alreadyAcquiredId !== undefined) {
+            check(
+              trackableIdSet.has(item.alreadyAcquiredId),
+              `[Walkthrough ${step.id}.preCutoffGate.${item.id}] Non-trackable alreadyAcquiredId: ${item.alreadyAcquiredId}`,
+            );
+          }
+          check(
+            !seenLocalPickupIds.has(item.targetIds[0]),
+            `[Walkthrough ${step.id}.preCutoffGate.${item.id}] Duplicate localPickup ID: ${item.targetIds[0]}`,
+          );
+          seenLocalPickupIds.add(item.targetIds[0]);
+        } else {
+          for (const targetId of item.targetIds) {
+            check(
+              trackableIdSet.has(targetId),
+              `[Walkthrough ${step.id}.preCutoffGate.${item.id}] Non-trackable targetId: ${targetId}`,
+            );
+          }
+        }
+      }
+    }
+  }
   for (const shop of SHOPS) {
     check(shop.stock.length > 0, `[SHOPS ${shop.id}] Empty stock array`);
     for (const stockRow of shop.stock) {

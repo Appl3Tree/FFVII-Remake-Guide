@@ -421,7 +421,8 @@ export const ARMOR: ArmorEntry[] = [
     defense: 53,
     magicDefense: 13,
     slots: '○ ○ ○',
-    acquisition: "Steal from Rude in Ch. 12; Ch. 13 Bandit's Den chest; shops Ch. 13–15 (4,800 Gil).",
+    acquisition:
+      "Steal from Rude (Ch. 12) or Blast-Ray (Ch. 15–17); Ch. 13 Bandit's Den chest; shops Ch. 13–15 (4,800 Gil).",
   },
   {
     id: 'arm-13',

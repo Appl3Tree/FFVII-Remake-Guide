@@ -1,5 +1,5 @@
 // Strictly ZERO runtime imports so core entry chunk & storage.ts stay lightweight.
-import type { GuidePlatform } from '../types/guide';
+import type { GuidePlatform, PlaystyleMode, WalkthroughStep } from '../types/guide';
 
 function numberedIds(prefix: string, count: number, padWidth = 2): string[] {
   return Array.from(
@@ -10,6 +10,19 @@ function numberedIds(prefix: string, count: number, padWidth = 2): string[] {
 
 // 28 Walkthrough Steps (Ch. 1–18 Base + 2 INTERmission Ch. + Hard Mode & Branch Milestones)
 export const ALL_STEP_IDS: string[] = numberedIds('step', 28);
+
+// Story / Casual steps: Base Ch. 1–18 story + missable cutoffs (excludes Hard/Postgame steps 22 & 24)
+export const BASE_STORY_STEP_IDS: string[] = [
+  ...ALL_STEP_IDS.slice(0, 21),
+  'step-23',
+];
+// INTERmission story + missable cutoff steps (excludes Hard/Postgame step 28)
+export const DLC_STORY_STEP_IDS: string[] = ['step-25', 'step-26', 'step-27'];
+export const STORY_STEP_IDS: string[] = [...BASE_STORY_STEP_IDS, ...DLC_STORY_STEP_IDS];
+
+// Story chapter completion achievements (Base Ch. 1–18 = ach-02..ach-19; DLC Ch. 1–2 = ach-55..ach-56)
+export const BASE_STORY_ACHIEVEMENT_IDS: string[] = numberedIds('ach', 19).slice(1);
+export const DLC_STORY_ACHIEVEMENT_IDS: string[] = ['ach-55', 'ach-56'];
 
 // 26 Base Odd Jobs (6 Ch.3 + 6 Ch.8 + 5 Ch.9 + 9 Ch.14)
 export const ALL_JOB_IDS: string[] = numberedIds('job', 26);
@@ -272,5 +285,172 @@ export function getProgressSummary(
     overallDone,
     overallTotal,
     overallPercent: calcProgressPercent(overallDone, overallTotal),
+  };
+}
+
+export interface PlaystyleModeMeta {
+  id: PlaystyleMode;
+  label: string;
+  shortLabel: string;
+  subtitle: string;
+  description: string;
+}
+
+export const PLAYSTYLE_MODE_OPTIONS: readonly PlaystyleModeMeta[] = [
+  {
+    id: 'story',
+    label: 'Story / Casual · Zero Missables',
+    shortLabel: 'Story / Casual',
+    subtitle: 'Single Run · All Cutoffs',
+    description:
+      'Focuses on a single-pass story run across Base Ch. 1–18 & INTERmission while keeping every single-run missable, steal, weapon, Music Disc, and Point of No Return gate visible. Trims Hard Mode & postgame simulator grinds.',
+  },
+  {
+    id: 'platinum',
+    label: 'Platinum / Trophies',
+    shortLabel: 'Platinum',
+    subtitle: 'All Trophies / Achievements',
+    description:
+      'Tracks the Base Platinum on PlayStation and the unified achievement route on PC, Xbox and Switch 2. Includes required jobs, dresses, music discs, weapon abilities, Battle Intel, simulator bouts and Hard clears; excludes full Bestiary and Manuscript sweeps.',
+  },
+  {
+    id: '100%',
+    label: 'True 100%',
+    shortLabel: 'True 100%',
+    subtitle: 'Complete Play Log',
+    description:
+      'Tracks every single Play Log entry: all 28 steps, 26 Odd Jobs, 9 Dresses, 3 Ch. 14 Resolutions, 31 Discs, 20 Intel, 84 Manuscript books, 29 Combat Bouts, 24 Base Weapons, 163 Enemy Intel Assessed, and all Trophies.',
+  },
+];
+
+export interface PlaystyleProgressSummary {
+  mode: PlaystyleMode;
+  label: string;
+  shortLabel: string;
+  done: number;
+  total: number;
+  percent: number;
+  stepsDone: number;
+  stepsTotal: number;
+}
+
+/**
+ * Determines whether a walkthrough step belongs to the active Playstyle Mode.
+ * GUARANTEES permanent missables and Points of No Return (`chapter-missable` or
+ * steps carrying a Pre-Cutoff Gate) are NEVER hidden in Story / Casual mode.
+ */
+export function isStepIncludedInPlaystyle(
+  step: Pick<WalkthroughStep, 'campaign' | 'kind' | 'scopes' | 'preCutoffGate' | 'recoveryStatus'>,
+  playstyle: PlaystyleMode,
+  platform: GuidePlatform,
+): boolean {
+  if (step.campaign === 'INTERmission') {
+    if (platform === 'ps4' || (playstyle === 'platinum' && platform === 'ps5')) return false;
+  }
+  return playstyle !== 'story' || step.kind !== 'hard-postgame' ||
+    Boolean(step.preCutoffGate) || step.recoveryStatus === 'permanent-save-trap' ||
+    step.scopes.includes('chapter-missable');
+}
+
+const BASE_ROUTE_STEPS = ALL_STEP_IDS.slice(0, 24);
+const BASE_TROPHY_BOUTS = ALL_SIM_IDS.slice(0, 25);
+const STORY_ACHIEVEMENT_IDS = [...BASE_STORY_ACHIEVEMENT_IDS, ...DLC_STORY_ACHIEVEMENT_IDS];
+
+export function getPlaystyleProgress(
+  checked: Record<string, true>,
+  platform: GuidePlatform,
+  playstyle: PlaystyleMode,
+): PlaystyleProgressSummary {
+  const meta =
+    PLAYSTYLE_MODE_OPTIONS.find((opt) => opt.id === playstyle) ?? PLAYSTYLE_MODE_OPTIONS[2]!;
+  const isPs4Base = platform === 'ps4';
+
+  if (playstyle === '100%') {
+    const full = getProgressSummary(checked, platform);
+    const stepScope = isPs4Base ? BASE_ROUTE_STEPS : ALL_STEP_IDS;
+    return {
+      mode: playstyle,
+      label: meta.label,
+      shortLabel: meta.shortLabel,
+      done: full.overallDone,
+      total: full.overallTotal,
+      percent: full.overallPercent,
+      stepsDone: countChecked(checked, stepScope),
+      stepsTotal: stepScope.length,
+    };
+  }
+
+  if (playstyle === 'story') {
+    const stepScope = isPs4Base ? BASE_STORY_STEP_IDS : STORY_STEP_IDS;
+    const storyAchScope = isPs4Base ? BASE_STORY_ACHIEVEMENT_IDS : STORY_ACHIEVEMENT_IDS;
+    const stepsDone = countChecked(checked, stepScope);
+    const done =
+      stepsDone +
+      countChecked(checked, ALL_BASE_WEAPON_IDS) +
+      countChecked(checked, ALL_DISC_IDS) +
+      countChecked(checked, storyAchScope) +
+      (isPs4Base
+        ? 0
+        : countChecked(checked, ALL_FLYER_IDS) +
+          countChecked(checked, ALL_FORT_CONDOR_NORMAL_IDS));
+    const total =
+      stepScope.length +
+      ALL_BASE_WEAPON_IDS.length +
+      ALL_DISC_IDS.length +
+      storyAchScope.length +
+      (isPs4Base ? 0 : ALL_FLYER_IDS.length + ALL_FORT_CONDOR_NORMAL_IDS.length);
+
+    return {
+      mode: playstyle,
+      label: meta.label,
+      shortLabel: meta.shortLabel,
+      done,
+      total,
+      percent: calcProgressPercent(done, total),
+      stepsDone,
+      stepsTotal: stepScope.length,
+    };
+  }
+
+  // PS5's DLC trophy pack doesn't count toward the PlayStation Platinum.
+  const basePlatinum = isPs4Base || platform === 'ps5';
+  const stepScope = basePlatinum ? BASE_ROUTE_STEPS : ALL_STEP_IDS;
+  const simScope = basePlatinum ? BASE_TROPHY_BOUTS : ALL_SIM_IDS;
+  const achScope = basePlatinum ? BASE_CORE_ACHIEVEMENT_IDS : INTERGRADE_CORE_ACHIEVEMENT_IDS;
+  const stepsDone = countChecked(checked, stepScope);
+
+  const done =
+    stepsDone +
+    countChecked(checked, ALL_JOB_IDS) +
+    countChecked(checked, ALL_DRESS_IDS) +
+    countChecked(checked, ALL_DISC_IDS) +
+    countChecked(checked, ALL_INTEL_IDS) +
+    countChecked(checked, simScope) +
+    countChecked(checked, ALL_BASE_WEAPON_IDS) +
+    countChecked(checked, achScope) +
+    (basePlatinum
+      ? 0
+      : countChecked(checked, ALL_FLYER_IDS) + countChecked(checked, ALL_FORT_CONDOR_IDS));
+
+  const total =
+    stepScope.length +
+    ALL_JOB_IDS.length +
+    ALL_DRESS_IDS.length +
+    ALL_DISC_IDS.length +
+    ALL_INTEL_IDS.length +
+    simScope.length +
+    ALL_BASE_WEAPON_IDS.length +
+    achScope.length +
+    (basePlatinum ? 0 : ALL_FLYER_IDS.length + ALL_FORT_CONDOR_IDS.length);
+
+  return {
+    mode: playstyle,
+    label: meta.label,
+    shortLabel: meta.shortLabel,
+    done,
+    total,
+    percent: calcProgressPercent(done, total),
+    stepsDone,
+    stepsTotal: stepScope.length,
   };
 }

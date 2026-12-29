@@ -10,6 +10,7 @@ import {
   Flame,
   Shield,
   ShieldAlert,
+  ShoppingBag,
   Sparkles,
   Swords,
   Target,
@@ -20,9 +21,11 @@ import type {
   BossLoadoutGuide,
   CombatBoutEntry,
   EnemyIntelEntry,
+  InlineShopHighlight,
   ManuscriptEntry,
   MusicDiscEntry,
   OddJobEntry,
+  ShopEntry,
   WalkthroughRouteGuide,
 } from '../../types/guide';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
@@ -524,6 +527,112 @@ export const AchievementDossierBody = memo(function AchievementDossierBody({
         />
         <SpoilerText text={ach.guideTip} spoilerSafe={spoilerSafe} allowReveal />
       </p>
+    </div>
+  );
+});
+
+export const InlineShopHighlightBody = memo(function InlineShopHighlightBody({
+  highlight,
+  linkedShop,
+  spoilerSafe,
+}: {
+  highlight: InlineShopHighlight;
+  linkedShop?: ShopEntry;
+  spoilerSafe?: boolean;
+}) {
+  return (
+    <div className="mako-plate space-y-2.5 p-3.5 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h4 className="inline-flex items-center gap-1.5 font-hud text-sm font-bold text-[var(--text-primary)] sm:text-base">
+          <ShoppingBag
+            className="h-4 w-4 shrink-0 text-[var(--accent-mako-strong)]"
+            aria-hidden="true"
+          />
+          <span>
+            <SpoilerText text={highlight.vendorLabel} spoilerSafe={spoilerSafe} />
+          </span>
+        </h4>
+        <span className="mako-badge-teal rounded-[2px] px-2 py-0.5 font-mono text-[10px] font-bold">
+          {highlight.recommendedBuys.length} Recommended Buy
+          {highlight.recommendedBuys.length === 1 ? '' : 's'}
+        </span>
+      </div>
+
+      <p className="leading-relaxed text-[var(--text-secondary)]">
+        <SpoilerText text={highlight.unlockContext} spoilerSafe={spoilerSafe} />
+      </p>
+
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-left text-xs">
+          <thead>
+            <tr className="border-b border-[var(--border-subtle)] font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+              <th className="py-1.5 pr-3">Recommended Item</th>
+              <th className="py-1.5 pr-3">Price</th>
+              <th className="py-1.5">Why Buy Here</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[var(--border-subtle)]">
+            {highlight.recommendedBuys.map((buy, idx) => (
+              <tr key={`${highlight.shopId}-buy-${idx}`}>
+                <td className="py-1.5 pr-3 font-semibold text-[var(--text-primary)]">
+                  <SpoilerText text={buy.item} spoilerSafe={spoilerSafe} />
+                </td>
+                <td className="whitespace-nowrap py-1.5 pr-3 font-mono font-bold text-[var(--accent-amber-strong)]">
+                  {buy.price}
+                </td>
+                <td className="py-1.5 text-[var(--text-secondary)]">
+                  {buy.note ? (
+                    <SpoilerText text={buy.note} spoilerSafe={spoilerSafe} />
+                  ) : (
+                    '—'
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {linkedShop && linkedShop.stock.length > 0 && (
+        <details className="group mako-inset overflow-hidden">
+          <summary className="mako-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-[11px] font-bold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] [&::-webkit-details-marker]:hidden">
+            <span className="font-mono uppercase tracking-wider text-[var(--accent-cyan-strong)]">
+              Full Vendor Stock ({linkedShop.name} · {linkedShop.stock.length} items)
+            </span>
+            <ChevronDown
+              className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <div className="space-y-1.5 border-t border-[var(--border-subtle)] bg-[var(--bg-ground)] p-2.5">
+            {linkedShop.notes && (
+              <p className="text-[11px] text-[var(--text-muted)]">
+                <SpoilerText text={linkedShop.notes} spoilerSafe={spoilerSafe} />
+              </p>
+            )}
+            <div className="grid gap-1 sm:grid-cols-2">
+              {linkedShop.stock.map((row, idx) => (
+                <div
+                  key={`${linkedShop.id}-full-${idx}`}
+                  className="flex items-baseline justify-between gap-2 rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-plate)] px-2 py-1 text-[11px]"
+                >
+                  <span className="min-w-0 font-medium text-[var(--text-primary)]">
+                    {row.item}
+                    {row.notes ? (
+                      <span className="ml-1 text-[10px] text-[var(--text-muted)]">
+                        ({row.notes})
+                      </span>
+                    ) : null}
+                  </span>
+                  <span className="shrink-0 font-mono font-bold text-[var(--accent-amber-strong)]">
+                    {row.price}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </details>
+      )}
     </div>
   );
 });

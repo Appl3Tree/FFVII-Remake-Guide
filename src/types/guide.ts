@@ -17,6 +17,22 @@ export type GuideScopeTag =
   | 'branch-choice'
   | 'sim-superboss';
 
+export type PlaystyleMode = 'story' | 'platinum' | '100%';
+
+export type RecoveryStatus =
+  | 'chapter-select'
+  | 'single-run-lockin'
+  | 'permanent-save-trap';
+
+export interface CompanionState {
+  playstyle: PlaystyleMode;
+  focusMode: boolean;
+  currentLabel: string;
+  nextCutoff: string;
+  updatedAt: number;
+  gatePickups: Readonly<Record<string, true>>;
+}
+
 export interface GuidePreferences {
   spoilerSafe: boolean;
   theme: 'dark' | 'light';
@@ -58,6 +74,7 @@ export interface CriticalWatchpoint {
   chapterLabel: string;
   title: string;
   severity: 'critical' | 'warning';
+  recoveryStatus?: RecoveryStatus;
   cutoff: string;
   summary: string;
   action: string;
@@ -107,6 +124,53 @@ export interface BossLoadoutGuide {
   note?: string;
 }
 
+export interface BossQuickCard {
+  id: string;
+  bossName: string;
+  spoilerSafeBossName?: string;
+  enemyIntelId?: string;
+  weakness: string;
+  immuneOrResist: string;
+  mustStealOrAssess: string;
+  staggerTrigger: string;
+  killMoveWarning: string;
+  highlightSteal?: boolean;
+}
+
+export interface InlineShopBuy {
+  item: string;
+  price: string;
+  note?: string;
+}
+
+export interface InlineShopHighlight {
+  shopId: string;
+  vendorLabel: string;
+  unlockContext: string;
+  recommendedBuys: InlineShopBuy[];
+}
+
+export type CutoffGateCheckItem = {
+  id: string;
+  label: string;
+  spoilerSafeLabel?: string;
+  modes?: PlaystyleMode[];
+  detail?: string;
+} & (
+  | { kind: 'single'; targetIds: string[] }
+  | { kind: 'localPickup'; targetIds: [string]; alreadyAcquiredId?: string }
+  | { kind: 'runChoice'; options: readonly { id: string; label: string }[] }
+);
+
+export interface PreCutoffGate {
+  id: string;
+  title: string;
+  cutoffTrigger: string;
+  recoveryStatus: RecoveryStatus;
+  recoveryNote: string;
+  checks: CutoffGateCheckItem[];
+}
+
 export interface WalkthroughStep {
   id: string; // step-01..step-28
   chapter: number; // 1..20
@@ -116,10 +180,15 @@ export interface WalkthroughStep {
   title: string;
   spoilerSafeTitle?: string;
   scopes: GuideScopeTag[];
+  recoveryStatus?: RecoveryStatus;
   summary: string;
   objectives: string[];
+  bossQuickCards?: BossQuickCard[];
   routeGuides?: WalkthroughRouteGuide[];
   bossLoadouts?: BossLoadoutGuide[];
+  linkedShopIds?: string[];
+  inlineShops?: InlineShopHighlight[];
+  preCutoffGate?: PreCutoffGate;
   hardModeTip?: string;
   warningBanner?: string;
   linkedJobIds?: string[];

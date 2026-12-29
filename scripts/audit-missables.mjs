@@ -249,6 +249,33 @@ async function main() {
     'Ch. 11 walkthrough step must have a warningBanner warning to Steal Bladed Staff from Eligor',
   );
 
+  // 2b. Phase 5 verified steal fixes: Blast-Ray (ei-027) -> Heavy-Duty Bracer & Grungy Bandit (ei-044) inline in step-16/step-17
+  const blastRay = ENEMY_INTEL_BESTIARY.find((e) => e.id === 'ei-027');
+  check(
+    Boolean(
+      blastRay &&
+        /Steal:\s*Heavy-Duty\s+Bracer/i.test(blastRay.dropsAndSteal) &&
+        /Heavy-Duty\s+Bracer/i.test(blastRay.criticalSteal ?? ''),
+    ),
+    'Blast-Ray (ei-027) must list Steal: Heavy-Duty Bracer (not Ether)',
+  );
+  const step16 = CAMPAIGN_WALKTHROUGH.find((s) => s.id === 'step-16');
+  const step17 = CAMPAIGN_WALKTHROUGH.find((s) => s.id === 'step-17');
+  check(
+    Boolean(
+      step16?.linkedBestiaryIds?.includes('ei-044') &&
+        step16.bossQuickCards?.some((qc) => qc.enemyIntelId === 'ei-044'),
+    ),
+    'step-16 (Ch. 13) must surface Grungy Bandit (ei-044) inline & in Boss Quick-Cards',
+  );
+  check(
+    Boolean(
+      step17?.linkedBestiaryIds?.includes('ei-044') &&
+        step17.bossQuickCards?.some((qc) => qc.enemyIntelId === 'ei-044'),
+    ),
+    'step-17 (Ch. 14) must surface Grungy Bandit (ei-044) inline & in Boss Quick-Cards',
+  );
+
   // 3. Ch. 3, Ch. 8, Ch. 9, Ch. 14, and DLC Ch. 1 (chapter 19) steps carry explicit warningBanner cutoffs / lock-in warnings
   for (const [chNum, label] of [
     [3, 'Ch. 3'],
@@ -415,6 +442,80 @@ async function main() {
         `CAMPAIGN_WALKTHROUGH[${step.id}].bossLoadouts[${loadout.id}].note`,
         cleanSpoilerText(loadout.note ?? '', true),
       );
+    }
+    for (const qc of step.bossQuickCards ?? []) {
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].bossQuickCards[${qc.id}].bossName`,
+        safeTitle(qc.bossName, qc.spoilerSafeBossName, true),
+      );
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].bossQuickCards[${qc.id}].weakness`,
+        cleanSpoilerText(qc.weakness, true),
+      );
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].bossQuickCards[${qc.id}].immuneOrResist`,
+        cleanSpoilerText(qc.immuneOrResist, true),
+      );
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].bossQuickCards[${qc.id}].mustStealOrAssess`,
+        cleanSpoilerText(qc.mustStealOrAssess, true),
+      );
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].bossQuickCards[${qc.id}].staggerTrigger`,
+        cleanSpoilerText(qc.staggerTrigger, true),
+      );
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].bossQuickCards[${qc.id}].killMoveWarning`,
+        cleanSpoilerText(qc.killMoveWarning, true),
+      );
+    }
+    for (const shop of step.inlineShops ?? []) {
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].inlineShops[${shop.shopId}].vendorLabel`,
+        cleanSpoilerText(shop.vendorLabel, true),
+      );
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].inlineShops[${shop.shopId}].unlockContext`,
+        cleanSpoilerText(shop.unlockContext, true),
+      );
+      for (const buy of shop.recommendedBuys) {
+        assertNoSpoilers(
+          `CAMPAIGN_WALKTHROUGH[${step.id}].inlineShops[${shop.shopId}].item`,
+          cleanSpoilerText(`${buy.item} ${buy.note ?? ''}`, true),
+        );
+      }
+    }
+    if (step.preCutoffGate) {
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].preCutoffGate.title`,
+        cleanSpoilerText(step.preCutoffGate.title, true),
+      );
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].preCutoffGate.cutoffTrigger`,
+        cleanSpoilerText(step.preCutoffGate.cutoffTrigger, true),
+      );
+      assertNoSpoilers(
+        `CAMPAIGN_WALKTHROUGH[${step.id}].preCutoffGate.recoveryNote`,
+        cleanSpoilerText(step.preCutoffGate.recoveryNote, true),
+      );
+      for (const checkItem of step.preCutoffGate.checks) {
+        assertNoSpoilers(
+          `CAMPAIGN_WALKTHROUGH[${step.id}].preCutoffGate.checks[${checkItem.id}]`,
+          safeTitle(checkItem.label, checkItem.spoilerSafeLabel, true),
+        );
+        if (checkItem.detail) {
+          assertNoSpoilers(
+            `CAMPAIGN_WALKTHROUGH[${step.id}].preCutoffGate.checks[${checkItem.id}].detail`,
+            cleanSpoilerText(checkItem.detail, true),
+          );
+        }
+        for (const option of checkItem.kind === 'runChoice' ? checkItem.options : []) {
+          assertNoSpoilers(
+            `CAMPAIGN_WALKTHROUGH[${step.id}].preCutoffGate.checks[${checkItem.id}].options[${option.id}]`,
+            cleanSpoilerText(option.label, true),
+          );
+        }
+      }
     }
   }
 

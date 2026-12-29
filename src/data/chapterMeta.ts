@@ -85,7 +85,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 1,
     manuscriptsCount: 1,
     summary:
-      'Sabotage Airbuster’s M-Units, AI Cores, and Big Bomber Shells inside Mako Reactor 5, sync the three Waste Recovery door switches four times for In Lockstep and Disc #02, and grab Sonic Strikers before fighting Airbuster.',
+      'Sabotage Airbuster’s parts inside Mako Reactor 5, sync the switches four times for In Lockstep and Magic Up, and buy Disc #02 at the Gate Office after the required first sync. Grab Sonic Strikers before the boss.',
   },
   {
     chapter: 8,
@@ -259,6 +259,7 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     chapterLabel: 'Ch. 3 / 8 / 9 / 14',
     title: 'Chapter Select Choices Only Lock In on Full Chapter Completion',
     severity: 'critical',
+    recoveryStatus: 'single-run-lockin',
     cutoff: 'Before jumping to another chapter via Chapter Select',
     summary:
       'Weapons, materia, music discs, and manuscripts persist the moment you acquire them, but narrative branch flags (Tifa, Aerith, and Cloud dresses plus Chapter 14 Resolutions) only overwrite your saved state when you finish the entire source chapter.',
@@ -273,6 +274,7 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     chapterLabel: 'Ch. 11',
     title: 'Steal Aerith’s Bladed Staff from Eligor',
     severity: 'critical',
+    recoveryStatus: 'chapter-select',
     cutoff: 'Before defeating Eligor in the Train Graveyard',
     summary:
       'Eligor is the only source of Aerith’s Bladed Staff (Lustrous Shield), which is mandatory for Weapons Expert. Unlike several missed chest weapons, it does not appear in later shops on your first playthrough.',
@@ -301,6 +303,7 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     chapterLabel: 'Ch. 9',
     title: 'Mutually Exclusive Sam vs. Madam M Odd Jobs (24/26 Max Per Run)',
     severity: 'critical',
+    recoveryStatus: 'single-run-lockin',
     cutoff: 'Wall Market choices & massage course before the Colosseum',
     summary:
       'Chapter 9 locks you into either Chocobo Sam’s 2 jobs or Madam M’s 2 jobs alongside shared Burning Thighs. One run can complete at most 24/26 Odd Jobs, and two Hard Mode Ch. 9 runs are required to earn all three Cloud manuscripts.',
@@ -315,6 +318,7 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     chapterLabel: 'DLC Ch. 1',
     title: 'Finish All Flyers & Fort Condor Matches Before Boarding the Train',
     severity: 'critical',
+    recoveryStatus: 'single-run-lockin',
     cutoff: 'Before boarding the Sector 7 train to Shinra HQ',
     summary:
       'Boarding the train closes Sector 7 Slums for the remainder of Episode INTERmission. Any unfinished Happy Turtle Flyers (6) or Fort Condor matches (7 Normal / 7 Hard) force a DLC Ch. 1 Chapter Select replay.',
@@ -329,6 +333,7 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     chapterLabel: 'All Chapters (2026 Update)',
     title: 'Earn Materia for Beginners Before Enabling Max Materia Levels',
     severity: 'warning',
+    recoveryStatus: 'permanent-save-trap',
     cutoff: 'Before enabling Streamlined Progression → Max Materia Levels',
     summary:
       'The January 2026 Streamlined Progression assists do not disable trophies or achievements generally, but Max Materia Levels permanently maxes every materia orb, blocking Materia for Beginners from triggering afterward on that save.',
@@ -343,6 +348,7 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
     chapterLabel: 'Ch. 4',
     title: 'Biker Boy Is Valid on Easy — Aim for 80%+ Remaining HP',
     severity: 'warning',
+    recoveryStatus: 'chapter-select',
     cutoff: 'End of the Chapter 4 Motor Chase sequence',
     summary:
       'Biker Boy does not require Normal or Hard difficulty—Easy is completely valid and much more forgiving. Finishing with 80%+ HP guarantees Jessie’s highest praise tier.',

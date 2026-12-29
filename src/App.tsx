@@ -20,7 +20,8 @@ import {
   X,
 } from 'lucide-react';
 import { CHAPTER_META } from './data/chapterMeta';
-import { getProgressSummary } from './data/progressIds';
+import { getPlaystyleProgress, getProgressSummary } from './data/progressIds';
+import { usePlaystyleMode } from './hooks/useCompanionMode';
 import { useGuideProgress } from './hooks/useGuideProgress';
 import { AtbStaggerGauge } from './components/ui/AtbStaggerGauge';
 import { MeteorCrestSvg } from './components/ui/GameEmblem';
@@ -274,9 +275,16 @@ export function App() {
   const activeOverlayRef = useRef<OverlayKind>('none');
   const prevEffectiveOverlayRef = useRef<OverlayKind | 'conflict'>('none');
 
+  const { playstyle } = usePlaystyleMode();
+
   const summary = useMemo(
     () => getProgressSummary(state.checked, state.preferences.platform),
     [state.checked, state.preferences.platform],
+  );
+
+  const playstyleProgress = useMemo(
+    () => getPlaystyleProgress(state.checked, state.preferences.platform, playstyle),
+    [state.checked, state.preferences.platform, playstyle],
   );
 
   const effectiveOverlay: OverlayKind | 'conflict' = conflict ? 'conflict' : activeOverlay;
@@ -547,17 +555,20 @@ export function App() {
 
           <div className="flex shrink-0 items-center gap-1.5">
             <div className="mako-inset hidden items-center gap-2 px-2.5 py-1 lg:flex">
-              <div className="w-24">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                {playstyle === '100%' ? '100%' : playstyle === 'platinum' ? 'Plat' : 'Story'}
+              </span>
+              <div className="w-20">
                 <AtbStaggerGauge
-                  value={summary.overallDone}
-                  max={summary.overallTotal}
+                  value={playstyleProgress.done}
+                  max={playstyleProgress.total}
                   variant="atb"
                   size="sm"
-                  ariaLabel={`Play Log progress: ${summary.overallPercent}%`}
+                  ariaLabel={`${playstyleProgress.shortLabel} progress: ${playstyleProgress.percent}%`}
                 />
               </div>
               <span className="font-mono text-xs font-bold tabular-nums text-[var(--accent-mako-strong)]">
-                {summary.overallPercent}%
+                {playstyleProgress.percent}%
               </span>
             </div>
 
@@ -718,7 +729,8 @@ export function App() {
               </button>
             </div>
             <span className="font-mono text-xs font-bold text-[var(--text-secondary)]">
-              {summary.platformAchDone}/{summary.platformAchTotal} · {summary.overallPercent}%
+              {playstyleProgress.shortLabel}: {playstyleProgress.percent}% ·{' '}
+              {summary.platformAchDone}/{summary.platformAchTotal}
             </span>
           </div>
         </div>
@@ -822,7 +834,8 @@ export function App() {
           <p className="inline-flex items-center gap-2 font-mono font-semibold text-[var(--text-secondary)]">
             <LinkedMateriaOrbsIcon className="h-4 w-6" />
             <span>
-              {summary.overallDone}/{summary.overallTotal} Play Log ({summary.overallPercent}%)
+              {playstyleProgress.shortLabel}: {playstyleProgress.done}/{playstyleProgress.total} (
+              {playstyleProgress.percent}%)
             </span>
           </p>
         </div>

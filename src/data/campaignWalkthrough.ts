@@ -17,6 +17,18 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Take cover behind fallen debris when Scorpion Sentinel charges Tail Laser, then shatter its Field Generator from behind.',
       'Hard Mode: Defeat Scorpion Sentinel without items to claim Sharpshooter’s Companion Vol. IV (Barret); link Elemental + Lightning on weapons and save MP for healing.',
     ],
+    bossQuickCards: [
+      {
+        id: 'bqc-scorpion-sentinel',
+        bossName: 'Scorpion Sentinel',
+        enemyIntelId: 'ei-081',
+        weakness: 'Lightning',
+        immuneOrResist: 'Immune: Poison, Sleep, Slow, Stop',
+        mustStealOrAssess: 'Assess (#081 — Chapter Select once Assess Materia is unlocked)',
+        staggerTrigger: 'Thunder magic + circle behind to shatter its Field Generator',
+        killMoveWarning: 'Tail Laser — sprint behind fallen steel debris before the beam fires!',
+      },
+    ],
     hardModeTip:
       'Equip Magnify + Healing and Elemental + Lightning on Cloud. Use Prayer or Chakra on trash waves so you enter Scorpion Sentinel near full MP.',
     linkedManuscriptIds: ['ms-18'],
@@ -64,6 +76,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'story',
     title: 'Home Sweet Slum — Arrival, Seventh Heaven & Darts',
     scopes: ['base-story', 'chapter-missable'],
+    recoveryStatus: 'chapter-select',
     summary:
       'Settle into Sector 7 Slums with Tifa (Leather Gloves), receive Iron Blade and Ifrit Summoning Materia, sweep all 4 Sector 7 Music Discs, and top the Seventh Heaven Darts leaderboard in 7 darts or fewer.',
     objectives: [
@@ -71,6 +84,30 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Play Darts inside Seventh Heaven while waiting for Tifa and clear 301 in 7 darts or fewer (e.g., 5× Bullseye + Triple-17) for Heavenly Dart Player and Wedge’s Ch. 4 Luck Up Materia.',
       'Collect all 4 Sector 7 Music Discs: #01 The Prelude (Item Shop, 50 Gil), #03 Tifa’s Theme (Seventh Heaven Jukebox), #04 Barret’s Theme (Sector 7 Undercity Station Item Shop, 50 Gil — also available in Ch. 4), and #27 Hip Hop de Chocobo (DJ behind Seventh Heaven).',
       'Invoke Ifrit in any eligible fight to trigger My First Summon.',
+    ],
+    linkedShopIds: ['shop-s7-item', 'shop-s7-weapon'],
+    inlineShops: [
+      {
+        shopId: 'shop-s7-item',
+        vendorLabel: 'Sector 7 Residential Item Shop & Undercity Station Shop',
+        unlockContext: 'First full Materia & Music Disc vendors in Sector 7 Slums.',
+        recommendedBuys: [
+          { item: 'Music Disc #01 — The Prelude', price: '50 Gil', note: 'Stock: 1 (Residential Item Shop gramophone)' },
+          { item: 'Music Disc #04 — Barret’s Theme', price: '50 Gil', note: 'Stock: 1 (Undercity Station kiosk; also Ch. 4)' },
+          { item: 'Ice & Lightning Materia', price: '500 Gil each', note: 'Needed immediately for Chadley Battle Intel #02' },
+          { item: 'Healing & Deadly Dodge Materia', price: '600 Gil each', note: 'Deadly Dodge boosts Cloud & Tifa crowd control' },
+        ],
+      },
+      {
+        shopId: 'shop-s7-weapon',
+        vendorLabel: 'Sector 7 Slums — Weapon Shop',
+        unlockContext: 'Unlocks alongside free Iron Blade during Neighborhood Watch.',
+        recommendedBuys: [
+          { item: 'Revival Earrings', price: '500 Gil', note: 'Auto-revive safety net for early boss fights' },
+          { item: 'Power Wristguards / Earrings', price: '800 Gil each', note: '+5% STR / MAG early stat accessories' },
+          { item: 'Star Bracelet (Skip if doing Jobs!)', price: '1,600 Gil', note: 'Awarded FREE from Odd Job #6 Just Flew In from the Graveyard' },
+        ],
+      },
     ],
     linkedDiscIds: ['disc-01', 'disc-03', 'disc-04', 'disc-27'],
     linkedWeaponIds: ['wpn-02', 'wpn-13'],
@@ -84,16 +121,84 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'side-hub',
     title: 'Sector 7 Odd Jobs, Chadley & Tifa’s Dress Lock-In',
     scopes: ['base-story', 'branch-choice', 'chapter-missable', 'hard-mode'],
+    recoveryStatus: 'single-run-lockin',
     summary:
       'Clear all 6 Sector 7 Odd Jobs, start Chadley’s Battle Intel Reports (#01–#04), unlock the Alone at Last Discovery in Tifa’s apartment (Stargazer Heights), and finish Chapter 3 to lock in Tifa’s dress choice and Ch. 14 Resolution points.',
     warningBanner:
       'Chapter Select Dress Lock-In: Selecting Tifa’s dress during Alone at Last (Mature / Refined in Intergrade, Sporty, or Exotic) ONLY saves for Chapter 9 if you finish all of Chapter 3! Skipping Alone at Last or doing fewer than 6 jobs defaults Tifa to Mature / Refined.',
     objectives: [
       'Complete Chadley’s Report (Assess 2 enemy types) immediately, then work through Battle Intel Reports #01–#04 (Auto-Cure, Wind, First Strike, ATB Boost).',
-      'Clear all 6 Odd Jobs: Lost Friends, Rat Problem (buy discounted 300 Gil Cleansing Materia), On the Prowl, Chadley’s Report, Nuisance in the Factory, and Just Flew In from the Graveyard (Star Bracelet).',
+      'Clear all 6 Odd Jobs: Lost Friends, Rat Problem (buy discounted 300 Gil Cleansing Materia), On the Prowl, Chadley’s Report, Nuisance in the Factory, and Just Flew In from the Graveyard (Star Bracelet — Chapter Select reminder: Cerulean Drake teaches Algid Aura when Enemy Skill Materia is equipped!).',
       'Complete the purple Alone at Last Discovery in Stargazer Heights to pick Tifa’s dress (grab Crescent Moon Charm) and finish Chapter 3 to commit the choice (+2 per job toward Tifa’s Ch. 14 Resolution).',
       'Hard Mode: Defeat the Doomrats in Rat Problem for The Art of Swordplay Vol. V (Cloud) and the Wrath Hound in On the Prowl for Way of the Fist Vol. IV (Tifa).',
     ],
+    linkedShopIds: ['shop-s7-item'],
+    inlineShops: [
+      {
+        shopId: 'shop-s7-item',
+        vendorLabel: 'Sector 7 Item Shop (Post-Rat Problem Discount) & Chadley Intel Shop',
+        unlockContext: 'Completing Rat Problem unlocks 1-stock discounted Cleansing Materia & Hi-Potions; Chadley sells Report #01–#04 Materia for 100 Gil each.',
+        recommendedBuys: [
+          { item: 'Cleansing Materia (Discounted)', price: '300 Gil', note: 'Stock: 1 — normally 1,500 Gil later!' },
+          { item: 'Hi-Potion (Discounted ×3)', price: '100 Gil each', note: 'Stock: 3 — unlocks after Rat Problem' },
+          { item: 'Wind Materia (Chadley #02)', price: '100 Gil', note: 'First copy from Chadley — essential for flying foes & Rude' },
+          { item: 'First Strike & ATB Boost (Chadley #03/#04)', price: '100 Gil each', note: 'Two of the strongest endgame ATB materia in FFVII Remake' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch03-slums',
+      title: 'Before Finishing Chapter 3 — Sector 7 Odd Jobs & Tifa Dress Lock-In',
+      cutoffTrigger: 'Entering Seventh Heaven to conclude Chapter 3',
+      recoveryStatus: 'single-run-lockin',
+      recoveryNote:
+        'Items & Discs save immediately via Chapter Select, but Tifa’s Alone at Last dress choice and Ch. 14 Resolution points ONLY lock in when you complete all of Chapter 3.',
+      checks: [
+        {
+          id: 'g3-wpn02',
+          kind: 'localPickup',
+          label: 'Acquire Iron Blade (Cloud — Weapon Shop automatic gift)',
+          targetIds: ['pickup-ch03-wpn02'],
+          alreadyAcquiredId: 'wpn-02',
+        },
+        { id: 'g3-disc01', kind: 'single', label: 'Disc #01 — The Prelude (Item Shop, 50 Gil)', targetIds: ['disc-01'] },
+        { id: 'g3-disc03', kind: 'single', label: 'Disc #03 — Tifa’s Theme (Seventh Heaven Jukebox)', targetIds: ['disc-03'] },
+        { id: 'g3-disc04', kind: 'single', label: 'Disc #04 — Barret’s Theme (Station Shop, 50 Gil)', targetIds: ['disc-04'] },
+        { id: 'g3-disc27', kind: 'single', label: 'Disc #27 — Hip Hop de Chocobo (DJ behind bar)', targetIds: ['disc-27'] },
+        { id: 'g3-darts', kind: 'single', label: 'Beat Wedge’s Darts score (≤7 darts → Wedge’s Ch. 4 Luck Up!)', targetIds: ['ach-30'], modes: ['platinum', '100%'] },
+        { id: 'g3-job01', kind: 'single', label: 'Odd Job #01 — Lost Friends', targetIds: ['job-01'], modes: ['platinum', '100%'] },
+        { id: 'g3-job02', kind: 'single', label: 'Odd Job #02 — Rat Problem (unlocks 300 Gil Cleansing)', targetIds: ['job-02'], modes: ['platinum', '100%'] },
+        { id: 'g3-job03', kind: 'single', label: 'Odd Job #03 — On the Prowl', targetIds: ['job-03'], modes: ['platinum', '100%'] },
+        { id: 'g3-job04', kind: 'single', label: 'Odd Job #04 — Chadley’s Report', targetIds: ['job-04'], modes: ['platinum', '100%'] },
+        { id: 'g3-job05', kind: 'single', label: 'Odd Job #05 — Nuisance in the Factory', targetIds: ['job-05'], modes: ['platinum', '100%'] },
+        { id: 'g3-job06', kind: 'single', label: 'Odd Job #06 — Just Flew In from the Graveyard (Star Bracelet)', targetIds: ['job-06'], modes: ['platinum', '100%'] },
+        {
+          id: 'g3-cleansing',
+          kind: 'localPickup',
+          label: 'Discounted Cleansing Materia (300 Gil — Sector 7 Item Shop after Rat Problem)',
+          targetIds: ['pickup-ch03-cleansing'],
+          modes: ['platinum', '100%'],
+        },
+        {
+          id: 'g3-charm',
+          kind: 'localPickup',
+          label: 'Crescent Moon Charm (Stargazer Heights during Alone at Last)',
+          targetIds: ['pickup-ch03-crescent-charm'],
+          modes: ['100%'],
+        },
+        {
+          id: 'g3-dress',
+          kind: 'runChoice',
+          label: 'Confirm Tifa’s dress choice for this run',
+          detail: 'Finish Chapter 3 to save the choice. Mark the dress in the Play Log only after the Chapter 9 reveal.',
+          options: [
+            { id: 'refined', label: 'Mature / Refined (chosen or default)' },
+            { id: 'sporty', label: 'Sporty (chosen at Alone at Last)' },
+            { id: 'exotic', label: 'Exotic (chosen at Alone at Last)' },
+          ],
+        },
+      ],
+    },
     hardModeTip:
       'Both Ch. 3 Hard Manuscripts drop directly from the Odd Job targets (Doomrats & Wrath Hound)—you can skip the remaining 4 jobs on Hard Mode if you want 0–2 jobs for Barret’s Ch. 14 Resolution.',
     linkedJobIds: ['job-01', 'job-02', 'job-03', 'job-04', 'job-05', 'job-06'],
@@ -111,13 +216,39 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'story',
     title: 'Mad Dash — Motor Chase & Sector 7 Raid',
     scopes: ['base-story', 'chapter-missable', 'hard-mode'],
+    recoveryStatus: 'chapter-select',
     summary:
       'Collect Wedge’s Luck Up Materia reward for topping Darts, clear Motor Chase with 80%+ HP for Biker Boy (Easy valid!), grab Revival and Barrier Materia during the Plate raid, and defeat Roche and Enigmatic Spectre.',
     objectives: [
       'Speak with Wedge at the start of the chapter to claim Luck Up Materia (and buy Disc #04 at the station if skipped in Ch. 3).',
       'Complete Motor Chase with 80%+ HP remaining (75%+ minimum praise band) for Biker Boy—Easy difficulty is completely valid.',
-      'Pick up Revival Materia and Barrier Materia during the Sector 7 Plate infiltration and duel Roche on foot (Punisher Mode counters wreck his melee combos; Fire magic pressures him).',
+      'Pick up Revival Materia and Barrier Materia during the Sector 7 Plate infiltration and duel Roche on foot (Punisher Mode counters wreck his melee combos; Fire magic pressures him; Chapter Select Steal: Elixir!).',
       'Hard Mode: Pause and skip Motor Chase (no Manuscript), defeat Roche on foot for The Art of Swordplay Vol. VI (Cloud), and defeat Enigmatic Spectre back in Sector 7 for Way of the Fist Vol. V (Tifa).',
+    ],
+    bossQuickCards: [
+      {
+        id: 'bqc-roche',
+        bossName: 'Roche',
+        enemyIntelId: 'ei-076',
+        weakness: 'Fire',
+        immuneOrResist: 'Immune: Slow, Stop, Berserk',
+        mustStealOrAssess: 'Assess (#076) · Steal: Elixir (Chapter Select w/ Steal Materia)',
+        staggerTrigger: 'Punisher Mode counters on melee dashes + Fire spells',
+        killMoveWarning: 'Ignition Flame & multi-dash sword rush — hold Guard in Punisher Mode!',
+      },
+    ],
+    linkedShopIds: ['shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-base-vending',
+        vendorLabel: 'Sector 7-6 Annex — Employee Housing Vending Machine (Ch. 4)',
+        unlockContext: 'First full-service Shinra vending machine (introduced by Wedge before the warehouse raid).',
+        recommendedBuys: [
+          { item: 'Discounted Hi-Potion (×3) & Ether (×1)', price: '100 Gil each', note: 'Limited discounted stock before the Plate raid' },
+          { item: 'Revival Earrings', price: '500 Gil', note: 'Safety net before Roche & Enigmatic Spectre' },
+          { item: 'Fire / Ice / Lightning Materia', price: '500 Gil each', note: 'Fill missing elemental coverage before Ch. 5' },
+        ],
+      },
     ],
     hardModeTip:
       'Enigmatic Spectre is pressured by interrupting its attacks and heavy burst; bring Elemental + Fire on Cloud for the Shinra warehouse waves and Roche.',
@@ -140,6 +271,32 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Assess Grashtrikes, Queen Grashtrike, Flametroopers, and Crab Warden along the tracks.',
       'Cripple Crab Warden’s legs with Lightning magic to expose its Generator and build stagger quickly; collect Tifa’s Metal Knuckles (Overpower) after victory.',
       'Hard Mode: Defeat Crab Warden for Sharpshooter’s Companion Vol. V (Barret).',
+    ],
+    bossQuickCards: [
+      {
+        id: 'bqc-crab-warden',
+        bossName: 'Crab Warden',
+        enemyIntelId: 'ei-082',
+        weakness: 'Lightning',
+        immuneOrResist: 'Immune: Poison, Sleep, Slow, Stop',
+        mustStealOrAssess: 'Assess (#082) · Post-victory reward: Metal Knuckles (Tifa)',
+        staggerTrigger: 'Cripple Legs & Auxiliary Generator with Lightning magic',
+        killMoveWarning: 'Surge — immediately step off the electrified train rails!',
+      },
+    ],
+    linkedShopIds: ['shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-base-vending',
+        vendorLabel: 'Corkscrew Tunnel — Section E Former Rail Yard Vending Machine',
+        unlockContext: 'Room right past the two flamethrower turrets before Crab Warden.',
+        recommendedBuys: [
+          { item: 'Music Disc #28 — Stamp', price: '50 Gil', note: 'Stock: 1 — chapter-missable without Chapter Select' },
+          { item: 'Discounted Hi-Potion (×3) & Ether (×1)', price: '100 Gil each', note: 'Special vending machine discounts' },
+          { item: 'Discounted Phoenix Down (×1)', price: '100 Gil', note: 'Stock: 1 — cheaper than 300 Gil standard stock' },
+          { item: 'Poison & Barrier Materia', price: '1,500 Gil each', note: 'First vendor appearance if you want early copies' },
+        ],
+      },
     ],
     hardModeTip:
       'Link Elemental + Lightning on Cloud or Tifa’s weapon to shred Crab Warden’s legs and Generator while conserving MP.',
@@ -166,6 +323,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'story',
     title: 'Light the Way',
     scopes: ['base-story', 'chapter-missable', 'hard-mode'],
+    recoveryStatus: 'chapter-select',
     summary:
       'Shut down all three Sector 4 Plate sun lamps, receive Barret’s Light Machine Gun, claim the first Elemental Materia and Music Disc #18, clear the timed ventilation fan battle for Chocobo & Moogle, and grab Tifa’s field Manuscript on Hard.',
     objectives: [
@@ -191,6 +349,59 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
         ],
       },
     ],
+    linkedShopIds: ['shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-base-vending',
+        vendorLabel: 'Plate Ventilation Control Room & Section H Vending Machines (Ch. 6)',
+        unlockContext: 'Accessible via the western small elevator off the H-01 main cargo platform.',
+        recommendedBuys: [
+          { item: 'Music Disc #18 — Electric de Chocobo', price: '50 Gil', note: 'Buy BEFORE hitting the fan console!' },
+          { item: 'Smelling Salts', price: '80 Gil', note: 'First vending appearance (cures Sleep)' },
+          { item: 'Leather Bracer', price: '1,600 Gil', note: 'Catch-up armor if missed in Ch. 5' },
+          { item: 'HP Up / MP Up Materia', price: '2,000 Gil each', note: 'Earliest shop source (MP Up also free below Sun Lamp 3)' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch06-plate',
+      title: 'Before Riding the Final Cargo Elevator Out of Chapter 6',
+      cutoffTrigger: 'Exiting Sector 4 Plate Upper Level after Sun Lamp 3',
+      recoveryStatus: 'chapter-select',
+      recoveryNote:
+        'All Ch. 6 pickups save immediately upon collection via Chapter Select, but grabbing Elemental #1 and Chocobo & Moogle on Run 1 saves a full replay.',
+      checks: [
+        { id: 'g6-disc18', kind: 'single', label: 'Disc #18 — Electric de Chocobo (Control Room Vending, 50 Gil)', targetIds: ['disc-18'] },
+        { id: 'g6-choco', kind: 'single', label: 'Clear 1-min Ventilation Fan fight → Chocobo & Moogle (Cleanup Crew)', targetIds: ['ach-31'] },
+        {
+          id: 'g6-wpn08',
+          kind: 'localPickup',
+          label: 'Acquire Light Machine Gun (Barret — automatic story pickup)',
+          targetIds: ['pickup-ch06-wpn08'],
+          alreadyAcquiredId: 'wpn-08',
+        },
+        {
+          id: 'g6-elemental1',
+          kind: 'localPickup',
+          label: 'Elemental Materia #1 (Platform H-07 via Collapsed Passageway — 1 of 2 Base copies!)',
+          targetIds: ['pickup-ch06-elemental-1'],
+        },
+        {
+          id: 'g6-mp-up',
+          kind: 'localPickup',
+          label: 'Free MP Up Materia (lowered vertical walkway I-beam below Sun Lamp 3)',
+          targetIds: ['pickup-ch06-mp-up'],
+          modes: ['platinum', '100%'],
+        },
+        {
+          id: 'g6-mesmeric',
+          kind: 'localPickup',
+          label: 'Mesmeric Armlet chest (far right of Sun Lamp 3 platform)',
+          targetIds: ['pickup-ch06-mesmeric-armlet'],
+          modes: ['100%'],
+        },
+      ],
+    },
     hardModeTip:
       'On Hard Mode, keep Magnify + Fire/Ice ready for the 1-minute fan-room timer so you can grab Way of the Fist Vol. VI cleanly without resetting.',
     linkedDiscIds: ['disc-18'],
@@ -207,14 +418,68 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'story',
     title: 'A Trap Is Sprung',
     scopes: ['base-story', 'chapter-missable', 'hard-mode'],
+    recoveryStatus: 'chapter-select',
     summary:
       'Infiltrate Mako Reactor 5, loot Tifa’s Sonic Strikers, sabotage Airbuster’s parts, sync the Waste Recovery switches for In Lockstep, Music Disc #02, and Magic Up Materia, and defeat Airbuster.',
     objectives: [
       'Open the purple chest in B5 Connecting Passageway for Tifa’s Sonic Strikers (Focused Strike).',
       'Use Keycards to dispose of Airbuster’s AI Programming Cores, Big Bomber Shells, and M-Units (prioritize Big Bomber Shells & M-Units on Hard Mode).',
-      'Inside Waste Recovery, activate the optional terminal and synchronize all three switches four consecutive times to unlock In Lockstep, Music Disc #02 (Bombing Mission, 50 Gil), and Magic Up Materia.',
+      'Inside Waste Recovery, activate the optional terminal and synchronize all three switches four consecutive times to unlock In Lockstep and Magic Up Materia, then pass through the main synchronized door to Gate Office for Music Disc #02 (Bombing Mission, 50 Gil).',
       'Equip Steal if you want Airbuster’s AI Programming Core, exploit its Lightning and Wind weaknesses, and defeat it on Hard Mode for Sharpshooter’s Companion Vol. VI (Barret).',
     ],
+    bossQuickCards: [
+      {
+        id: 'bqc-airbuster',
+        bossName: 'Airbuster',
+        enemyIntelId: 'ei-083',
+        weakness: 'Lightning, Wind',
+        immuneOrResist: 'Immune: Poison, Sleep, Slow, Berserk',
+        mustStealOrAssess: 'Assess (#083) · Steal: AI Programming Core (sells for 500 Gil)',
+        staggerTrigger: 'Lightning/Wind magic + sabotage Big Bomber Shells & M-Units beforehand',
+        killMoveWarning: 'Tankbuster chest beam & Big Bomber salvo — flank behind its arms!',
+      },
+    ],
+    linkedShopIds: ['shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-base-vending',
+        vendorLabel: 'Mako Reactor 5 — Front Gate / Gate Office Vending Machine (Ch. 7)',
+        unlockContext: 'Right behind the required synchronized security door before Airbuster (4× optional Waste Recovery sync unlocks Magic Up vault).',
+        recommendedBuys: [
+          { item: 'Music Disc #02 — Bombing Mission', price: '50 Gil', note: 'Stock: 1 — buy at Gate Office before walking out to Airbuster!' },
+          { item: 'Discounted Mega-Potion (×3) & Ether / Phoenix Down', price: '300 / 100 Gil', note: 'Special vending machine discounts before Airbuster' },
+          { item: 'Hi-Potion & Echo Mist', price: '300 / 100 Gil', note: 'First standard vending tier for Hi-Potion & Echo Mist' },
+          { item: 'Mesmeric Armlet', price: '1,600 Gil', note: 'Catch-up armor if missed at Ch. 6 Sun Lamp 3' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch07-reactor5',
+      title: 'Before Crossing the Bridge to Airbuster (Chapter 7)',
+      cutoffTrigger: 'Entering the Airbuster arena at the end of Mako Reactor 5',
+      recoveryStatus: 'chapter-select',
+      recoveryNote:
+        'Sonic Strikers also appears as a catch-up buy in Ch. 13/14/16 shops (2,000 Gil), and Disc #02 / In Lockstep are recoverable via Chapter Select.',
+      checks: [
+        {
+          id: 'g7-wpn15',
+          kind: 'localPickup',
+          label: 'Acquire Sonic Strikers (Tifa — B5 Connecting Passageway purple chest)',
+          targetIds: ['pickup-ch07-wpn15'],
+          alreadyAcquiredId: 'wpn-15',
+        },
+        { id: 'g7-lockstep', kind: 'single', label: 'Sync Waste Recovery switches 4× (In Lockstep)', targetIds: ['ach-32'], modes: ['platinum', '100%'] },
+        {
+          id: 'g7-magic-up',
+          kind: 'localPickup',
+          label: 'Magic Up Materia (inside Waste Recovery vault after 4× switch sync)',
+          targetIds: ['pickup-ch07-magic-up'],
+          modes: ['platinum', '100%'],
+        },
+        { id: 'g7-disc02', kind: 'single', label: 'Disc #02 — Bombing Mission (Gate Office Vending, 50 Gil)', targetIds: ['disc-02'] },
+        { id: 'g7-airbuster', kind: 'single', label: 'Assess Airbuster (#083)', targetIds: ['ei-083'], modes: ['100%'] },
+      ],
+    },
     hardModeTip:
       'Airbuster is weak to Lightning and Wind—Elemental + Lightning on armor absorbs or halves its electrical attacks in Phase 2/3, or slot it on Cloud’s weapon for rapid phase pushes.',
     linkedDiscIds: ['disc-02'],
@@ -239,6 +504,28 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'After finishing your chosen Sector 5 Odd Job count, defeat Rude using Wind magic (Aero/Aerora) to fill his stagger bar rapidly.',
       'Hard Mode: Defeat Reno for The Art of Swordplay Vol. VII (Cloud) and Rude for Telluric Scriptures Vol. IV (Aerith).',
     ],
+    bossQuickCards: [
+      {
+        id: 'bqc-reno-ch8',
+        bossName: 'Reno (Ch. 8 Church)',
+        enemyIntelId: 'ei-077',
+        weakness: 'Punisher Mode Counters (No elemental weakness)',
+        immuneOrResist: 'Greater Resist: Lightning · Immune: Slow, Silence, Berserk',
+        mustStealOrAssess: 'Assess (#077) · Ch. 8 Steal: Ether (save Magician’s Bracelet steal for Ch. 12!)',
+        staggerTrigger: 'Guard melee baton dashes in Punisher Mode to counter & pressure instantly',
+        killMoveWarning: 'EM Mines — destroy floating mines immediately before they stun-lock Cloud!',
+      },
+      {
+        id: 'bqc-rude-ch8',
+        bossName: 'Rude (Ch. 8 Sector 5)',
+        enemyIntelId: 'ei-078',
+        weakness: 'Wind',
+        immuneOrResist: 'Lesser Resist: Fire · Immune: Slow, Silence, Berserk (Sleep WORKS!)',
+        mustStealOrAssess: 'Assess (#078) · Ch. 8 Steal: Mega-Potion (save Heavy-Duty Bracer steal for Ch. 12!)',
+        staggerTrigger: 'Aero / Aerora through Aerith’s Arcane Ward (+ Sleep for free setup)',
+        killMoveWarning: 'Spirit Geyser & Shoulder Throw grapple — roll laterally out of ground shockwaves!',
+      },
+    ],
     hardModeTip:
       'Equip Aerith with Wind + Arcane Ward against Rude; cast Sleep on Rude if you need breathing room to heal or set up wards.',
     linkedManuscriptIds: ['ms-07', 'ms-46'],
@@ -254,6 +541,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'side-hub',
     title: 'Sector 5 Odd Jobs, Moogle Emporium & Aerith’s Dress Threshold',
     scopes: ['base-story', 'branch-choice', 'chapter-missable', 'hard-mode'],
+    recoveryStatus: 'single-run-lockin',
     summary:
       'Unlock Moggie’s Moogle Emporium (all four Vol. I Manuscripts and Silver Staff), collect 5 Music Discs, clear Normal Whack-a-Box, challenge Shiva via Chadley (#05–#09), and control your Odd Job total (0–2 / 3–5 / 6) to set Aerith’s dress.',
     warningBanner:
@@ -264,6 +552,110 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Collect all 5 Sector 5 Music Discs: #19 Costa del Sol (Materia Shop), #20 Gold Saucer (Moogle Emporium), #21 Cait Sith’s Theme (Station Vending Machine), #23 Descendant of Shinobi (Station NPC — earliest obtainable here, also available in Ch. 14), and #25 Tango of Tears (Community Center Jukebox).',
       'Advance Chadley’s Battle Intel Reports #05–#09 and defeat Shiva in VR (Fire-weak; unlocks Summon Slayer and Shiva Materia). Hard Mode: Defeat Mark II Monodrives, Hedgehog Pie King, Chromogger, and Venomantises for Telluric Scriptures Vol. V–VIII (Aerith).',
     ],
+    linkedShopIds: ['shop-moogle-emporium', 'shop-s5-materia', 'shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-moogle-emporium',
+        vendorLabel: 'Moogle Emporium (Moggie — Children’s Secret Hideout)',
+        unlockContext: 'Unlocks immediately during Odd Job The Mysterious Moogle Merchant.',
+        recommendedBuys: [
+          { item: 'Moogle Membership Card', price: '1 Moogle Medal', note: 'Required for Moggie’s quest' },
+          { item: 'Music Disc #20 — Gold Saucer', price: '1 Moogle Medal', note: 'Stock: 1' },
+          { item: 'Silver Staff (Aerith)', price: '2 Moogle Medals', note: 'Sorcerous Storm weapon ability' },
+          { item: 'Whistlewind Scarf', price: '3 Moogle Medals', note: 'Starts every battle with bonus ATB' },
+          { item: 'Graveyard Key', price: '1 Moogle Medal', note: 'Required for Paying Respects Odd Job' },
+          { item: 'All 4 Vol. I Weapon Manuscripts', price: '5 Moogle Medals each (20 total)', note: 'Cloud, Barret, Tifa & Aerith — Any Difficulty!' },
+        ],
+      },
+      {
+        shopId: 'shop-s5-materia',
+        vendorLabel: 'Sector 5 Center District Materia & Weapon Shops + Chadley #07',
+        unlockContext: 'Center District plaza + Chadley Battle Intel #05–#09.',
+        recommendedBuys: [
+          { item: 'Music Disc #19 — Costa del Sol', price: '50 Gil', note: 'Stock: 1 (Materia Shop)' },
+          { item: 'Revival Materia', price: '3,000 Gil', note: 'First vendor source — buy spare Raise orbs' },
+          { item: 'HP Up & MP Up Materia', price: '2,000 Gil each', note: 'Core Hard Mode survivability orbs' },
+          { item: 'Titanium Bangle / Caliginous Bracelet', price: '2,000 / 3,200 Gil', note: 'Sector 5 Center District Weapon Shop tier-2 armor' },
+          { item: 'Steal Materia (Chadley Battle Intel #07)', price: '100 Gil', note: 'MANDATORY before Ch. 11 Eligor Bladed Staff steal!' },
+        ],
+      },
+      {
+        shopId: 'shop-base-vending',
+        vendorLabel: 'Sector 5 Undercity Station Vending Machine',
+        unlockContext: '“Music & Potions” kiosk beside the Sector 5 Station exit.',
+        recommendedBuys: [
+          { item: 'Music Disc #21 — Cait Sith’s Theme', price: '50 Gil', note: 'Stock: 1' },
+          { item: 'Ether', price: '500 Gil', note: 'First regular Gil Ether vendor' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch08-sector5',
+      title: 'Before Advancing to Rude & Leaving Sector 5 (Aerith Dress Lock-In)',
+      cutoffTrigger: 'Heading back to Aerith’s house after finishing your chosen Odd Job bracket',
+      recoveryStatus: 'single-run-lockin',
+      recoveryNote:
+        'Items, Weapons & Discs save immediately, but Aerith’s dress tier (0–2 / 3–5 / 6 Odd Jobs) and Ch. 14 Resolution points ONLY commit when you finish all of Chapter 8.',
+      checks: [
+        {
+          id: 'g8-wpn20',
+          kind: 'localPickup',
+          label: 'Acquire Silver Staff (Aerith — Moggie, 2 Moogle Medals)',
+          targetIds: ['pickup-ch08-wpn20'],
+          alreadyAcquiredId: 'wpn-20',
+        },
+        {
+          id: 'g8-wpn03',
+          kind: 'localPickup',
+          label: 'Acquire Nail Bat (Cloud — Kids on Patrol reward)',
+          targetIds: ['pickup-ch08-wpn03'],
+          alreadyAcquiredId: 'wpn-03',
+        },
+        { id: 'g8-disc19', kind: 'single', label: 'Disc #19 — Costa del Sol (S5 Materia Shop, 50 Gil)', targetIds: ['disc-19'] },
+        { id: 'g8-disc20', kind: 'single', label: 'Disc #20 — Gold Saucer (Moggie, 1 Medal)', targetIds: ['disc-20'] },
+        { id: 'g8-disc21', kind: 'single', label: 'Disc #21 — Cait Sith’s Theme (Station Vending, 50 Gil)', targetIds: ['disc-21'] },
+        { id: 'g8-disc23', kind: 'single', label: 'Disc #23 — Descendant of Shinobi (Station NPC; also Ch. 14)', targetIds: ['disc-23'] },
+        { id: 'g8-disc25', kind: 'single', label: 'Disc #25 — Tango of Tears (Community Center Jukebox)', targetIds: ['disc-25'] },
+        { id: 'g8-intel07', kind: 'single', label: 'Battle Intel #07 → Buy Steal Materia from Chadley!', targetIds: ['intel-07'], modes: ['platinum', '100%'] },
+        { id: 'g8-job07', kind: 'single', label: 'Odd Job #07 — The Mysterious Moogle Merchant', targetIds: ['job-07'], modes: ['platinum', '100%'] },
+        { id: 'g8-job08', kind: 'single', label: 'Odd Job #08 — Weapons on a Rampage', targetIds: ['job-08'], modes: ['platinum', '100%'] },
+        { id: 'g8-job09', kind: 'single', label: 'Odd Job #09 — Paying Respects', targetIds: ['job-09'], modes: ['platinum', '100%'] },
+        { id: 'g8-job10', kind: 'single', label: 'Odd Job #10 — Kids on Patrol (Cloud’s Nail Bat)', targetIds: ['job-10'], modes: ['platinum', '100%'] },
+        { id: 'g8-job11', kind: 'single', label: 'Odd Job #11 — A Verified Hero (Normal Whack-a-Box 30k)', targetIds: ['job-11'], modes: ['platinum', '100%'] },
+        { id: 'g8-job12', kind: 'single', label: 'Odd Job #12 — The Angel of the Slums', targetIds: ['job-12'], modes: ['platinum', '100%'] },
+        {
+          id: 'g8-steal-buy',
+          kind: 'localPickup',
+          label: 'Buy Steal Materia from Chadley (100 Gil after Intel #07 — mandatory before Ch. 11 Eligor!)',
+          targetIds: ['pickup-ch08-steal-buy'],
+        },
+        {
+          id: 'g8-whistlewind',
+          kind: 'localPickup',
+          label: 'Whistlewind Scarf (Moggie, 3 Moogle Medals — starting ATB boost)',
+          targetIds: ['pickup-ch08-whistlewind'],
+          modes: ['platinum', '100%'],
+        },
+        {
+          id: 'g8-vol1-ms',
+          kind: 'single',
+          label: 'All 4 Vol. I Weapon Manuscripts (Moggie — 5 Moogle Medals each, Any Difficulty)',
+          targetIds: ['ms-01', 'ms-15', 'ms-29', 'ms-43'],
+          modes: ['100%'],
+        },
+        {
+          id: 'g8-dress',
+          kind: 'runChoice',
+          label: 'Confirm how many Odd Jobs you finished on this run',
+          detail: 'Your current job count determines Aerith’s dress. Finish Chapter 8 to save it; mark the dress in the Play Log after the Chapter 9 reveal.',
+          options: [
+            { id: 'simple-pink', label: '0–2 jobs → Simple Pink' },
+            { id: 'long-pink', label: '3–5 jobs → Long Pink' },
+            { id: 'red', label: 'All 6 jobs → Red' },
+          ],
+        },
+      ],
+    },
     hardModeTip:
       'Side-quest Hard Manuscripts in Ch. 8 drop the instant the target monster dies—even if you do not turn the quest in—letting you farm Vol. V–VIII while keeping Aerith at 0–2 completed jobs for Barret’s Ch. 14 Resolution.',
     linkedJobIds: ['job-07', 'job-08', 'job-09', 'job-10', 'job-11', 'job-12'],
@@ -292,6 +684,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'branch',
     title: 'The Town That Never Sleeps — Wall Market & Sam/Madam M Split',
     scopes: ['base-story', 'branch-choice', 'chapter-missable', 'hard-mode'],
+    recoveryStatus: 'single-run-lockin',
     summary:
       'Cross the Collapsed Expressway for the sole Base Magnify Materia and Disc #22, buy Hardedge, execute your exact Chocobo Sam (+6.5) or Madam M (-4.5) decision recipe across Wall Market, and survive Hell House in the Underground Colosseum.',
     warningBanner:
@@ -301,6 +694,49 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Buy Cloud’s Hardedge (Infinity’s End, 2,000 Gil) at the Wall Market Weapon Shop and grab 4 town Music Discs: #08 Under the Rotting Pizza (alley Jukebox), #10 Honeybee Inn (Pharmacy, 50 Gil), #17 Farm Boy (cowgirl up stairs north of Chadley), and #29 The Midgar Blues (karaoke bar across from the Gym).',
       'Commit every Wall Market choice to your planned route (recommended Run 1: Chocobo Sam recipe for The Johnny Experience; Run 2: Madam M recipe; Run 3: 0 jobs for Cloud’s Simple Black Dress).',
       'Equip all four elemental spells (Fire, Ice, Lightning, Wind) + Poison for Hell House—match the opposite of its glowing window color to fill stagger rapidly. Hard Mode: Defeat Hell House (summons Tonberries & Cutter/Sweeper!) for Telluric Scriptures Vol. IX (Aerith).',
+    ],
+    bossQuickCards: [
+      {
+        id: 'bqc-hell-house',
+        bossName: 'Hell House',
+        enemyIntelId: 'ei-090',
+        weakness: 'Opposite of window color (Red↔Ice, White↔Fire, Blue↔Wind, Green↔Lightning)',
+        immuneOrResist: 'Absorbs active window element · Poison (Bioga) WORKS through shifts!',
+        mustStealOrAssess: 'Assess (#090) · Hard Mode spawns 3× Tonberries & Cutter/Sweeper',
+        staggerTrigger: 'Open with Bioga + fire fast Lv. 1 opposing spells before elemental shift',
+        killMoveWarning: 'God House Mode, Heavensward dive & Hard Tonberries (Triple Slash instantly!)',
+      },
+    ],
+    linkedShopIds: ['shop-base-vending', 'shop-wall-market-item-materia', 'shop-wall-market-weapon'],
+    inlineShops: [
+      {
+        shopId: 'shop-base-vending',
+        vendorLabel: 'Collapsed Expressway — Large Cave-In Vending Machine',
+        unlockContext: 'South upper dead-end bench immediately after Robotic Arm Puzzle 2.',
+        recommendedBuys: [
+          { item: 'Music Disc #22 — Cosmo Canyon', price: '50 Gil', note: 'Stock: 1 — grab before Puzzle 3!' },
+        ],
+      },
+      {
+        shopId: 'shop-wall-market-weapon',
+        vendorLabel: 'Wall Market — Weapon Shop (Ch. 9 Tier)',
+        unlockContext: 'Major midgame weapon, armor & +10% stat accessory upgrade hub.',
+        recommendedBuys: [
+          { item: 'Hardedge (Cloud)', price: '2,000 Gil', note: 'Infinity’s End — highest physical ATK sword!' },
+          { item: 'Mythril Armlet / Studded Bracer', price: '3,200 Gil each', note: 'High-defense midgame armor upgrades' },
+          { item: 'Supernatural Wristguards / Platinum Earrings', price: '5,000 Gil each', note: '+10% STR / +10% MAG accessories' },
+          { item: 'Survival Vest / Timeworn Talisman', price: '5,000 Gil each', note: '+10% VIT / +10% SPR accessories' },
+        ],
+      },
+      {
+        shopId: 'shop-wall-market-item-materia',
+        vendorLabel: 'Wall Market — Pharmacy & Materia Shop (Ch. 9 Tier)',
+        unlockContext: 'First vendor source of Binding Materia (Sleep / Silence / Berserk).',
+        recommendedBuys: [
+          { item: 'Music Disc #10 — Honeybee Inn', price: '50 Gil', note: 'Stock: 1 (Pharmacy counter)' },
+          { item: 'Binding Materia', price: '3,000 Gil', note: 'Sleep / Silence / Berserk — Sleep trivializes Rude, Ghoul & Ch. 17 roof duel!' },
+        ],
+      },
     ],
     routeGuides: [
       {
@@ -376,6 +812,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'branch',
     title: 'Wall Market Odd Jobs, Honeybee Inn & Cloud’s Bridal Dresses',
     scopes: ['base-story', 'branch-choice', 'chapter-missable', 'hard-mode'],
+    recoveryStatus: 'single-run-lockin',
     summary:
       'Clear your active Wall Market Odd Jobs (Squats + Sam or Madam M branch), sweep Aerith’s exclusive Colosseum bouts, ace the Honeybee Inn Dance-Off for Disc #26 and Dancing Queen, defeat Fat Chocobo VR, and view all three bridal outfits.',
     warningBanner:
@@ -386,6 +823,82 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Advance Chadley’s Battle Intel Reports #10–#13 and defeat Fat Chocobo in VR (watch for rare Cactuar #103 spawn to Assess, and use Fat Chocobo’s long stagger with Tifa’s Unbridled Strength / True Strike for 300% Staggering Feat).',
       'Save outside Honeybee Inn: hit 10× Great in practice for Music Disc #26 (Let the Battles Begin! -REMAKE-) and ace the stage performance for Dancing Queen, then buy Music Disc #11 (Don of the Slums, 50 Gil) in Corneo’s Basement and complete the chapter to register Snappy Dresser.',
     ],
+    linkedShopIds: ['shop-colosseum-souvenir', 'shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-colosseum-souvenir',
+        vendorLabel: 'Corneo Colosseum Lobby Souvenir Shop & Basement Vending',
+        unlockContext: 'Colosseum lobby (Ch. 9 pricing) + Corneo Mansion Basement Forbidden Room.',
+        recommendedBuys: [
+          { item: 'Music Disc #11 — Don of the Slums', price: '50 Gil', note: 'Stock: 1 (Corneo Basement Forbidden Room vending machine!)' },
+          { item: 'Discounted Mega-Potion (×3), Ether & Phoenix Down', price: '300 / 100 Gil', note: 'Special stock inside Corneo Basement vending machine' },
+          { item: 'Mr. Cuddlesworth (Wait for Ch. 14!)', price: '500 Gil (250 Gil in Ch. 14)', note: 'Drops to half price during Chapter 14' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch09-wall-market',
+      title: 'Before Entering Corneo’s Mansion & Concluding Chapter 9',
+      cutoffTrigger: 'Finishing Wall Market Odd Jobs, Honeybee Inn & Corneo Mansion reveal',
+      recoveryStatus: 'single-run-lockin',
+      recoveryNote:
+        'Only ONE 2-job branch (Sam OR Madam M) unlocks per run alongside Burning Thighs (max 24/26 in one run). Finish all of Chapter 9 to register all 3 Bridal Dresses.',
+      checks: [
+        {
+          id: 'g9-wpn04',
+          kind: 'localPickup',
+          label: 'Acquire Hardedge (Cloud — Wall Market Weapon Shop, 2,000 Gil)',
+          targetIds: ['pickup-ch09-wpn04'],
+          alreadyAcquiredId: 'wpn-04',
+        },
+        {
+          id: 'g9-wpn21',
+          kind: 'localPickup',
+          label: 'Acquire Arcane Scepter (Aerith — Ch. 9 branch Odd Job reward)',
+          targetIds: ['pickup-ch09-wpn21'],
+          alreadyAcquiredId: 'wpn-21',
+        },
+        { id: 'g9-disc08', kind: 'single', label: 'Disc #08 — Under the Rotting Pizza (alley Jukebox)', targetIds: ['disc-08'] },
+        { id: 'g9-disc10', kind: 'single', label: 'Disc #10 — Honeybee Inn (Pharmacy, 50 Gil)', targetIds: ['disc-10'] },
+        { id: 'g9-disc11', kind: 'single', label: 'Disc #11 — Don of the Slums (Corneo Basement Vending, 50 Gil)', targetIds: ['disc-11'] },
+        { id: 'g9-disc17', kind: 'single', label: 'Disc #17 — Farm Boy (cowgirl north of Chadley)', targetIds: ['disc-17'] },
+        { id: 'g9-disc22', kind: 'single', label: 'Disc #22 — Cosmo Canyon (Collapsed Expressway Vending, 50 Gil)', targetIds: ['disc-22'] },
+        { id: 'g9-disc26', kind: 'single', label: 'Disc #26 — Let the Battles Begin! -REMAKE- (Dance Practice 10× Great)', targetIds: ['disc-26'] },
+        { id: 'g9-disc29', kind: 'single', label: 'Disc #29 — The Midgar Blues (karaoke bar across from Gym)', targetIds: ['disc-29'] },
+        { id: 'g9-job13', kind: 'single', label: 'Odd Job #13 — Burning Thighs (Squats + Champion Belt)', targetIds: ['job-13'], modes: ['platinum', '100%'] },
+        {
+          id: 'g9-magnify',
+          kind: 'localPickup',
+          label: 'Magnify Materia (Collapsed Expressway Arm Puzzle 3 — SOLE Base copy!)',
+          targetIds: ['pickup-ch09-magnify'],
+        },
+        {
+          id: 'g9-binding',
+          kind: 'localPickup',
+          label: 'Binding Materia (Collapsed Expressway Arm Puzzle 2 — Sleep / Silence / Berserk)',
+          targetIds: ['pickup-ch09-binding'],
+          modes: ['platinum', '100%'],
+        },
+        {
+          id: 'g9-dress',
+          kind: 'runChoice',
+          label: 'Confirm Cloud’s Wall Market route for this run',
+          detail: 'Complete the active branch if following it, then finish Chapter 9. Record jobs and revealed dresses separately in their dossiers.',
+          options: [
+            { id: 'sam', label: 'Chocobo Sam — completed Burning Thighs and both Sam jobs' },
+            { id: 'madam-m', label: 'Madam M — completed Burning Thighs and both Madam M jobs' },
+            { id: 'simple-black', label: 'Simple Black — intentionally skipped Wall Market jobs' },
+          ],
+        },
+        {
+          id: 'g9-colosseum',
+          kind: 'single',
+          label: 'Aerith’s Ch. 9-Exclusive Colosseum Bouts (Wild Animals, Shinra Thugs & Slum Outlaws)',
+          targetIds: ['sim-01', 'sim-04', 'sim-05', 'sim-09'],
+          modes: ['platinum', '100%'],
+        },
+      ],
+    },
     hardModeTip:
       'Remember to replay Chapter 9 on Hard Mode via both branches: Madam M’s route drops Cloud Vol. VIII & IX (Beck’s crew & Jury-Rigged Cutter), while Sam’s route drops Cloud Vol. X (2× Bombs).',
     linkedJobIds: ['job-13', 'job-14', 'job-15', 'job-16', 'job-17'],
@@ -406,6 +919,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'story',
     title: 'Rough Waters',
     scopes: ['base-story', 'branch-choice', 'hard-mode'],
+    recoveryStatus: 'single-run-lockin',
     summary:
       'Choose whether Cloud wakes Tifa or Aerith first (+1 tiebreaker for Chapter 14 Resolutions), burn Abzu with Fire magic, and loot Feathered Gloves, Warding Materia #1, and Music Disc #09 in the sewers.',
     objectives: [
@@ -413,6 +927,30 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Defeat Abzu with Fire magic (break its horns and dodge Pounce to pressure it); Hard Mode awards Way of the Fist Vol. VII (Tifa).',
       'After draining the first sluice in Aqueduct 1, open the purple chest for Tifa’s Feathered Gloves (Starshower) and buy Music Disc #09 (The Oppressed, 50 Gil) from the vending machine.',
       'Grab the first Base Warding Materia in Aqueduct 1 before pushing through the Sahagin packs to the Train Graveyard.',
+    ],
+    bossQuickCards: [
+      {
+        id: 'bqc-abzu-ch10',
+        bossName: 'Abzu',
+        enemyIntelId: 'ei-091',
+        weakness: 'Fire',
+        immuneOrResist: 'Immune: Slow (Poison & Sleep WORK!)',
+        mustStealOrAssess: 'Assess (#091) · Steal: Turbo Ether',
+        staggerTrigger: 'Break Horns with Fire magic + evade Pounce to pressure',
+        killMoveWarning: 'Backwater Blast — dodge out of the glowing sewer-pipe lanes!',
+      },
+    ],
+    linkedShopIds: ['shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-base-vending',
+        vendorLabel: 'Sewer System — Aqueduct 1 Vending Machine (Ch. 10)',
+        unlockContext: 'Small room immediately after draining the first aqueduct sluice.',
+        recommendedBuys: [
+          { item: 'Music Disc #09 — The Oppressed', price: '50 Gil', note: 'Stock: 1 — also revisitable in Ch. 14' },
+          { item: 'Binding Materia', price: '3,000 Gil', note: 'Available here if skipped in Wall Market' },
+        ],
+      },
     ],
     hardModeTip:
       'Equip Magnify + Fire and Elemental + Fire on Cloud/Tifa—Abzu and Sahagins all melt to Fire, letting you save MP for healing.',
@@ -430,6 +968,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'story',
     title: 'Haunted',
     scopes: ['base-story', 'chapter-missable', 'hard-mode'],
+    recoveryStatus: 'chapter-select',
     summary:
       'Navigate the Train Graveyard, buy Music Disc #06, open the hidden Switchyard 2 purple chest for Mythril Rod, banish Ghoul for Subversion Materia, and STEAL Aerith’s Bladed Staff from Eligor.',
     warningBanner:
@@ -437,9 +976,78 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     objectives: [
       'Buy Music Disc #06 (Let the Battles Begin!, 50 Gil) from the Maintenance Facility vending machine and loot Gothic Bangle in the Maintenance Hall.',
       'Defeat Ghoul by matching damage to its stance (physical in solid form, Fire/curative magic in ghost form; Poison & Sleep work) to earn Subversion Materia and—on Hard Mode—Telluric Scriptures Vol. X (Aerith).',
-      'Take the side train car path in Switchyard 2 to claim Aerith’s Mythril Rod (Ray of Judgment) from the purple chest.',
+      'Take the side train car path in Switchyard 2 to claim Aerith’s Mythril Rod (Ray of Judgment) from the purple chest (Chapter Select reminder: Cerulean Drakes here also teach Algid Aura for Enemy Skill Materia!).',
       'Equip Steal Materia and steal Aerith’s Bladed Staff (Lustrous Shield) from Eligor before finishing it off! Use Ice magic on the ground, Wind while airborne, and Stop if needed; Hard Mode drops Way of the Fist Vol. VIII (Tifa).',
     ],
+    bossQuickCards: [
+      {
+        id: 'bqc-ghoul',
+        bossName: 'Ghoul',
+        enemyIntelId: 'ei-094',
+        weakness: 'Fire & Cure / Regen (Undead!)',
+        immuneOrResist: 'Immune: Silence, Slow, Stop (Poison & Sleep WORK!)',
+        mustStealOrAssess: 'Assess (#094) · Guaranteed Drop: Subversion Materia',
+        staggerTrigger: 'Physical strikes in solid form; Fire & curative spells in ghost form',
+        killMoveWarning: 'Poltergeist telekinetic object barrage — guard with Steadfast Block!',
+      },
+      {
+        id: 'bqc-eligor',
+        bossName: 'Eligor',
+        enemyIntelId: 'ei-095',
+        weakness: 'Ice (grounded) · Wind (airborne)',
+        immuneOrResist: 'NOT Undead (reflected Cure heals it!) · Immune: Silence, Sleep, Slow (Stop WORKS!)',
+        mustStealOrAssess: 'MUST-STEAL: Bladed Staff (Aerith — ONLY source in FFVII Remake!)',
+        staggerTrigger: 'Wind magic while airborne; shatter Wheels with Ice in Phase 3',
+        killMoveWarning: 'Hard Mode Party Reflect — strip with Breach (Subversion) or heal via Prayer / Chakra!',
+        highlightSteal: true,
+      },
+    ],
+    linkedShopIds: ['shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-base-vending',
+        vendorLabel: 'Train Graveyard — Maintenance Facility 2F Vending Machine',
+        unlockContext: 'East entrance of the Maintenance Facility control room before Ghoul.',
+        recommendedBuys: [
+          { item: 'Music Disc #06 — Let the Battles Begin!', price: '50 Gil', note: 'Stock: 1' },
+          { item: 'Discounted Mega-Potion (×3), Ether (×2) & Phoenix Down (×2)', price: '300 / 100 Gil', note: 'Restock before Ghoul & Eligor' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch11-graveyard',
+      title: 'Before Defeating Eligor & Exiting the Train Graveyard (Chapter 11)',
+      cutoffTrigger: 'Entering the Rail Yard boss arena against Eligor',
+      recoveryStatus: 'chapter-select',
+      recoveryNote:
+        'Bladed Staff NEVER appears in later shops on your first run—if you forgot Steal Materia, restart from the pre-battle checkpoint or replay Ch. 11 via Chapter Select.',
+      checks: [
+        {
+          id: 'g11-wpn23',
+          kind: 'localPickup',
+          label: 'MUST-STEAL: Bladed Staff from Eligor (Aerith — ONLY source!)',
+          targetIds: ['pickup-ch11-wpn23'],
+          alreadyAcquiredId: 'wpn-23',
+        },
+        {
+          id: 'g11-wpn22',
+          kind: 'localPickup',
+          label: 'Acquire Mythril Rod (Aerith — Switchyard 2 side train car purple chest)',
+          targetIds: ['pickup-ch11-wpn22'],
+          alreadyAcquiredId: 'wpn-22',
+        },
+        { id: 'g11-disc06', kind: 'single', label: 'Disc #06 — Let the Battles Begin! (Maintenance Facility Vending, 50 Gil)', targetIds: ['disc-06'] },
+        {
+          id: 'g11-gothic-bangle',
+          kind: 'localPickup',
+          label: 'Gothic Bangle chest (Train Graveyard Maintenance Hall)',
+          targetIds: ['pickup-ch11-gothic-bangle'],
+          modes: ['100%'],
+        },
+        { id: 'g11-ei094', kind: 'single', label: 'Assess Ghoul (#094)', targetIds: ['ei-094'], modes: ['100%'] },
+        { id: 'g11-ei095', kind: 'single', label: 'Assess Eligor (#095)', targetIds: ['ei-095'], modes: ['100%'] },
+      ],
+    },
     bossLoadouts: [
       {
         id: 'loadout-ghoul',
@@ -506,6 +1114,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'story',
     title: 'Fight for Survival',
     scopes: ['base-story', 'hard-mode'],
+    recoveryStatus: 'chapter-select',
     summary:
       'Ascend the Sector 7 Support Pillar under Shinra siege, steal Magician’s Bracelet from Reno and Heavy-Duty Bracer from Rude, and push through the dual-Turk battle.',
     objectives: [
@@ -513,6 +1122,31 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Equip Steal before reaching the top to snatch Magician’s Bracelet (4 materia slots) from Reno and Heavy-Duty Bracer from Rude.',
       'Focus Reno down first with Punisher Mode counters while dodging Rude’s helicopter bombardment, then burst Rude with Wind magic.',
       'Hard Mode: Defeat Reno & Rude at the top of the pillar for Sharpshooter’s Companion Vol. VII (Barret).',
+    ],
+    bossQuickCards: [
+      {
+        id: 'bqc-reno-rude-ch12',
+        bossName: 'Reno & Rude (Support Pillar)',
+        enemyIntelId: 'ei-077',
+        weakness: 'Punisher Counters (Reno) · Wind (Rude)',
+        immuneOrResist: 'Reno resists Lightning · Rude resists Fire (Sleep WORKS on Rude!)',
+        mustStealOrAssess: 'Steal: Magician’s Bracelet (Reno, 4 slots!) & Heavy-Duty Bracer (Rude)',
+        staggerTrigger: 'Sleep Rude → Punisher-counter Reno’s dashes → Aero/Aerora on Rude',
+        killMoveWarning: 'Helicopter strafing run + dual-Turk Pyramid / combo lock!',
+        highlightSteal: true,
+      },
+    ],
+    linkedShopIds: ['shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-base-vending',
+        vendorLabel: 'Sector 7 Support Pillar — Base & 14F Vending Machines (Ch. 12)',
+        unlockContext: 'Earliest vending source of Subversion Materia + 14F pre-boss restock.',
+        recommendedBuys: [
+          { item: 'Subversion Materia', price: '3,000 Gil', note: 'First vendor appearance if you want a 2nd Breach/Dispel orb' },
+          { item: 'Discounted Mega-Potion (×3), Ether (×2) & Phoenix Down (×2)', price: '300 / 100 Gil', note: '14F machine right before Reno & Rude' },
+        ],
+      },
     ],
     hardModeTip:
       'Link Elemental + Lightning on armor to blunt Reno’s EM attacks, and cast Sleep on Rude while finishing Reno so you never eat simultaneous combos.',
@@ -528,20 +1162,69 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'story',
     title: 'A Broken World',
     scopes: ['base-story', 'hard-mode'],
+    recoveryStatus: 'chapter-select',
     summary:
-      'Regroup in Sector 6 Evergreen Park (buy Big Bertha and Disc #15), loot Mythical Amulet upstairs at Aerith’s house, descend into the Underground Test Site for Disc #14, Warding #2, and Healing Carcanet, and freeze Failed Experiment.',
+      'Regroup in Sector 6 Evergreen Park (buy Big Bertha and Disc #15), farm Champion Belts from Grungy Bandit in the Collapsed Expressway Bandits’ Den, descend into the Underground Test Site for Disc #14, Warding #2, and Healing Carcanet, and freeze Failed Experiment.',
     objectives: [
       'Grab Mythical Amulet upstairs in Aerith’s house, then buy Barret’s Big Bertha (Maximum Fury, 2,500 Gil) and Music Disc #15 (On Our Way, 50 Gil) at Evergreen Park.',
+      'While crossing the Collapsed Expressway (Bandits’ Den during Checking on Friends), equip Steal Materia to snatch a farmable Champion Belt (+10% Max HP / +5% STR, 12% base steal rate) from Grungy Bandit (#044) and open the Bandits’ Den chest for Heavy-Duty Bracer!',
       'Inside the Shinra Underground Test Site, collect Music Disc #14 (Main Theme of FFVII, 50 Gil in B1 Break Room), the second Base Warding Materia, and Healing Carcanet.',
       'Steal Poison Materia from Failed Experiment if desired, avoid Lightning (it absorbs Lightning!), and spam Ice magic on its Appendage to expose its Heart and earn Tifa’s Mythril Claws (Chi Trap).',
       'Hard Mode: Defeat Failed Experiment for Sharpshooter’s Companion Vol. VIII (Barret).',
+    ],
+    bossQuickCards: [
+      {
+        id: 'bqc-grungy-bandit-ch13',
+        bossName: 'Grungy Bandit (Bandits’ Den Steal Target)',
+        enemyIntelId: 'ei-044',
+        weakness: 'Fire',
+        immuneOrResist: 'Immune: Berserk (Vulnerable to Poison, Sleep, Slow & Stop)',
+        mustStealOrAssess: 'FARMABLE STEAL: Champion Belt (+10% HP / +5% STR — 12% base rate; extras sell for 5,000 Gil!)',
+        staggerTrigger: 'Evade his heavy charge to pressure → Fire & Focused strikes',
+        killMoveWarning: 'Throttle grapple & Flying Knee — steal first before finishing him off!',
+        highlightSteal: true,
+      },
+      {
+        id: 'bqc-failed-experiment',
+        bossName: 'Failed Experiment',
+        enemyIntelId: 'ei-096',
+        weakness: 'Ice',
+        immuneOrResist: 'ABSORBS Lightning · Immune: Poison, Slow, Stop, Berserk',
+        mustStealOrAssess: 'Assess (#096 & #097 Appendage) · Steal: Poison Materia',
+        staggerTrigger: 'Focus Ice spells on its Appendage to crack open its exposed Heart',
+        killMoveWarning: 'Toxic floor puddles + Unknown Entity swarm — clear adds first!',
+        highlightSteal: true,
+      },
+    ],
+    linkedShopIds: ['shop-evergreen-park', 'shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-evergreen-park',
+        vendorLabel: 'Evergreen Park — Item & Weapon Shops (Ch. 13 Unlock)',
+        unlockContext: 'Sector 6 Slums camp right before entering the Collapsed Expressway.',
+        recommendedBuys: [
+          { item: 'Big Bertha (Barret)', price: '2,500 Gil', note: 'Maximum Fury — Barret’s premier ranged DPS skill!' },
+          { item: 'Music Disc #15 — On Our Way', price: '50 Gil', note: 'Stock: 1 (Item Shop)' },
+          { item: 'Magician’s Bracelet / Heavy-Duty Bracer / Sorcerer’s Armlet', price: '4,800 Gil each', note: '4-slot / high-DEF tier-4 Midgar armor' },
+          { item: 'Gothic Bangle', price: '3,000 Gil', note: 'Balanced 3-slot armor upgrade' },
+        ],
+      },
+      {
+        shopId: 'shop-base-vending',
+        vendorLabel: 'Underground Test Site — B1 Break Room Vending Machine',
+        unlockContext: 'Upper B1 rest room right before Failed Experiment.',
+        recommendedBuys: [
+          { item: 'Music Disc #14 — Main Theme of FFVII', price: '50 Gil', note: 'Stock: 1' },
+          { item: 'Discounted Mega-Potion (×3), Ether (×2) & Phoenix Down (×2)', price: '300 / 100 Gil', note: 'Pre-boss restock' },
+        ],
+      },
     ],
     hardModeTip:
       'Pair Magnify + Ice or Elemental + Ice on Barret/Tifa; clear the Unknown Entities immediately with Maximum Fury or Starshower before focusing Failed Experiment’s Appendage.',
     linkedDiscIds: ['disc-14', 'disc-15'],
     linkedManuscriptIds: ['ms-22'],
     linkedWeaponIds: ['wpn-09', 'wpn-17'],
-    linkedBestiaryIds: ['ei-048', 'ei-068', 'ei-096', 'ei-097'],
+    linkedBestiaryIds: ['ei-044', 'ei-048', 'ei-068', 'ei-096', 'ei-097'],
     linkedAchievementIds: ['ach-14'],
   },
   {
@@ -552,15 +1235,79 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'side-hub',
     title: 'In Search of Hope — Resolutions, Nine Odd Jobs & Divine Gratitude',
     scopes: ['base-story', 'branch-choice', 'chapter-missable', 'hard-mode'],
+    recoveryStatus: 'single-run-lockin',
     summary:
-      'Witness your active Chapter 14 Resolution scene, grab Pedometer Materia, buy Mythril Saber and Steel Pincers, clear all 9 Odd Jobs, Hard Whack-a-Box, Pull-Ups vs. Jules, Battle Intel #14–#19 (Leviathan), and pick up the Angel letter for Elemental #2.',
+      'Witness your active Chapter 14 Resolution scene, grab Pedometer Materia, buy Mythril Saber and Steel Pincers, farm Champion Belts from Grungy Bandit, clear all 9 Odd Jobs, Hard Whack-a-Box, Pull-Ups vs. Jules, Battle Intel #14–#19 (Leviathan), and pick up the Angel letter for Elemental #2.',
     warningBanner:
       'Divine Gratitude & Elemental Materia #2: Completing all 9 Chapter 14 Odd Jobs in a single Ch. 14 run spawns the Guardian Angel letter on the Sector 5–6 path toward the Wall (natural on a 24-job first pass; on Chapter Select cleanup, only Ch. 14’s 9 jobs are needed)—pick it up before scaling the Plate!',
     objectives: [
       'Watch your Chapter 14 Resolution scene (Tifa, Aerith, or Barret based on Ch. 3/8 jobs + Ch. 10 tiebreak) and pick up Pedometer Materia outside Aerith’s house (5,000 steps converts it into AP Up Materia).',
-      'Buy Cloud’s Mythril Saber (Wall Market shop, 3,000 Gil) and Barret’s Steel Pincers (Moogle Emporium, 7 Moogle Medals), and collect 5 town Music Discs: #07 Turks’ Theme (S6-5 Road NPC), #12 Fight On! (Colosseum Souvenir Shop), #16 Good Night, Until Tomorrow (Hotel Lobby NPC), #24 Wutai (Urban Advancement District NPC), and #30 Stand Up (alley left of Honeybee Inn).',
-      'Complete all 9 Odd Jobs (Chocobo Search first for free fast travel, Missing Children [learn Spirit Siphon from Phantom with Enemy Skill!], Tomboy Bandit [Kyrie directly gives Johnny’s Wallet and Corneo’s Vault Key; unlocks The Johnny Experience if Sam’s Ch. 9 path was cleared], Secret Medicine, Subterranean Menace [Barret’s Wrecking Ball + steal Enchanted Ring], The Power of Music, Malicious Goons, Wavering Heart [beat Jules in Pro Pull-Ups for Peeress of Pull-Ups], and Corneo’s Secret Stash [Kyrie’s Vault Key opens Vault #1 Steel Mountain & Vault #2 Collapsed Expressway immediately; only Vault #3 in the Sewers waits for draining the flooded passage after Mischievous Shoat, then turn all 3 Tiaras in to Marle])—collecting all four Any-Difficulty Vol. III Manuscripts.',
+      'Buy Cloud’s Mythril Saber (Wall Market shop, 3,000 Gil) and Barret’s Steel Pincers (Moogle Emporium, 7 Moogle Medals), farm extra Champion Belts (+10% HP / +5% STR) by stealing from Grungy Bandit (#044, 12% base rate) in the Collapsed Expressway Bandits’ Den, and collect 5 town Music Discs: #07 Turks’ Theme (S6-5 Road NPC), #12 Fight On! (Colosseum Souvenir Shop), #16 Good Night, Until Tomorrow (Hotel Lobby NPC), #24 Wutai (Urban Advancement District NPC), and #30 Stand Up (alley left of Honeybee Inn).',
+      'Complete all 9 Odd Jobs (Chocobo Search first for free fast travel, Missing Children [equip Chadley #16 Enemy Skill Materia to learn Spirit Siphon from Phantom #066, plus Self-Destruct from Smoggers #059 in Sector 5 / Expressway!], Tomboy Bandit [Kyrie directly gives Johnny’s Wallet and Corneo’s Vault Key; unlocks The Johnny Experience if Sam’s Ch. 9 path was cleared], Secret Medicine, Subterranean Menace [Barret’s Wrecking Ball + steal Enchanted Ring], The Power of Music, Malicious Goons, Wavering Heart [beat Jules in Pro Pull-Ups for Peeress of Pull-Ups], and Corneo’s Secret Stash [Kyrie’s Vault Key opens Vault #1 Steel Mountain & Vault #2 Collapsed Expressway immediately; only Vault #3 in the Sewers waits for draining the flooded passage after Mischievous Shoat, then turn all 3 Tiaras in to Marle])—collecting all four Any-Difficulty Vol. III Manuscripts.',
       'Score 30,000 in Hard Whack-a-Box (Whack-a-Box Wunderkind + Transference Module), advance Chadley’s Battle Intel #14–#19 and defeat Leviathan in VR (Lightning-weak), then collect the Guardian Angel letter near the Wall for Divine Gratitude and Elemental Materia #2! Hard Mode side jobs yield 7 Hard Manuscripts (Cloud Vol. XI, Barret Vol. IX–XI, Tifa Vol. X–XII).',
+    ],
+    bossQuickCards: [
+      {
+        id: 'bqc-grungy-bandit-ch14',
+        bossName: 'Grungy Bandit (Ch. 14 Bandits’ Den Farm)',
+        enemyIntelId: 'ei-044',
+        weakness: 'Fire',
+        immuneOrResist: 'Immune: Berserk (Vulnerable to Poison, Sleep, Slow & Stop)',
+        mustStealOrAssess: 'FARMABLE STEAL: Champion Belt (12% base steal — best physical accessory pre-Götterdämmerung!)',
+        staggerTrigger: 'Evade heavy charge to pressure → Sleep & Steal until Champion Belt drops',
+        killMoveWarning: 'Don’t burst him down with Fire before landing Steal — equip Steal on Cloud or Tifa!',
+        highlightSteal: true,
+      },
+      {
+        id: 'bqc-type0-behemoth',
+        bossName: 'Type-0 Behemoth (Subterranean Menace)',
+        enemyIntelId: 'ei-098',
+        weakness: 'Cripple Upper & Lower Body first (Magic counters until horns break!)',
+        immuneOrResist: 'Immune: Poison, Sleep, Slow, Stop, Berserk',
+        mustStealOrAssess: 'Assess (#098) · Steal: Enchanted Ring · Reward: Wrecking Ball (Barret)',
+        staggerTrigger: 'Destroy Upper + Lower Body → shatter Horns to expose huge stagger window',
+        killMoveWarning: 'Counter Flare if hit by magic while Horns are intact — stick to melee until crippled!',
+        highlightSteal: true,
+      },
+    ],
+    linkedShopIds: [
+      'shop-wall-market-weapon',
+      'shop-moogle-emporium',
+      'shop-colosseum-souvenir',
+      'shop-s5-materia',
+      'shop-wall-market-item-materia',
+    ],
+    inlineShops: [
+      {
+        shopId: 'shop-wall-market-weapon',
+        vendorLabel: 'Wall Market — Weapon Shop (Ch. 14 Tier)',
+        unlockContext: 'Adds Cloud’s magic-focused Mythril Saber + catch-up Ch. 7–11 weapons.',
+        recommendedBuys: [
+          { item: 'Mythril Saber (Cloud)', price: '3,000 Gil', note: 'Blade Burst — Cloud’s top magic weapon!' },
+          { item: 'Catch-Up Weapons (Nail Bat / Sonic Strikers / Arcane Scepter / Mythril Rod)', price: '2,000 Gil each', note: 'Appear here if missed earlier (Bladed Staff NEVER appears!)' },
+        ],
+      },
+      {
+        shopId: 'shop-moogle-emporium',
+        vendorLabel: 'Moogle Emporium (Moggie — Ch. 14 Tier)',
+        unlockContext: 'Adds Barret’s melee Steel Pincers, quest Mortar & unlimited Turbo Ethers.',
+        recommendedBuys: [
+          { item: 'Steel Pincers (Barret)', price: '7 Moogle Medals', note: 'Charging Uppercut — required for Weapons Expert!' },
+          { item: 'Moogle’s Mortar', price: '1 Moogle Medal', note: 'Required for Secret Medicine Odd Job' },
+          { item: 'Enfeeblement Ring', price: '1 Moogle Medal', note: 'Stock: 1 novelty Toad accessory' },
+          { item: 'Turbo Ether', price: '4 Moogle Medals', note: 'Unlimited restock for Normal / Easy runs' },
+        ],
+      },
+      {
+        shopId: 'shop-colosseum-souvenir',
+        vendorLabel: 'Corneo Colosseum Souvenir Shop & S5 / Wall Market Materia (Ch. 14)',
+        unlockContext: 'Disc #12 required for The Power of Music; plush bombs drop to 50% off.',
+        recommendedBuys: [
+          { item: 'Music Disc #12 — Fight On!', price: '50 Gil', note: 'Required for Betty’s The Power of Music Odd Job' },
+          { item: 'Subversion Materia', price: '3,000 Gil', note: 'S5 & Wall Market Materia Shops (Breach / Dispel)' },
+          { item: 'Enemy Skill, ATB Stagger & HP/MP Absorption (Chadley #14–#19)', price: '100 Gil each', note: 'Unlock via Chadley Battle Intel in Sector 5' },
+        ],
+      },
     ],
     routeGuides: [
       {
@@ -612,7 +1359,9 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     linkedBestiaryIds: [
       'ei-017',
       'ei-039',
+      'ei-044',
       'ei-051',
+      'ei-059',
       'ei-063',
       'ei-066',
       'ei-067',
@@ -630,7 +1379,8 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     order: 18,
     kind: 'story',
     title: 'Colosseum Cleanup, Sewer Return & Bahamut VR',
-    scopes: ['base-story', 'hard-mode', 'sim-superboss'],
+    scopes: ['base-story', 'chapter-missable', 'hard-mode', 'sim-superboss'],
+    recoveryStatus: 'single-run-lockin',
     summary:
       'Sweep all remaining Corneo Colosseum bouts for Legacy Limit manuals and Vol. II Manuscripts, defeat Bahamut for Battle Intel #20 (Intelligence Agent), loot Disc #13 and drain the flooded Sewer passage to open Corneo’s Vault #3, and defeat Abzu & Abzu Shoats.',
     objectives: [
@@ -652,6 +1402,122 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
         ],
       },
     ],
+    bossQuickCards: [
+      {
+        id: 'bqc-abzu-ch14',
+        bossName: 'Abzu & Abzu Shoats (Ch. 14 Rematch)',
+        enemyIntelId: 'ei-091',
+        weakness: 'Fire',
+        immuneOrResist: 'Immune: Slow',
+        mustStealOrAssess: 'Assess Abzu Shoat (#092) & Mischievous Shoat (#093)!',
+        staggerTrigger: 'Magnify + Fire / Triple Slash to wipe Shoats → Fire on Abzu’s Horns',
+        killMoveWarning: 'Shoat pack swarm + Backwater Blast — clear Shoats before focusing Abzu!',
+      },
+    ],
+    linkedShopIds: ['shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-base-vending',
+        vendorLabel: 'Sewer System — Aqueduct 4 Vending Machine (Ch. 14)',
+        unlockContext: 'Small side room along the main Sewer return path.',
+        recommendedBuys: [
+          { item: 'Music Disc #13 — The Chase', price: '50 Gil', note: 'Stock: 1 — do not miss during Leslie’s chase!' },
+          { item: 'Maiden’s Kiss', price: '150 Gil', note: 'Cures Sahagin Prince’s Toad status' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch14-over-the-wall',
+      title: 'POINT OF NO RETURN — Before Scaling the Wall With Corneo’s Grappling Guns',
+      cutoffTrigger: 'Speaking to Leslie at the Urban Advancement District Wall to climb to the Plate',
+      recoveryStatus: 'single-run-lockin',
+      recoveryNote:
+        'Climbing the Wall permanently closes ALL Midgar Slum hubs (Sectors 5, 6 & Wall Market) for the rest of your playthrough! Completing all 9 Ch. 14 Odd Jobs for the Angel letter (Elemental #2) must happen in a single Ch. 14 run.',
+      checks: [
+        {
+          id: 'g14-wpn05',
+          kind: 'localPickup',
+          label: 'Acquire Mythril Saber (Cloud — Wall Market Weapon Shop, 3,000 Gil)',
+          targetIds: ['pickup-ch14-wpn05'],
+          alreadyAcquiredId: 'wpn-05',
+        },
+        {
+          id: 'g14-wpn11',
+          kind: 'localPickup',
+          label: 'Acquire Steel Pincers (Barret — Moggie, 7 Moogle Medals)',
+          targetIds: ['pickup-ch14-wpn11'],
+          alreadyAcquiredId: 'wpn-11',
+        },
+        {
+          id: 'g14-wpn10',
+          kind: 'localPickup',
+          label: 'Acquire Wrecking Ball (Barret — Subterranean Menace reward)',
+          targetIds: ['pickup-ch14-wpn10'],
+          alreadyAcquiredId: 'wpn-10',
+        },
+        { id: 'g14-disc07', kind: 'single', label: 'Disc #07 — Turks’ Theme (S6-5 Road NPC)', targetIds: ['disc-07'] },
+        { id: 'g14-disc12', kind: 'single', label: 'Disc #12 — Fight On! (Colosseum Souvenir Shop, 50 Gil)', targetIds: ['disc-12'] },
+        { id: 'g14-disc13', kind: 'single', label: 'Disc #13 — The Chase (Sewers Aqueduct 4 Vending, 50 Gil)', targetIds: ['disc-13'] },
+        { id: 'g14-disc16', kind: 'single', label: 'Disc #16 — Good Night, Until Tomorrow (Hotel Lobby NPC)', targetIds: ['disc-16'] },
+        { id: 'g14-disc24', kind: 'single', label: 'Disc #24 — Wutai (Urban Advancement District NPC)', targetIds: ['disc-24'] },
+        { id: 'g14-disc30', kind: 'single', label: 'Disc #30 — Stand Up (alley left of Honeybee Inn)', targetIds: ['disc-30'] },
+        { id: 'g14-jobs', kind: 'single', label: 'All 9 Ch. 14 Odd Jobs (#18–#26 incl. Corneo’s Secret Stash)', targetIds: ['job-18', 'job-19', 'job-20', 'job-21', 'job-22', 'job-23', 'job-24', 'job-25', 'job-26'], modes: ['platinum', '100%'] },
+        { id: 'g14-angel', kind: 'single', label: 'Pick up Guardian Angel Letter → Elemental Materia #2 (Divine Gratitude)!', targetIds: ['ach-43'] },
+        { id: 'g14-pullups', kind: 'single', label: 'Beat Jules in Pro Pull-Ups (Peeress of Pull-Ups + Champion Belt)', targetIds: ['ach-42'], modes: ['platinum', '100%'] },
+        { id: 'g14-whack', kind: 'single', label: 'Score 30,000 in Hard Whack-a-Box (Transference Module)', targetIds: ['ach-41'], modes: ['platinum', '100%'] },
+        {
+          id: 'g14-pedometer',
+          kind: 'localPickup',
+          label: 'Pedometer Materia (outside Aerith’s house → converts to AP Up at 5,000 steps)',
+          targetIds: ['pickup-ch14-pedometer'],
+        },
+        {
+          id: 'g14-vault1',
+          kind: 'localPickup',
+          label: 'Corneo Vault #1 Steel Mountain: Prayer Materia, Circlet & Ruby Tiara',
+          targetIds: ['pickup-ch14-vault1-prayer'],
+        },
+        {
+          id: 'g14-vault2',
+          kind: 'localPickup',
+          label: 'Corneo Vault #2 Collapsed Expressway: Diamond Tiara & 2× Moogle Medals',
+          targetIds: ['pickup-ch14-vault2-expressway'],
+          modes: ['platinum', '100%'],
+        },
+        {
+          id: 'g14-vault3',
+          kind: 'localPickup',
+          label: 'Corneo Vault #3 Sewers: Flip drain switch after Mischievous Shoat → Emerald Tiara, Elixir & Enfeeblement Ring',
+          targetIds: ['pickup-ch14-vault3-sewers'],
+          modes: ['platinum', '100%'],
+        },
+        {
+          id: 'g14-vol3-ms',
+          kind: 'single',
+          label: 'All 4 Any-Difficulty Vol. III Manuscripts (Ch. 14 Odd Job rewards)',
+          targetIds: ['ms-03', 'ms-17', 'ms-31', 'ms-45'],
+          modes: ['100%'],
+        },
+        {
+          id: 'g14-bandit',
+          kind: 'single',
+          label: 'Grungy Bandit (#044 — Bandits’ Den farmable Champion Belt steal!)',
+          targetIds: ['ei-044'],
+          modes: ['100%'],
+        },
+        {
+          id: 'g14-res',
+          kind: 'runChoice',
+          label: 'Confirm the Resolution scene you watched on this run',
+          modes: ['100%'],
+          options: [
+            { id: 'tifa', label: 'Tifa’s Resolution' },
+            { id: 'aerith', label: 'Aerith’s Resolution' },
+            { id: 'barret', label: 'Barret’s Resolution' },
+          ],
+        },
+      ],
+    },
     hardModeTip:
       'On Hard Mode Abzu & Shoats, clear the Shoats quickly with Magnify + Fire and Triple Slash so they do not overwhelm Tifa and Cloud while Abzu charges.',
     linkedDiscIds: ['disc-13'],
@@ -669,12 +1535,38 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'story',
     title: 'The Day Midgar Stood Still',
     scopes: ['base-story', 'hard-mode'],
+    recoveryStatus: 'chapter-select',
     summary:
-      'Climb the collapsed Sector 7 Plate wreckage, buy Music Disc #05 (Lurking in the Darkness), loot the Enchanted Ring chest and Magician’s Bracelet, and shoot down The Valkyrie.',
+      'Climb the collapsed Sector 7 Plate wreckage, buy Music Disc #05 (Lurking in the Darkness) and Time Materia, steal Heavy-Duty Bracer from Blast-Ray, loot Enchanted Ring, and shoot down The Valkyrie.',
     objectives: [
-      'Buy Music Disc #05 (Lurking in the Darkness, 50 Gil) from the vending machine on Central Tower 1F and open the Enchanted Ring chest along the climb.',
+      'Buy Music Disc #05 (Lurking in the Darkness, 50 Gil) and Time Materia (5,000 Gil — first vendor source!) from the Central Tower 1F vending machine, open the Enchanted Ring chest, and use Steal on Blast-Ray (#027) for an extra Heavy-Duty Bracer.',
       'Equip Lightning and Wind magic for The Valkyrie—hide behind pillars during Drill Dive and Laser Barrage, then stagger it with Barret’s Maximum Fury and Cloud’s Thunder/Aero spells.',
       'Hard Mode: Defeat The Valkyrie to collect Sharpshooter’s Companion Vol. XII (Barret).',
+    ],
+    bossQuickCards: [
+      {
+        id: 'bqc-valkyrie',
+        bossName: 'The Valkyrie',
+        enemyIntelId: 'ei-084',
+        weakness: 'Lightning, Wind',
+        immuneOrResist: 'Immune: Poison, Sleep, Slow, Stop',
+        mustStealOrAssess: 'Assess (#084) · Ch. 15 Corridor Steal: Heavy-Duty Bracer from Blast-Ray (#027)!',
+        staggerTrigger: 'Lightning / Wind magic + shatter anti-magic barrier in Phase 2',
+        killMoveWarning: 'Drill Dive & Phase 3 Makonoid Satellite Laser — kite into its own red laser!',
+      },
+    ],
+    linkedShopIds: ['shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-base-vending',
+        vendorLabel: 'Collapsed Sector 7 Plate — Central Tower 1F Vending Machine (Ch. 15)',
+        unlockContext: '65M Above Ground Level — FIRST vendor source of Time Materia!',
+        recommendedBuys: [
+          { item: 'Music Disc #05 — Lurking in the Darkness', price: '50 Gil', note: 'Stock: 1' },
+          { item: 'Time Materia', price: '5,000 Gil', note: 'First shop source for Haste / Stop!' },
+          { item: 'Discounted Mega-Potion (×3), Ether (×2) & Phoenix Down (×2)', price: '300 / 100 Gil', note: 'Special vending machine stock' },
+        ],
+      },
     ],
     hardModeTip:
       'Equip Barret with Elemental + Lightning on his weapon and Manaward/Barrier to survive The Valkyrie’s laser sweeps cleanly.',
@@ -691,6 +1583,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'story',
     title: 'The Belly of the Beast',
     scopes: ['base-story', 'chapter-missable', 'hard-mode'],
+    recoveryStatus: 'chapter-select',
     summary:
       'Infiltrate Shinra HQ, loot Tifa’s Purple Pain, pay Hart 10,000 Gil for Barret’s EKG Cannon, collect the final Music Disc #31 (Disc Jockey!), clear the 63F Normal Combat Simulator bouts, and defeat Specimen H0512.',
     objectives: [
@@ -699,6 +1592,67 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'On 63F Upper Level, interact with the Jukebox beside the Combat Simulator Lounge for Music Disc #31 (Scarlet’s Theme, Free) to complete Disc Jockey (31/31), then clear all 6 available Normal Combat Simulator bouts (Mayor Is Best, Cloud/Barret/Tifa SOLDIER Trainees, High Flyers [Gil Up], Team Ragbag [EXP Up]).',
       'Loot Iron Maiden in the Exhibition Hall (or steal from M.O.T.H. Units), steal Timeworn Talisman from Specimen H0512, and defeat it on Hard Mode for The Art of Swordplay Vol. XII (Cloud).',
     ],
+    bossQuickCards: [
+      {
+        id: 'bqc-specimen-h0512',
+        bossName: 'Specimen H0512',
+        enemyIntelId: 'ei-087',
+        weakness: 'None (Fire pressures H0512-OPT minions)',
+        immuneOrResist: 'Immune: Poison, Sleep, Slow, Stop',
+        mustStealOrAssess: 'Assess BOTH #087 & #088 H0512-OPT · Steal: Timeworn Talisman',
+        staggerTrigger: 'Focus physical & Focused skills on its Left Claw to cripple & stagger',
+        killMoveWarning: 'Mako Poison Breath — equip Star Pendant or Warding + Poison on armor!',
+        highlightSteal: true,
+      },
+    ],
+    linkedShopIds: ['shop-shinra-63f', 'shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-shinra-63f',
+        vendorLabel: 'Shinra Building 63F Consolidated Recreation Shop + Hart (62F)',
+        unlockContext: 'Final full-service Base shop; stocks missed Ch. 7–14 weapons (EXCLUDES Bladed Staff!).',
+        recommendedBuys: [
+          { item: 'EKG Cannon (Barret — pay Hart on 62F!)', price: '10,000 Gil', note: 'Speak to Hart outside Mayor Domino’s office!' },
+          { item: 'Cog Bangle', price: '4,000 Gil', note: 'Balanced 3-slot Shinra HQ armor' },
+          { item: 'Geometric Bracelet / Supreme Bracer / Rune Armlet', price: '6,400 Gil each', note: '4-slot / high-stat endgame vendor armor' },
+          { item: 'Time Materia', price: '5,000 Gil', note: 'Grab a 2nd Haste orb for Magnify + Time' },
+          { item: 'Missed Catch-Up Weapons (if any)', price: '2,000–3,000 Gil', note: 'Only missed chest/quest weapons appear — Bladed Staff NEVER appears!' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch16-shinra-hq',
+      title: 'Before Entering Hojo’s 64F Boardroom & Specimen H0512 (Chapter 16)',
+      cutoffTrigger: 'Proceeding past 63F Recreation Lounge toward 64F / Hojo’s Lab',
+      recoveryStatus: 'chapter-select',
+      recoveryNote:
+        'Once you trigger the 64F conference sequence, 62F (Hart) and 63F (Jukebox & Shop) lock for the rest of Chapter 16—recoverable via Chapter Select.',
+      checks: [
+        {
+          id: 'g16-wpn18',
+          kind: 'localPickup',
+          label: 'Acquire Purple Pain (Tifa — 1F Lobby solo climb balcony purple chest)',
+          targetIds: ['pickup-ch16-wpn18'],
+          alreadyAcquiredId: 'wpn-18',
+        },
+        {
+          id: 'g16-iron-maiden',
+          kind: 'localPickup',
+          label: 'Iron Maiden chest (3F Elevator Hall → Exhibition Hall right door — 124 DEF armor)',
+          targetIds: ['pickup-ch16-iron-maiden'],
+          modes: ['platinum', '100%'],
+        },
+        {
+          id: 'g16-wpn12',
+          kind: 'localPickup',
+          label: 'Acquire EKG Cannon (Barret — pay Hart 10,000 Gil outside 62F office!)',
+          targetIds: ['pickup-ch16-wpn12'],
+          alreadyAcquiredId: 'wpn-12',
+        },
+        { id: 'g16-disc31', kind: 'single', label: 'Disc #31 — Scarlet’s Theme (63F Combat Sim Lounge Jukebox — Free!)', targetIds: ['disc-31'] },
+        { id: 'g16-sims', kind: 'single', label: '63F Normal Combat Simulator Bouts (Gil Up & EXP Up Materia!)', targetIds: ['sim-12', 'sim-13', 'sim-14', 'sim-15', 'sim-17', 'sim-18'], modes: ['platinum', '100%'] },
+      ],
+    },
     hardModeTip:
       'Link Warding + Poison on armor (or equip Star Pendant) against Specimen H0512’s toxic fumes, wipe H0512-OPT minions with Triple Slash, and target its Left Claw to stagger.',
     linkedDiscIds: ['disc-31'],
@@ -716,11 +1670,12 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'story',
     title: 'Deliverance from Chaos — Hojo’s Lab & The Drum',
     spoilerSafeTitle: 'Deliverance from Chaos — Laboratory Escape & Multi-Boss Gauntlet',
-    scopes: ['base-story', 'hard-mode'],
+    scopes: ['base-story', 'chapter-missable', 'hard-mode'],
+    recoveryStatus: 'chapter-select',
     summary:
       'Loot Aerith’s Reinforced Staff and Cloud’s Twin Stinger (finishing all 24 Base weapons for Weapons Expert), grab top-tier Chain Bangle and Force Bracelet, and battle through five consecutive boss encounters.',
     objectives: [
-      'Immediately at the start of A Way Out, open the purple chest in Aerith’s room for Reinforced Staff (ATB Ward), and in The Drum 1st Ward open the purple chest on the left at the foot of the stairs right after M.O.T.H. Unit for Cloud’s Twin Stinger (Counterstance)—master all 24 weapon abilities for Weapons Expert.',
+      'Immediately at the start of A Way Out, open the purple chest in Aerith’s room for Reinforced Staff (ATB Ward), and in The Drum 1st Ward open the purple chest on the left at the foot of the stairs right after M.O.T.H. Unit for Cloud’s Twin Stinger (Counterstance — you can also Steal extra 124-DEF Iron Maiden armors from M.O.T.H. Units in Wards 1 & 2!)—master all 24 weapon abilities for Weapons Expert.',
       'Sweep all three endgame armor chests in The Drum: Force Bracelet (3rd Ward cage switch after 2× Zenene), Astral Cuff (2nd Ward hallway right around crates after 2× Zenene), and Chain Bangle (2nd Ward far-right corner before the stairs after rescuing Red XIII — single fixed Base pickup!).',
       'Defeat Brain Pod (beware Poison & Stop), Swordipede (split party fight), the 69F experimental boss (sever tentacles in Phase 3), the roof executive duel (sever the link between boss & hound, counter reloads with Braver for instant stagger), and the heavy assault mech (destroy Barrier Drones first, interrupt arm charges, hold □ during the elevator cutscene to swap gear onto Barret).',
       'Hard Mode: Defeat Swordipede (Aerith Vol. XII), Jenova Dreamweaver (Tifa Vol. XIV), Rufus & Darkstar (Cloud Vol. XIV), and The Arsenal (Aerith Vol. XIII) for four story Manuscripts.',
@@ -742,6 +1697,87 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
         ],
       },
     ],
+    bossQuickCards: [
+      {
+        id: 'bqc-rufus-darkstar',
+        bossName: 'Rufus & Darkstar',
+        spoilerSafeBossName: 'Ch. 17 Roof Executive Duel',
+        enemyIntelId: 'ei-079',
+        weakness: 'Braver Counter on Reload (Sleep WORKS!)',
+        immuneOrResist: 'Auto-parries casual frontal melee · Immune: Slow, Silence, Berserk',
+        mustStealOrAssess: 'Assess BOTH #079 & #080 Guard Hound!',
+        staggerTrigger: 'Sever link → hit Reload (or Sleeping target) with Braver = instant 100% Stagger!',
+        killMoveWarning: 'Guns Akimbo & Corkscrew — guard shotgun volleys, side-dodge Bright Lights!',
+      },
+      {
+        id: 'bqc-arsenal',
+        bossName: 'The Arsenal',
+        enemyIntelId: 'ei-085',
+        weakness: 'Lightning (Main Body) · Wind (Barrier Drones)',
+        immuneOrResist: 'High Physical resist until staggered · Immune: Poison, Sleep, Slow, Stop',
+        mustStealOrAssess: 'Assess (#085) · Hold □ during elevator cutscene to swap gear onto Barret!',
+        staggerTrigger: 'Destroy all 3 Barrier Drones → interrupt arm charge with Overcharge / Focused Shot',
+        killMoveWarning: 'Cry Havoc laser wipe timer — hide behind final rubble or survive via Lv. 6 Reprieve!',
+      },
+    ],
+    linkedShopIds: ['shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-base-vending',
+        vendorLabel: 'The Drum & 70F Heliport Vending Machines (Ch. 17)',
+        unlockContext: 'Passages B/D/F/H inside The Drum & 70F Heliport before the roof duel.',
+        recommendedBuys: [
+          { item: 'Geometric Bracelet / Supreme Bracer / Rune Armlet', price: '6,400 Gil each', note: 'Fill out 4-slot armor across all 4 party members' },
+          { item: 'Discounted Mega-Potion (×3), Ether (×2) & Phoenix Down (×2)', price: '300 / 100 Gil', note: '70F Heliport restock on Normal / Easy' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-ch17-drum-exit',
+      title: 'Before Taking the Drum Reunion Elevator to 69F (Chapter 17)',
+      cutoffTrigger: 'Pulling the reunion lever after Swordipede & riding the Drum elevator up',
+      recoveryStatus: 'chapter-select',
+      recoveryNote:
+        'Leaving The Drum locks out Twin Stinger and the sole Base Chain Bangle chest for the rest of Chapter 17 (recoverable via Chapter Select).',
+      checks: [
+        {
+          id: 'g17-wpn24',
+          kind: 'localPickup',
+          label: 'Acquire Reinforced Staff (Aerith — starting room purple chest)',
+          targetIds: ['pickup-ch17-wpn24'],
+          alreadyAcquiredId: 'wpn-24',
+        },
+        {
+          id: 'g17-wpn06',
+          kind: 'localPickup',
+          label: 'Acquire Twin Stinger (Cloud — 1st Ward stairs purple chest after M.O.T.H. Unit!)',
+          targetIds: ['pickup-ch17-wpn06'],
+          alreadyAcquiredId: 'wpn-06',
+        },
+        {
+          id: 'g17-chain-bangle',
+          kind: 'localPickup',
+          label: 'Chain Bangle (2nd Ward far-right corner before stairs after rescuing Red XIII — SOLE Base copy!)',
+          targetIds: ['pickup-ch17-chain-bangle'],
+        },
+        {
+          id: 'g17-force-bracelet',
+          kind: 'localPickup',
+          label: 'Force Bracelet (3rd Ward cage switch after 2× Zenene)',
+          targetIds: ['pickup-ch17-force-bracelet'],
+          modes: ['platinum', '100%'],
+        },
+        {
+          id: 'g17-astral-cuff',
+          kind: 'localPickup',
+          label: 'Astral Cuff (2nd Ward hallway right around crates after 2× Zenene)',
+          targetIds: ['pickup-ch17-astral-cuff'],
+          modes: ['100%'],
+        },
+        { id: 'g17-moth', kind: 'single', label: 'Assess M.O.T.H. Unit (#032 — Steal extra 124-DEF Iron Maiden in Wards 1–2)', targetIds: ['ei-032'], modes: ['100%'] },
+        { id: 'g17-ei035', kind: 'single', label: 'Assess Brain Pod (#035) & Swordipede (#036)', targetIds: ['ei-035', 'ei-036'], modes: ['100%'] },
+      ],
+    },
     bossLoadouts: [
       {
         id: 'loadout-rufus',
@@ -821,6 +1857,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     title: 'Hojo’s Hard Combat Simulator, Top Secrets & Weiss (Intergrade)',
     spoilerSafeTitle: 'Hojo’s Hard Combat Simulator, Top Secrets & Post-INTERmission Superboss',
     scopes: ['hard-mode', 'sim-superboss'],
+    recoveryStatus: 'chapter-select',
     summary:
       'Return to Chapter 17 via Chapter Select to clear Aerith’s SOLDIER Trainees bout, all four Hard 3-C SOLDIER Candidates bouts, Dynamic Duos, Monsters of Legend (Malboro & Bad Breath), Top Secrets (Götterdämmerung), and Intergrade’s post-INTERmission superboss.',
     warningBanner:
@@ -830,6 +1867,30 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Clear Two-Person Team vs. Dynamic Duos and Three-Person Team vs. Monsters of Legend (equip Enemy Skill Materia on your active character and survive Malboro’s Bad Breath to unlock Master of Mimicry + That’s the Smell).',
       'After completing all 20 Battle Intel, all 11 Colosseum bouts, and all 13 prior Simulator bouts, clear Three-Person Team vs. Top Secrets (Shiva → Fat Chocobo → Leviathan → Bahamut + Ifrit → Pride and Joy Prototype) to earn Götterdämmerung and Ultimate Weapon!',
       'Intergrade (PS5/PC/Xbox/Switch 2): After beating Episode INTERmission Ch. 2, defeat Three-Person Team vs. The Immaculate One (dodge Phase 1 named melee strikes to pressure, nuke Phase 2 ranged stance with magic, stagger Phase 3 before Immaculate End) for 2× Götterdämmerung, Base Enemy Intel #115, and Corrupter of the Immaculate.',
+    ],
+    bossQuickCards: [
+      {
+        id: 'bqc-pride-and-joy',
+        bossName: 'Pride and Joy Prototype',
+        spoilerSafeBossName: 'Top Secrets Final Superboss',
+        enemyIntelId: 'ei-086',
+        weakness: 'Lightning',
+        immuneOrResist: 'Immune: Poison, Sleep, Slow, Stop, Berserk',
+        mustStealOrAssess: 'Assess (#086) · Reward: Götterdämmerung (Ultimate Weapon!)',
+        staggerTrigger: 'Flank behind its legs & spam Thundaga / Focused strikes (cripple Arm if grabbed)',
+        killMoveWarning: 'Beam Cannon & lava pools — Elemental + Fire on armor turns floor fire into free healing!',
+      },
+      {
+        id: 'bqc-weiss',
+        bossName: 'Weiss',
+        spoilerSafeBossName: 'Post-INTERmission Simulator Superboss',
+        enemyIntelId: 'ei-115',
+        weakness: 'P1 Dodge-Counter · P2 Magic · P3 Stagger Race',
+        immuneOrResist: 'P1 near-immune to raw hits until pressured · Heavy status immunities',
+        mustStealOrAssess: 'Assess (#115 — Intergrade Base Bestiary cap!) · Reward: 2× Götterdämmerung',
+        staggerTrigger: 'P1 Tifa Parry-dodge named katana strikes; P2 Arcane Ward -aga magic',
+        killMoveWarning: 'Immaculate End — 9,999 party wipe in Phase 3 if not staggered in time!',
+      },
     ],
     hardModeTip:
       'Link Elemental + Fire on armor for Top Secrets so Ifrit heals you during Round 4 and Pride and Joy’s fire puddles become free recovery. Against Weiss, Götterdämmerung still grants ~50% starting Limit gauge and faster Limit build despite the tooltip!',
@@ -864,6 +1925,32 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Assess every distinct phase target during the climactic sequence so Base Enemy Intel #109–#114 register cleanly in one go.',
       'In the final duel, stay defensive with Steadfast Block and Counterstance, and cast the opposing element during Phase 3 elemental infusions.',
       'Hard Mode: Defeat the late-game sequence boss for Sharpshooter’s Companion Vol. XIV (Barret) and the Chapter 18 final boss for Telluric Scriptures Vol. XIV (Aerith).',
+    ],
+    bossQuickCards: [
+      {
+        id: 'bqc-ch18-finale',
+        bossName: 'Whisper Harbinger & Sephiroth',
+        spoilerSafeBossName: 'Ch. 18 Endgame Boss Sequence',
+        enemyIntelId: 'ei-114',
+        weakness: 'Counterstance / Punisher Counters + Opposing Element in P3',
+        immuneOrResist: 'Immune to major debilitating statuses',
+        mustStealOrAssess: 'Assess ALL 6 finale entries (#109–#114) across the sequence!',
+        staggerTrigger: 'Stagger Fate trio to damage core; counter melee & cast opposing element in P3',
+        killMoveWarning: 'Heartless Angel (1 HP AoE — heal immediately!) & final countdown DPS check!',
+      },
+    ],
+    linkedShopIds: ['shop-base-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-base-vending',
+        vendorLabel: 'Midgar Expressway — End of the Road Vending Machine (Ch. 18)',
+        unlockContext: 'Final Base Campaign rest bench & vending machine before the singularity portal.',
+        recommendedBuys: [
+          { item: 'Elixir (Discounted)', price: '1,000 Gil', note: 'Stock: 1 (Normal / Easy runs)' },
+          { item: 'Discounted Mega-Potion (×3), Ether (×2) & Phoenix Down (×2)', price: '300 / 100 Gil', note: 'Final consumable restock' },
+          { item: 'Geometric Bracelet / Supreme Bracer / Rune Armlet', price: '6,400 Gil each', note: 'Last chance to fill 4-slot armor before finale' },
+        ],
+      },
     ],
     hardModeTip:
       'Pause and skip the Motor Ball bike chase on Hard Mode (no Manuscript), equip Revival + Magnify + Healing + Counterstance, and use Götterdämmerung from Top Secrets to trivialize final-phase DPS checks.',
@@ -901,6 +1988,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     kind: 'intermission',
     title: 'Wutai’s Finest — Sector 7 Hub, Happy Turtle Flyers & Fort Condor Normal',
     scopes: ['intermission', 'chapter-missable'],
+    recoveryStatus: 'single-run-lockin',
     summary:
       'Explore Sector 7 Slums as Yuffie (4-Point Shuriken) and Sonon (Marshalist’s Staff), loot Boomerang and Indurate Staff, collect all 6 Happy Turtle Flyers, defeat Ramuh in Chadley’s VR, and beat all 7 Fort Condor Normal opponents BEFORE boarding the train.',
     warningBanner:
@@ -911,6 +1999,72 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Complete Polk’s Fort Condor tutorial and defeat all 7 opponents (Kyrie, Johnny, Shinra Middle Manager, Jessie, Roche, Wedge, and Grandmaster Chadley — Easy allowed) for AP Up Materia, Grandmaster Board unlock, and Game, Set, Master. Rotate the Northern Junk Shop (start/forfeit with Jessie) to buy its 3 exclusive units toward 28/28 Play Log units.',
       'Challenge Chadley’s Research VR to defeat Ramuh (weak to Wind; Sparks are not Intel entries) and earn Ramuh Summoning Materia.',
     ],
+    linkedShopIds: [
+      'shop-dlc-junk-set-1',
+      'shop-dlc-junk-set-2',
+      'shop-dlc-junk-set-3',
+      'shop-dlc-junk-set-4',
+      'shop-dlc-old-snapper',
+      'shop-dlc-s7-weapon',
+      'shop-dlc-item-vending',
+    ],
+    inlineShops: [
+      {
+        shopId: 'shop-dlc-junk-set-2',
+        vendorLabel: 'Northern Sector 7 Junk Shop — All 4 Rotation Sets (Forfeit Trick!)',
+        unlockContext: 'Start & immediately forfeit a Fort Condor match (e.g., Jessie) to cycle Sets 1→4!',
+        recommendedBuys: [
+          { item: 'Set 1: Wind Materia / Iron Maiden / 15-Gil Potions', price: '2,000 / 8,000 / 15 Gil', note: '30%-off Potions across all 4 sets' },
+          { item: 'Set 2: HP Absorption Materia + Security Officer Barracks (Unit)', price: '5,000 / 600 Gil', note: 'SOLE HP Absorption copy in INTERmission + required 28/28 unit!' },
+          { item: 'Set 3: MP Absorption Materia + Missile Launcher (Unit)', price: '5,000 / 300 Gil', note: 'SOLE MP Absorption copy in INTERmission + required 28/28 unit!' },
+          { item: 'Set 4: Luck Up Materia + M.O.T.H. Unit + Elixir', price: '1,000 / 500 / 1,000 Gil', note: 'SOLE Luck Up copy in INTERmission + required 28/28 unit!' },
+        ],
+      },
+      {
+        shopId: 'shop-dlc-old-snapper',
+        vendorLabel: 'Old Snapper’s Condor Coin Shop & Sector 7 Weapon/Item Shops',
+        unlockContext: 'Residential Area — spend Condor Coins as you climb Ranks 1→5.',
+        recommendedBuys: [
+          { item: 'Assassin Board I / II & Unrewarded Rank Boards', price: '2–3 Condor Coins', note: 'Unlocks at Ranks 2–3' },
+          { item: 'Grandmaster Board', price: '5 Condor Coins', note: 'Unlocks at Rank 5 after beating Chadley — zero-cost unit rush!' },
+          { item: 'Supernatural Wristguards / Platinum Earrings', price: '5,000 Gil each', note: 'Sector 7 Weapon Shop (+10% STR / MAG for Yuffie & Sonon)' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-dlc1-train',
+      title: 'POINT OF NO RETURN — Before Boarding the Sector 7 Train to Shinra HQ',
+      cutoffTrigger: 'Speaking to Zhijie / boarding the Sector 7 Pillar train at the end of DLC Ch. 1',
+      recoveryStatus: 'single-run-lockin',
+      recoveryNote:
+        'Boarding the train closes Sector 7 Slums for the remainder of Episode INTERmission! Unfinished Flyers or Fort Condor matches require a DLC Ch. 1 Chapter Select replay.',
+      checks: [
+        { id: 'gdlc1-flyers', kind: 'single', label: 'All 6 Happy Turtle Flyers → Turn in to Old Snapper for Magnify Materia!', targetIds: ['flyer-01', 'flyer-02', 'flyer-03', 'flyer-04', 'flyer-05', 'flyer-06'] },
+        { id: 'gdlc1-fc', kind: 'single', label: 'All 7 Fort Condor Normal Opponents (up to Grandmaster Chadley → AP Up #1)', targetIds: ['fc-n-01', 'fc-n-02', 'fc-n-03', 'fc-n-04', 'fc-n-05', 'fc-n-06', 'fc-n-07'] },
+        { id: 'gdlc1-ramuh', kind: 'single', label: 'Defeat Ramuh in Chadley’s VR (Ramuh Summoning Materia)', targetIds: ['ei-dlc-47'] },
+        {
+          id: 'gdlc1-weapons',
+          kind: 'localPickup',
+          label: 'Boomerang (Sector 7 Clinic) & Indurate Staff (Shipping Facility Connecting Passage purple chest)',
+          targetIds: ['pickup-dlc1-boomerang-indurate'],
+        },
+        {
+          id: 'gdlc1-first-strike',
+          kind: 'localPickup',
+          label: 'First Strike Materia (Abandoned Talagger Factory northeast arena beside Flyer #6)',
+          targetIds: ['pickup-dlc1-first-strike'],
+          modes: ['platinum', '100%'],
+        },
+        {
+          id: 'gdlc1-junk-sets',
+          kind: 'localPickup',
+          label: 'Northern Junk Shop Sets 2–4: HP Absorption, MP Absorption, Luck Up + 3 Exclusive Fort Condor Units',
+          targetIds: ['pickup-dlc1-junk-sets'],
+          modes: ['100%'],
+        },
+        { id: 'gdlc1-wererat', kind: 'single', label: 'Assess Wererat (#30) in Sector 7 Outskirts (DLC Bestiary Trap!)', targetIds: ['ei-dlc-30'], modes: ['100%'] },
+      ],
+    },
     routeGuides: [
       {
         id: 'route-dlc1-slums-pickups',
@@ -993,6 +2147,18 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
         ],
       },
     ],
+    bossQuickCards: [
+      {
+        id: 'bqc-gigantipede',
+        bossName: 'Gigantipede',
+        enemyIntelId: 'ei-dlc-42',
+        weakness: 'Lightning (Tail) · Physical (Head)',
+        immuneOrResist: 'High status immunities (Support Drones are NOT Enemy Intel entries)',
+        mustStealOrAssess: 'Assess (#42) · Earlier Steal: Elixir from Horned Cripshay & Levrikon',
+        staggerTrigger: 'Lightning Elemental Ninjutsu + Banishment III focused on its Tail',
+        killMoveWarning: 'Electrified coil slam & wall-grind sweep — Brumal Form out of its path!',
+      },
+    ],
     hardModeTip:
       'Use Yuffie’s Lightning Elemental Ninjutsu + Banishment III on Gigantipede’s tail to build massive stagger while conserving MP for Synergized Art of War.',
     linkedManuscriptIds: ['ms-dlc-08', 'ms-dlc-09', 'ms-dlc-10'],
@@ -1025,6 +2191,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     title: 'Covert Ops — Shinra HQ, Box Buster & Scarlet / Nero Finale',
     spoilerSafeTitle: 'Covert Ops — Shinra HQ, Box Buster & INTERmission Finale',
     scopes: ['intermission', 'chapter-missable', 'hard-mode'],
+    recoveryStatus: 'chapter-select',
     summary:
       'Raid Shinra’s Advanced Weaponry Division, clear Shinra Box Buster (Basic 20k & SOLDIER 50k exact for Materia Maven), loot Djinn Staff, Volant Armlet, Ribbon, and Kindred Cord, and clear the episode finale.',
     warningBanner:
@@ -1035,6 +2202,90 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'Steal Armor Core from Armored Magitroopers when exposed (prevents Pulse Laser and pressures them!), let Armored Shock/Magitroopers eject at least once to Assess Enhanced variants, and defeat Deathwheel (Fire/Ice/Wind weak from behind).',
       'Defeat the Phase 1–2 antagonist mech boss (Assess Sentry Launcher immediately! Lightning on mech, Fire on pilot → Firebird Armlet), sever Diabolic Creation’s right arm before bursting Projector, and defeat the final boss (cripple wings at low HP) for Out of Darkness’s Clutches. Hard Mode drops paired Ninja + Staff Manuscripts Vol. XI–XIV (8 books).',
     ],
+    bossQuickCards: [
+      {
+        id: 'bqc-crimson-mare',
+        bossName: 'The Crimson Mare',
+        spoilerSafeBossName: 'INTERmission Ch. 2 Mech Boss',
+        enemyIntelId: 'ei-dlc-40',
+        weakness: 'Lightning (Mech Armor) · Fire (Exposed Pilot)',
+        immuneOrResist: 'High status immunities · Resists off-element ranged poke while shielded',
+        mustStealOrAssess: 'ASSESS TRAP: Assess Sentry Launcher (#18) in Phase 1 BEFORE it despawns, plus #40!',
+        staggerTrigger: 'Cripple both Mech Arm weapons → hit exposed cockpit with Fire Ninjutsu',
+        killMoveWarning: 'Crimson Sabers & Mako Cannon sweep — destroy Phase 1 Sentry Launchers after Assessing!',
+        highlightSteal: true,
+      },
+      {
+        id: 'bqc-nero',
+        bossName: 'Nero',
+        spoilerSafeBossName: 'INTERmission Final Boss',
+        enemyIntelId: 'ei-dlc-48',
+        weakness: 'Elemental Ninjutsu + Synergized Art of War Burst',
+        immuneOrResist: 'Immune to major debilitating statuses',
+        mustStealOrAssess: 'Assess (#48)',
+        staggerTrigger: 'Pressure during darkness channeling; cripple Soul Captor wings at low HP',
+        killMoveWarning: 'Creeping Darkness HP-drain aura — equip Ribbon & dodge with Brumal Form i-frames!',
+      },
+    ],
+    linkedShopIds: ['shop-dlc-item-vending'],
+    inlineShops: [
+      {
+        shopId: 'shop-dlc-item-vending',
+        vendorLabel: 'DLC Ch. 2 Shinra HQ Vending Machines',
+        unlockContext: 'B15–B13 Advanced Weaponry corridors & pre-finale rest benches.',
+        recommendedBuys: [
+          { item: 'Force Bracelet / Iron Maiden / Astral Cuff', price: '8,000 Gil each', note: 'Top 4-slot / 124-DEF endgame armors for Yuffie & Sonon' },
+          { item: 'Subversion & Binding Materia', price: '3,000 Gil each', note: 'Available on corridor vending machines if needed' },
+        ],
+      },
+    ],
+    preCutoffGate: {
+      id: 'gate-dlc2-invitation',
+      title: 'DLC Ch. 2 Cutoff & Finale Assess Gate (B14–B13 & Finale)',
+      cutoffTrigger: 'Before exiting B13 north to The Invitation & during the Ch. 2 Finale bosses',
+      recoveryStatus: 'chapter-select',
+      recoveryNote:
+        'Passing B13 locks out Shinra Box Buster (B14) and the hidden chair-room AP Up #2 tube for the rest of DLC Ch. 2; the branched weapon trials (#21 Blast-Ray / #22 Sweeper / #23 Cutter) naturally require Chapter Select.',
+      checks: [
+        {
+          id: 'gdlc2-djinn',
+          kind: 'localPickup',
+          label: 'Djinn Staff (Sonon — B14 corridor purple chest beside giant robot window)',
+          targetIds: ['pickup-dlc2-djinn-staff'],
+        },
+        {
+          id: 'gdlc2-ribbon-volant',
+          kind: 'localPickup',
+          label: 'Ribbon (B14 east dead end) & Volant Armlet (B14 west stairs — 3× AP growth)',
+          targetIds: ['pickup-dlc2-ribbon-volant'],
+        },
+        { id: 'gdlc2-box', kind: 'single', label: 'Shinra Box Buster: Basic 20k + SOLDIER 50,000 EXACT (Materia Maven + Magnify #2)', targetIds: ['ach-61'] },
+        {
+          id: 'gdlc2-ap-up-2',
+          kind: 'localPickup',
+          label: 'AP Up Materia #2 (B13 chair-room Materia tube machine AFTER 3rd terminal fight!)',
+          targetIds: ['pickup-dlc2-ap-up-2'],
+          modes: ['platinum', '100%'],
+        },
+        { id: 'gdlc2-sentry', kind: 'single', label: 'ASSESS TRAP: Sentry Launcher (#18) in Mech Boss Phase 1!', targetIds: ['ei-dlc-18'], modes: ['100%'] },
+        {
+          id: 'gdlc2-mare',
+          kind: 'single',
+          label: 'Assess The Crimson Mare (#40)',
+          spoilerSafeLabel: 'Assess INTERmission Ch. 2 Mech Boss (#40)',
+          targetIds: ['ei-dlc-40'],
+          modes: ['100%'],
+        },
+        {
+          id: 'gdlc2-nero',
+          kind: 'single',
+          label: 'Assess Nero (#48)',
+          spoilerSafeLabel: 'Assess INTERmission Final Boss (#48)',
+          targetIds: ['ei-dlc-48'],
+          modes: ['100%'],
+        },
+      ],
+    },
     routeGuides: [
       {
         id: 'route-dlc2-shinra-pickups',

@@ -128,6 +128,40 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
     const loadoutKeywords = (step.bossLoadouts ?? [])
       .map((bl) => formatLoadoutSearchText(bl, spoilerSafe))
       .join(' ');
+    const quickCardKeywords = (step.bossQuickCards ?? [])
+      .map((qc) =>
+        [
+          safeTitle(qc.bossName, qc.spoilerSafeBossName, spoilerSafe),
+          qc.weakness,
+          qc.immuneOrResist,
+          qc.mustStealOrAssess,
+          qc.staggerTrigger,
+          qc.killMoveWarning,
+        ].join(' '),
+      )
+      .join(' ');
+    const shopKeywords = (step.inlineShops ?? [])
+      .map((shop) =>
+        [
+          shop.vendorLabel,
+          shop.unlockContext,
+          ...shop.recommendedBuys.map((b) => `${b.item} ${b.price} ${b.note ?? ''}`),
+        ].join(' '),
+      )
+      .join(' ');
+    const cutoffKeywords = step.preCutoffGate
+      ? [
+          step.preCutoffGate.title,
+          step.preCutoffGate.cutoffTrigger,
+          step.preCutoffGate.recoveryNote,
+          ...step.preCutoffGate.checks.map((c) =>
+            [
+              safeTitle(c.label, c.spoilerSafeLabel, spoilerSafe),
+              ...(c.kind === 'runChoice' ? c.options.map((o) => o.label) : []),
+            ].join(' '),
+          ),
+        ].join(' ')
+      : '';
     push({
       id: step.id,
       kind: 'Walkthrough Step',
@@ -143,6 +177,9 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
         step.objectives.join(' '),
         routeKeywords,
         loadoutKeywords,
+        quickCardKeywords,
+        shopKeywords,
+        cutoffKeywords,
         step.hardModeTip ?? '',
         step.warningBanner ?? '',
       ].join(' '),
