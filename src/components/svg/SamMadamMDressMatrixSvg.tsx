@@ -30,17 +30,14 @@ export const SamMadamMDressMatrixSvg = memo(function SamMadamMDressMatrixSvg() {
           both Tifa and Aerith stay under 6 points).
         </desc>
 
-        {/* Outer HUD plate */}
-        <rect
-          x="6"
-          y="6"
-          width="1148"
-          height="308"
-          rx="8"
+        {/* Outer chamfered Shinra HUD plate */}
+        <polygon
+          points="6,6 1136,6 1154,24 1154,314 24,314 6,296"
           fill="var(--bg-plate)"
-          stroke="var(--border-subtle)"
-          strokeWidth="1.5"
+          stroke="var(--border-silver)"
+          strokeWidth="2"
         />
+        <rect x="6" y="6" width="4" height="290" fill="var(--accent-mako)" />
 
         {/* Header */}
         <text

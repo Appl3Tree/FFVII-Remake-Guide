@@ -32,10 +32,10 @@ export const MakoCheckbox = memo(function MakoCheckbox({
       />
       <span
         aria-hidden="true"
-        className={`pointer-events-none inline-flex h-6 w-6 items-center justify-center rounded-[2px] border-2 transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--accent-mako)] ${
+        className={`pointer-events-none inline-flex h-6 w-6 items-center justify-center rounded-[2px] border-2 transition-all peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--accent-mako)] ${
           checked
-            ? 'border-[var(--accent-mako-strong)] bg-[var(--accent-mako)] text-[var(--accent-mako-ink)]'
-            : 'border-[var(--border-control)] bg-[var(--bg-inset)] text-transparent peer-hover:border-[var(--accent-mako)]'
+            ? 'border-[var(--accent-mako-strong)] bg-[var(--accent-mako)] text-[var(--accent-mako-ink)] shadow-[0_0_10px_-2px_var(--mako-glow-strong)]'
+            : 'border-[var(--border-control)] bg-[var(--bg-inset)] text-transparent shadow-[inset_0_1px_2px_rgba(2,6,16,0.35)] peer-hover:border-[var(--accent-mako)]'
         }`}
       >
         <Check className="h-3.5 w-3.5 stroke-[3]" />

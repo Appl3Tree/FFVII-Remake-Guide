@@ -58,17 +58,14 @@ export const HardModeAndSimProgressionSvg = memo(function HardModeAndSimProgress
           </marker>
         </defs>
 
-        {/* Outer HUD plate */}
-        <rect
-          x="6"
-          y="6"
-          width="1148"
-          height="298"
-          rx="8"
+        {/* Outer chamfered Shinra HUD plate */}
+        <polygon
+          points="6,6 1136,6 1154,24 1154,304 24,304 6,286"
           fill="var(--bg-plate)"
-          stroke="var(--border-subtle)"
-          strokeWidth="1.5"
+          stroke="var(--border-silver)"
+          strokeWidth="2"
         />
+        <rect x="6" y="6" width="4" height="280" fill="var(--accent-mako)" />
 
         {/* Header */}
         <text

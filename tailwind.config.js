@@ -5,9 +5,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        hud: ['Rajdhani', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        hud: ['"Chakra Petch"', 'system-ui', 'sans-serif'],
+        sans: ['"Exo 2"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"Share Tech Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },

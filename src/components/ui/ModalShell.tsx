@@ -179,7 +179,7 @@ export function ModalShell({
         aria-labelledby={titleId}
         aria-describedby={subtitle ? descId : undefined}
         tabIndex={-1}
-        className={`mako-plate mako-hud-rule relative flex max-h-[90vh] w-full ${maxWidthClass} flex-col overflow-hidden shadow-2xl focus:outline-none`}
+        className={`mako-modal-window relative flex max-h-[90vh] w-full ${maxWidthClass} flex-col overflow-hidden focus:outline-none`}
       >
         <div className="flex items-start justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3.5 sm:px-5">
           <div className="min-w-0 flex-1">

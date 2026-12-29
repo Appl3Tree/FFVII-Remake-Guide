@@ -37,6 +37,7 @@ import type {
   SamMadamMDecision,
 } from '../../types/guide';
 import { SamMadamMDressMatrixSvg } from '../svg/SamMadamMDressMatrixSvg';
+import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
@@ -374,11 +375,11 @@ export function BranchesAndJobsView({
                 {summary.dressesDone}/{summary.dressesTotal}
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-teal w-full"
+            <AtbStaggerGauge
               value={summary.dressesDone}
               max={summary.dressesTotal}
-              aria-label="Bridal Dresses progress"
+              variant="atb"
+              ariaLabel="Bridal Dresses progress"
             />
           </div>
 
@@ -389,11 +390,11 @@ export function BranchesAndJobsView({
                 {summary.resolutionsDone}/{summary.resolutionsTotal}
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-cyan w-full"
+            <AtbStaggerGauge
               value={summary.resolutionsDone}
               max={summary.resolutionsTotal}
-              aria-label="Chapter 14 Resolutions progress"
+              variant="cyan"
+              ariaLabel="Chapter 14 Resolutions progress"
             />
           </div>
 
@@ -404,11 +405,11 @@ export function BranchesAndJobsView({
                 {summary.jobsDone}/{summary.jobsTotal}
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-amber w-full"
+            <AtbStaggerGauge
               value={summary.jobsDone}
               max={summary.jobsTotal}
-              aria-label="Base Odd Jobs progress"
+              variant="stagger"
+              ariaLabel="Base Odd Jobs progress"
             />
           </div>
 
@@ -421,11 +422,11 @@ export function BranchesAndJobsView({
                 {intermissionDone}/{intermissionTotal}
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-violet w-full"
+            <AtbStaggerGauge
               value={intermissionDone}
               max={intermissionTotal}
-              aria-label="INTERmission Flyers and Fort Condor progress"
+              variant="violet"
+              ariaLabel="INTERmission Flyers and Fort Condor progress"
             />
           </div>
         </div>
@@ -1118,11 +1119,11 @@ export function BranchesAndJobsView({
               </span>
             </div>
 
-            <progress
-              className="mako-progress mako-progress-violet w-full"
+            <AtbStaggerGauge
               value={summary.flyersDone}
               max={summary.flyersTotal}
-              aria-label="Happy Turtle Flyers progress"
+              variant="violet"
+              ariaLabel="Happy Turtle Flyers progress"
             />
 
             {visibleFlyers.length === 0 ? (

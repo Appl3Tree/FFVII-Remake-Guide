@@ -36,7 +36,9 @@ import type {
   ShopEntry,
   WeaponEntry,
 } from '../../types/guide';
+import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
+import { MateriaSocketStrip, type MateriaOrbTone } from '../ui/MateriaSocketStrip';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import {
@@ -215,6 +217,44 @@ function getMateriaBadgeClass(color: MateriaColor): string {
     case 'Summoning (Red)':
       return 'mako-badge-crimson';
   }
+}
+
+function getMateriaOrbTone(color: MateriaColor): MateriaOrbTone {
+  switch (color) {
+    case 'Magic (Green)':
+      return 'magic';
+    case 'Command (Yellow)':
+      return 'command';
+    case 'Support (Blue)':
+      return 'support';
+    case 'Complete (Purple)':
+      return 'complete';
+    case 'Summoning (Red)':
+      return 'summon';
+  }
+}
+
+function parseArmorSlots(slots: string): {
+  linkedPairs: Array<readonly [MateriaOrbTone, MateriaOrbTone]>;
+  singles: MateriaOrbTone[];
+} {
+  if (!slots || slots === '—') return { linkedPairs: [], singles: [] };
+  const linkedPairs: Array<readonly [MateriaOrbTone, MateriaOrbTone]> = [];
+  const singles: MateriaOrbTone[] = [];
+  const pairTones: ReadonlyArray<readonly [MateriaOrbTone, MateriaOrbTone]> = [
+    ['support', 'magic'],
+    ['support', 'command'],
+  ];
+  const singleTones: ReadonlyArray<MateriaOrbTone> = ['magic', 'command', 'complete', 'support'];
+
+  for (const token of slots.trim().split(/\s+/)) {
+    if (token.includes('–') || token.includes('-')) {
+      linkedPairs.push(pairTones[linkedPairs.length % pairTones.length]!);
+    } else if (token.includes('○')) {
+      singles.push(singleTones[singles.length % singleTones.length]!);
+    }
+  }
+  return { linkedPairs, singles };
 }
 
 function tabForAnchor(anchorId: string): ArsenalTab | null {
@@ -601,11 +641,12 @@ export function GearMateriaShopsView({
               {summary.weaponsDone} / {summary.weaponsTotal} ({weaponsPercent}%)
             </span>
           </div>
-          <progress
-            className="mako-progress mako-progress-teal w-full"
+          <AtbStaggerGauge
             value={summary.weaponsDone}
             max={summary.weaponsTotal}
-            aria-label={`Base weapon abilities mastered: ${summary.weaponsDone} of ${summary.weaponsTotal}`}
+            variant="atb"
+            showScaleTags
+            ariaLabel={`Base weapon abilities mastered: ${summary.weaponsDone} of ${summary.weaponsTotal}`}
           />
         </div>
       </section>
@@ -774,7 +815,7 @@ export function GearMateriaShopsView({
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <div className="flex min-w-0 items-start gap-2">
+                      <div className="flex min-w-0 flex-1 items-start gap-2">
                         {wpn.trackableForWeaponsExpert && (
                           <MakoCheckbox
                             checked={mastered}
@@ -782,10 +823,27 @@ export function GearMateriaShopsView({
                             ariaLabel={`Mark ${wpn.character}'s ${wpn.name} (${wpn.ability}) as mastered`}
                           />
                         )}
-                        <div className="min-w-0 pt-0.5">
-                          <h3 className="font-hud text-lg font-bold text-[var(--text-primary)]">
-                            {wpn.name}
-                          </h3>
+                        <div className="min-w-0 flex-1 pt-0.5">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h3 className="font-hud text-lg font-bold text-[var(--text-primary)]">
+                              {wpn.name}
+                            </h3>
+                            <MateriaSocketStrip
+                              linkedPairs={[
+                                [
+                                  mastered ? 'support' : 'empty',
+                                  mastered ? 'magic' : 'empty',
+                                ],
+                              ]}
+                              singles={[
+                                wpn.campaign === 'INTERmission'
+                                  ? 'complete'
+                                  : mastered
+                                    ? 'command'
+                                    : 'empty',
+                              ]}
+                            />
+                          </div>
                           <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
                             <span className="mako-badge-teal rounded-[2px] px-2 py-0.5 font-bold">
                               {wpn.character}
@@ -995,7 +1053,7 @@ export function GearMateriaShopsView({
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap gap-2 font-mono text-xs">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                     <span className="mako-badge-cyan rounded-[2px] px-2 py-0.5 font-bold">
                       DEF {arm.defense}
                     </span>
@@ -1003,7 +1061,10 @@ export function GearMateriaShopsView({
                       MDEF {arm.magicDefense}
                     </span>
                     <span className="mako-badge-muted rounded-[2px] px-2 py-0.5 font-bold">
-                      Materia Slots: {arm.slots}
+                      <span>Slots: {arm.slots}</span>
+                      {arm.slots !== '—' && (
+                        <MateriaSocketStrip {...parseArmorSlots(arm.slots)} />
+                      )}
                     </span>
                   </div>
 
@@ -1329,9 +1390,16 @@ export function GearMateriaShopsView({
                     className="mako-plate flex flex-col gap-2.5 p-4"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-2">
-                      <h3 className="font-hud text-lg font-bold text-[var(--text-primary)]">
-                        {mat.name}
-                      </h3>
+                      <div className="inline-flex items-center gap-2">
+                        {mat.color === 'Support (Blue)' ? (
+                          <MateriaSocketStrip linkedPairs={[['support', 'empty']]} />
+                        ) : (
+                          <MateriaSocketStrip singles={[getMateriaOrbTone(mat.color)]} />
+                        )}
+                        <h3 className="font-hud text-lg font-bold text-[var(--text-primary)]">
+                          {mat.name}
+                        </h3>
+                      </div>
                       <div className="flex flex-wrap items-center gap-1.5 text-xs">
                         <span
                           className={`${getMateriaBadgeClass(mat.color)} rounded-[2px] px-2 py-0.5 font-bold`}

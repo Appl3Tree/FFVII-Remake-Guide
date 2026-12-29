@@ -24,6 +24,8 @@ import { parseRouteBookmark } from '../../lib/storage';
 import type { ActiveView, ChapterMeta, GuidePlatform } from '../../types/guide';
 import { ChapterSelectAndDressSvg } from '../svg/ChapterSelectAndDressSvg';
 import { MakoCrestSvg } from '../svg/MakoCrestSvg';
+import { MidgarSectorPlateSvg } from '../svg/MidgarSectorPlateSvg';
+import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
@@ -193,24 +195,29 @@ export function CommandHubView({
             </div>
           </div>
 
-          <div className="mako-inset flex shrink-0 flex-col justify-center gap-1 px-4 py-3 sm:min-w-[220px]">
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
-                Play Log Mastery
-              </span>
-              <span className="font-mono text-2xl font-bold tabular-nums text-[var(--text-primary)]">
-                {summary.overallPercent}%
+          <div className="mako-inset flex shrink-0 items-center gap-3.5 px-4 py-3 sm:min-w-[290px]">
+            <MidgarSectorPlateSvg size={68} className="hidden shrink-0 sm:block" />
+            <div className="min-w-0 flex-1 space-y-2">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
+                  Sector 7 // Play Log
+                </span>
+                <span className="font-mono text-2xl font-bold tabular-nums text-[var(--text-primary)]">
+                  {summary.overallPercent}%
+                </span>
+              </div>
+              <AtbStaggerGauge
+                value={summary.overallDone}
+                max={summary.overallTotal}
+                variant="atb"
+                size="md"
+                showScaleTags
+                ariaLabel={`Overall Play Log progress: ${summary.overallDone} of ${summary.overallTotal}`}
+              />
+              <span className="block font-mono text-xs tabular-nums text-[var(--text-muted)]">
+                {summary.overallDone} / {summary.overallTotal} tracked entries
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-teal w-full"
-              value={summary.overallDone}
-              max={summary.overallTotal}
-              aria-label={`Overall Play Log progress: ${summary.overallDone} of ${summary.overallTotal}`}
-            />
-            <span className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
-              {summary.overallDone} / {summary.overallTotal} tracked entries
-            </span>
           </div>
         </div>
       </section>
@@ -361,8 +368,8 @@ export function CommandHubView({
 
         {/* Primary Overall & Trophy Progress Meters */}
         <div className="grid gap-3 md:grid-cols-2">
-          <div className="mako-plate border-l-[3px] border-l-[var(--accent-mako)] p-4">
-            <div className="mb-1.5 flex items-baseline justify-between gap-2">
+          <div className="mako-chamfer p-4 sm:p-5">
+            <div className="mb-2 flex items-baseline justify-between gap-2">
               <span className="font-hud text-sm font-bold uppercase tracking-wider text-[var(--accent-mako-strong)]">
                 Overall 100% Play Log
               </span>
@@ -370,21 +377,23 @@ export function CommandHubView({
                 {summary.overallDone}/{summary.overallTotal} ({summary.overallPercent}%)
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-teal w-full"
+            <AtbStaggerGauge
               value={summary.overallDone}
               max={summary.overallTotal}
-              aria-label={`Overall Play Log: ${summary.overallDone} of ${summary.overallTotal}`}
+              variant="atb"
+              size="lg"
+              showScaleTags
+              ariaLabel={`Overall Play Log: ${summary.overallDone} of ${summary.overallTotal}`}
             />
-            <p className="mt-2 text-xs text-[var(--text-secondary)]">
+            <p className="mt-2.5 text-xs text-[var(--text-secondary)]">
               Tracks every story milestone, Odd Job, dress, resolution, collectible, combat bout,
               Base weapon ability, Enemy Intel assessment, and core{' '}
               {activePlatformOption.achievementNoun.toLowerCase()}.
             </p>
           </div>
 
-          <div className="mako-plate border-l-[3px] border-l-[var(--accent-amber)] p-4">
-            <div className="mb-1.5 flex items-baseline justify-between gap-2">
+          <div className="mako-chamfer border-l-[var(--accent-amber)] p-4 sm:p-5">
+            <div className="mb-2 flex items-baseline justify-between gap-2">
               <span className="font-hud text-sm font-bold uppercase tracking-wider text-[var(--accent-amber-strong)]">
                 Platform {activePlatformOption.achievementNoun}
               </span>
@@ -392,11 +401,13 @@ export function CommandHubView({
                 {summary.platformAchDone}/{summary.platformAchTotal} ({summary.platformPercent}%)
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-amber w-full"
+            <AtbStaggerGauge
               value={summary.platformAchDone}
               max={summary.platformAchTotal}
-              aria-label={`Platform ${activePlatformOption.achievementNoun}: ${summary.platformAchDone} of ${summary.platformAchTotal}`}
+              variant="stagger"
+              size="lg"
+              showScaleTags
+              ariaLabel={`Platform ${activePlatformOption.achievementNoun}: ${summary.platformAchDone} of ${summary.platformAchTotal}`}
             />
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
               <span className="font-mono tabular-nums">
@@ -417,8 +428,8 @@ export function CommandHubView({
         {/* 6-Card Category Telemetry Matrix */}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {/* 1. Story Steps */}
-          <div className="mako-plate flex flex-col justify-between gap-2.5 p-4">
-            <div className="space-y-1.5">
+          <div className="mako-chamfer flex flex-col justify-between gap-2.5 p-4">
+            <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-hud text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
                   <BookOpen
@@ -431,11 +442,11 @@ export function CommandHubView({
                   {summary.stepsDone}/{summary.stepsTotal}
                 </span>
               </div>
-              <progress
-                className="mako-progress mako-progress-teal w-full"
+              <AtbStaggerGauge
                 value={summary.stepsDone}
                 max={summary.stepsTotal}
-                aria-label={`Story steps completed: ${summary.stepsDone} of ${summary.stepsTotal}`}
+                variant="atb"
+                ariaLabel={`Story steps completed: ${summary.stepsDone} of ${summary.stepsTotal}`}
               />
               <p className="text-xs text-[var(--text-secondary)]">
                 24 Base Campaign &amp; Hard postgame steps + 4 Episode INTERmission steps.
@@ -452,8 +463,8 @@ export function CommandHubView({
           </div>
 
           {/* 2. Odd Jobs, Dresses & Resolutions */}
-          <div className="mako-plate flex flex-col justify-between gap-2.5 p-4">
-            <div className="space-y-1.5">
+          <div className="mako-chamfer border-l-[var(--accent-amber)] flex flex-col justify-between gap-2.5 p-4">
+            <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-hud text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
                   <GitBranch
@@ -466,11 +477,11 @@ export function CommandHubView({
                   {branchDone}/{branchTotal}
                 </span>
               </div>
-              <progress
-                className="mako-progress mako-progress-amber w-full"
+              <AtbStaggerGauge
                 value={branchDone}
                 max={branchTotal}
-                aria-label={`Odd Jobs, Dresses and Resolutions: ${branchDone} of ${branchTotal}`}
+                variant="stagger"
+                ariaLabel={`Odd Jobs, Dresses and Resolutions: ${branchDone} of ${branchTotal}`}
               />
               <dl className="grid grid-cols-3 gap-1.5 pt-0.5 text-center font-mono text-[11px]">
                 <div className="mako-inset px-1.5 py-1">
@@ -504,8 +515,8 @@ export function CommandHubView({
           </div>
 
           {/* 3. Discs, Battle Intel & Manuscripts */}
-          <div className="mako-plate flex flex-col justify-between gap-2.5 p-4">
-            <div className="space-y-1.5">
+          <div className="mako-chamfer border-l-[var(--accent-cyan)] flex flex-col justify-between gap-2.5 p-4">
+            <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-hud text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
                   <Disc3 className="h-4 w-4 text-[var(--accent-cyan-strong)]" aria-hidden="true" />
@@ -515,11 +526,11 @@ export function CommandHubView({
                   {collectibleDone}/{collectibleTotal}
                 </span>
               </div>
-              <progress
-                className="mako-progress mako-progress-cyan w-full"
+              <AtbStaggerGauge
                 value={collectibleDone}
                 max={collectibleTotal}
-                aria-label={`Music Discs, Battle Intel and Manuscripts: ${collectibleDone} of ${collectibleTotal}`}
+                variant="cyan"
+                ariaLabel={`Music Discs, Battle Intel and Manuscripts: ${collectibleDone} of ${collectibleTotal}`}
               />
               <dl className="grid grid-cols-3 gap-1.5 pt-0.5 text-center font-mono text-[11px]">
                 <div className="mako-inset px-1.5 py-1">
@@ -553,8 +564,8 @@ export function CommandHubView({
           </div>
 
           {/* 4. Combat Simulator & Colosseum */}
-          <div className="mako-plate flex flex-col justify-between gap-2.5 p-4">
-            <div className="space-y-1.5">
+          <div className="mako-chamfer border-l-[var(--accent-cyan)] flex flex-col justify-between gap-2.5 p-4">
+            <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-hud text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
                   <Flame className="h-4 w-4 text-[var(--accent-cyan-strong)]" aria-hidden="true" />
@@ -564,11 +575,11 @@ export function CommandHubView({
                   {summary.simsDone}/{summary.simsTotal}
                 </span>
               </div>
-              <progress
-                className="mako-progress mako-progress-cyan w-full"
+              <AtbStaggerGauge
                 value={summary.simsDone}
                 max={summary.simsTotal}
-                aria-label={`Combat Simulator and Colosseum bouts: ${summary.simsDone} of ${summary.simsTotal}`}
+                variant="cyan"
+                ariaLabel={`Combat Simulator and Colosseum bouts: ${summary.simsDone} of ${summary.simsTotal}`}
               />
               <p className="text-xs text-[var(--text-secondary)]">
                 11 Corneo Colosseum bouts + {isPs4Base ? '14 Base' : '15 Base/Intergrade + 3 DLC'}{' '}
@@ -586,8 +597,8 @@ export function CommandHubView({
           </div>
 
           {/* 5. Enemy Intel Bestiary & Base Weapons */}
-          <div className="mako-plate flex flex-col justify-between gap-2.5 p-4">
-            <div className="space-y-1.5">
+          <div className="mako-chamfer flex flex-col justify-between gap-2.5 p-4">
+            <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-hud text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
                   <Skull className="h-4 w-4 text-[var(--accent-mako-strong)]" aria-hidden="true" />
@@ -597,11 +608,11 @@ export function CommandHubView({
                   {bestiaryDone}/{bestiaryTotal}
                 </span>
               </div>
-              <progress
-                className="mako-progress mako-progress-teal w-full"
+              <AtbStaggerGauge
                 value={bestiaryDone + summary.weaponsDone}
                 max={bestiaryTotal + summary.weaponsTotal}
-                aria-label={`Enemy Intel and Base Weapons: ${bestiaryDone + summary.weaponsDone} of ${bestiaryTotal + summary.weaponsTotal}`}
+                variant="atb"
+                ariaLabel={`Enemy Intel and Base Weapons: ${bestiaryDone + summary.weaponsDone} of ${bestiaryTotal + summary.weaponsTotal}`}
               />
               <dl className="grid grid-cols-2 gap-1.5 pt-0.5 text-center font-mono text-[11px]">
                 <div className="mako-inset px-1.5 py-1">
@@ -642,8 +653,8 @@ export function CommandHubView({
           </div>
 
           {/* 6. INTERmission Flyers & Fort Condor */}
-          <div className="mako-plate flex flex-col justify-between gap-2.5 p-4">
-            <div className="space-y-1.5">
+          <div className="mako-chamfer border-l-[var(--accent-violet)] flex flex-col justify-between gap-2.5 p-4">
+            <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-hud text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
                   <Swords
@@ -656,11 +667,11 @@ export function CommandHubView({
                   {intermissionActivitiesDone}/{intermissionActivitiesTotal}
                 </span>
               </div>
-              <progress
-                className="mako-progress mako-progress-violet w-full"
+              <AtbStaggerGauge
                 value={intermissionActivitiesDone}
                 max={intermissionActivitiesTotal}
-                aria-label={`INTERmission Flyers and Fort Condor: ${intermissionActivitiesDone} of ${intermissionActivitiesTotal}`}
+                variant="violet"
+                ariaLabel={`INTERmission Flyers and Fort Condor: ${intermissionActivitiesDone} of ${intermissionActivitiesTotal}`}
               />
               <dl className="grid grid-cols-2 gap-1.5 pt-0.5 text-center font-mono text-[11px]">
                 <div className="mako-inset px-1.5 py-1">

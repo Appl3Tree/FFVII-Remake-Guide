@@ -21,6 +21,7 @@ import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import { foldSearch, tokenizeQuery } from '../../lib/textSearch';
 import type { EnemyIntelCategory, EnemyIntelEntry } from '../../types/guide';
+import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
@@ -264,11 +265,12 @@ export function EnemyIntelBestiaryView({
                 {summary.baseBestiaryDone} / {summary.baseBestiaryTotal} ({basePercent}%)
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-teal w-full"
+            <AtbStaggerGauge
               value={summary.baseBestiaryDone}
               max={summary.baseBestiaryTotal}
-              aria-label={`Base campaign enemies assessed: ${summary.baseBestiaryDone} of ${summary.baseBestiaryTotal}`}
+              variant="atb"
+              showScaleTags
+              ariaLabel={`Base campaign enemies assessed: ${summary.baseBestiaryDone} of ${summary.baseBestiaryTotal}`}
             />
             {isPs4 && (
               <p className="text-[11px] text-[var(--text-muted)]">
@@ -286,11 +288,12 @@ export function EnemyIntelBestiaryView({
                 {summary.dlcBestiaryDone} / {summary.dlcBestiaryTotal} ({dlcPercent}%)
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-violet w-full"
+            <AtbStaggerGauge
               value={summary.dlcBestiaryDone}
               max={summary.dlcBestiaryTotal}
-              aria-label={`Episode INTERmission enemies assessed: ${summary.dlcBestiaryDone} of ${summary.dlcBestiaryTotal}`}
+              variant="violet"
+              showScaleTags
+              ariaLabel={`Episode INTERmission enemies assessed: ${summary.dlcBestiaryDone} of ${summary.dlcBestiaryTotal}`}
             />
             {isPs4 && (
               <p className="text-[11px] text-[var(--text-muted)]">

@@ -23,6 +23,7 @@ import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import { foldSearch, tokenizeQuery } from '../../lib/textSearch';
 import type { AchievementEntry, ActiveView, GuidePlatform } from '../../types/guide';
+import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
@@ -270,11 +271,13 @@ export function TrophiesView({
                 {summary.platformAchDone} / {summary.platformAchTotal} ({summary.platformPercent}%)
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-amber w-full"
+            <AtbStaggerGauge
               value={summary.platformAchDone}
               max={summary.platformAchTotal}
-              aria-label={`Platform achievements earned: ${summary.platformAchDone} of ${summary.platformAchTotal}`}
+              variant="stagger"
+              size="lg"
+              showScaleTags
+              ariaLabel={`Platform achievements earned: ${summary.platformAchDone} of ${summary.platformAchTotal}`}
             />
             <div className="flex flex-wrap gap-2 pt-1 font-mono text-[11px] text-[var(--text-secondary)]">
               <span className="mako-badge-teal rounded-[2px] px-2 py-0.5 font-bold">

@@ -493,7 +493,7 @@ export function App() {
   } = lazyModals;
 
   return (
-    <div className="min-h-screen bg-[var(--bg-ground)] text-[var(--text-primary)]">
+    <div className="min-h-screen text-[var(--text-primary)]">
       <a
         href="#mako-main-content"
         inert={effectiveOverlay !== 'none'}
@@ -505,20 +505,36 @@ export function App() {
       {/* Top Chamfered Shinra Terminal Masthead + Sector-Plate Mode Bar */}
       <header
         inert={effectiveOverlay !== 'none'}
-        className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-plate)]"
+        className="mako-masthead sticky top-0 z-40"
       >
-        <div className="mx-auto flex h-[58px] max-w-7xl items-center justify-between gap-2 px-3 sm:px-5">
-          <div className="flex min-w-0 items-center gap-2">
+        <div className="mx-auto flex min-h-[60px] max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-1.5 px-3 py-1.5 sm:flex-nowrap sm:px-5">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+            <a
+              href="https://appl3tree.github.io/FF-Guides/"
+              aria-label="Return to All Final Fantasy Guides Hub"
+              className="mako-hub-backlink min-h-11 shrink-0 px-2.5 py-2 text-[11px] sm:px-3 sm:text-xs"
+            >
+              <span aria-hidden="true" className="text-[var(--accent-mako-strong)]">
+                ←
+              </span>
+              <span>All Guides</span>
+            </a>
+
+            <span
+              aria-hidden="true"
+              className="hidden h-6 w-[2px] shrink-0 bg-[var(--border-subtle)] sm:block"
+            />
+
             <div className="min-w-0 font-hud text-base font-bold uppercase tracking-wider text-[var(--text-primary)] sm:text-lg">
               <button
                 type="button"
                 onClick={() => navigateTo('hub')}
-                className="mako-touch inline-flex max-w-full items-center gap-2.5 text-left"
+                className="mako-touch inline-flex max-w-full items-center gap-2 text-left"
               >
                 <MakoCrestSvg size={32} className="shrink-0" />
                 <span className="truncate sm:hidden">FF7R</span>
-                <span className="hidden truncate sm:inline lg:hidden">FFVII Remake</span>
-                <span className="hidden truncate lg:inline">
+                <span className="hidden truncate sm:inline xl:hidden">FFVII Remake</span>
+                <span className="hidden truncate xl:inline">
                   FFVII Remake Intergrade · Mako Tactical HUD
                 </span>
               </button>
@@ -526,7 +542,7 @@ export function App() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
-            <span className="mako-badge-teal hidden rounded-[2px] px-2.5 py-1 font-mono text-xs font-bold md:inline-flex">
+            <span className="mako-badge-teal hidden rounded-[2px] px-2.5 py-1 font-mono text-xs font-bold lg:inline-flex">
               {summary.overallPercent}% Play Log
             </span>
 
@@ -594,10 +610,10 @@ export function App() {
 
         {/* Desktop lg+ Sector-Plate Horizontal HUD Mode Bar */}
         <div className="hidden border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] lg:block">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-5">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 xl:px-5">
             <nav
               aria-label="Midgar Tactical HUD sections"
-              className="flex items-center gap-0.5 overflow-x-auto"
+              className="flex min-w-0 items-center gap-0.5 overflow-x-auto"
             >
               {SECTOR_TABS.map((tab) => {
                 const Icon = tab.icon;
@@ -608,9 +624,17 @@ export function App() {
                     type="button"
                     aria-current={current ? 'page' : undefined}
                     onClick={() => navigateTo(tab.id)}
-                    className="mako-sector-tab mako-touch inline-flex shrink-0 items-center gap-1.5 px-2.5 py-2 text-xs font-bold xl:px-3.5"
+                    className="mako-sector-tab mako-touch inline-flex shrink-0 items-center gap-1 px-2 py-2 text-[11px] font-bold xl:gap-1.5 xl:px-2.5"
                   >
-                    <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                    {current && (
+                      <span
+                        aria-hidden="true"
+                        className="font-mono text-[10px] leading-none text-[var(--accent-mako)]"
+                      >
+                        ▸
+                      </span>
+                    )}
+                    <span className="hidden font-mono text-[10px] text-[var(--text-muted)] xl:inline">
                       {tab.sectorCode}
                     </span>
                     <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -626,7 +650,7 @@ export function App() {
                 aria-label="Spoiler-Safe mode"
                 aria-pressed={spoilerSafe}
                 onClick={() => setSpoilerSafe(!spoilerSafe)}
-                className={`mako-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold ${
+                className={`mako-touch inline-flex items-center gap-1.5 px-2 py-1.5 text-[11px] font-bold xl:px-2.5 xl:text-xs ${
                   spoilerSafe ? 'mako-btn-active' : 'mako-btn-ghost'
                 }`}
               >
@@ -635,14 +659,19 @@ export function App() {
                 ) : (
                   <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
-                <span aria-hidden="true">Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}</span>
+                <span aria-hidden="true" className="hidden xl:inline">
+                  Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}
+                </span>
+                <span aria-hidden="true" className="xl:hidden">
+                  Spoilers {spoilerSafe ? 'Safe' : 'ON'}
+                </span>
               </button>
 
               <button
                 type="button"
                 aria-label="Backup & Restore Progress"
                 onClick={() => openOverlay('backup')}
-                className="mako-btn-ghost mako-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold"
+                className="mako-btn-ghost mako-touch inline-flex items-center gap-1.5 px-2 py-1.5 text-[11px] font-bold xl:px-2.5 xl:text-xs"
               >
                 <Archive className="h-3.5 w-3.5 text-[var(--accent-amber-strong)]" aria-hidden="true" />
                 <span>Backup</span>
@@ -776,7 +805,7 @@ export function App() {
 
       <footer
         inert={effectiveOverlay !== 'none'}
-        className="mt-8 border-t border-[var(--border-subtle)] bg-[var(--bg-plate)] py-4 text-xs text-[var(--text-muted)]"
+        className="mt-8 border-t-2 border-[var(--border-steel)] bg-[var(--bg-plate)] py-4 text-xs text-[var(--text-muted)]"
       >
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row">
           <p>
@@ -807,7 +836,7 @@ export function App() {
             aria-modal="true"
             aria-label="Midgar Sector HUD Navigation"
             tabIndex={-1}
-            className="flex h-full w-full max-w-xs flex-col border-l border-[var(--border-mako)] bg-[var(--bg-plate)] shadow-2xl"
+            className="mako-modal-window flex h-full w-full max-w-xs flex-col border-y-0 border-r-0"
           >
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3">
               <div className="flex items-center gap-2">

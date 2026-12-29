@@ -31,6 +31,7 @@ import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import { foldSearch, tokenizeQuery } from '../../lib/textSearch';
 import type { CombatBoutEntry, ManuscriptEntry, MusicDiscEntry } from '../../types/guide';
 import { HardModeAndSimProgressionSvg } from '../svg/HardModeAndSimProgressionSvg';
+import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
@@ -409,11 +410,11 @@ export function CollectiblesAndSimView({
                 {summary.discsDone}/{summary.discsTotal}
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-cyan w-full"
+            <AtbStaggerGauge
               value={summary.discsDone}
               max={summary.discsTotal}
-              aria-label="Music Discs progress"
+              variant="cyan"
+              ariaLabel="Music Discs progress"
             />
           </div>
 
@@ -424,11 +425,11 @@ export function CollectiblesAndSimView({
                 {summary.intelDone}/{summary.intelTotal}
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-teal w-full"
+            <AtbStaggerGauge
               value={summary.intelDone}
               max={summary.intelTotal}
-              aria-label="Battle Intel progress"
+              variant="atb"
+              ariaLabel="Battle Intel progress"
             />
           </div>
 
@@ -439,11 +440,11 @@ export function CollectiblesAndSimView({
                 {totalManuscriptBooksDone}/{totalManuscriptBooksMax}
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-amber w-full"
+            <AtbStaggerGauge
               value={totalManuscriptBooksDone}
               max={totalManuscriptBooksMax}
-              aria-label="Weapon Manuscript books progress"
+              variant="stagger"
+              ariaLabel="Weapon Manuscript books progress"
             />
             <p className="font-mono text-[10px] text-[var(--text-muted)]">
               {summary.baseManuscriptsDone}/56 Base · {summary.dlcManuscriptBooksDone}/28 DLC
@@ -457,11 +458,11 @@ export function CollectiblesAndSimView({
                 {summary.simsDone}/{summary.simsTotal}
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-violet w-full"
+            <AtbStaggerGauge
               value={summary.simsDone}
               max={summary.simsTotal}
-              aria-label="Combat Bouts progress"
+              variant="violet"
+              ariaLabel="Combat Bouts progress"
             />
           </div>
         </div>

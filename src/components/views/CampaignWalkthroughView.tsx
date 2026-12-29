@@ -60,7 +60,9 @@ import type {
   WalkthroughStep,
   WeaponEntry,
 } from '../../types/guide';
+import { AtbStaggerGauge } from '../ui/AtbStaggerGauge';
 import { MakoCheckbox } from '../ui/MakoCheckbox';
+import { MateriaSocketStrip } from '../ui/MateriaSocketStrip';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerRevealTitle, SpoilerText } from '../ui/SpoilerText';
 import { ScopeFilterBar } from '../ui/scopeFilter';
@@ -994,9 +996,26 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                               Ability: {wpn.ability}
                             </span>
                           </div>
-                          <h4 className="font-hud text-base font-bold text-[var(--text-primary)]">
-                            {wpn.name}
-                          </h4>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h4 className="font-hud text-base font-bold text-[var(--text-primary)]">
+                              {wpn.name}
+                            </h4>
+                            <MateriaSocketStrip
+                              linkedPairs={[
+                                [
+                                  checked ? 'support' : 'empty',
+                                  checked ? 'magic' : 'empty',
+                                ],
+                              ]}
+                              singles={[
+                                wpn.campaign === 'INTERmission'
+                                  ? 'complete'
+                                  : checked
+                                    ? 'command'
+                                    : 'empty',
+                              ]}
+                            />
+                          </div>
                         </div>
                       </div>
                       <p className="leading-relaxed text-[var(--text-secondary)]">
@@ -1387,11 +1406,12 @@ export function CampaignWalkthroughView({
                 {chapterDoneCount}/{chapterSteps.length}
               </span>
             </div>
-            <progress
-              className="mako-progress mako-progress-teal w-full"
+            <AtbStaggerGauge
               value={chapterDoneCount}
               max={Math.max(1, chapterSteps.length)}
-              aria-label={`${chapterMeta.displayNumber} step progress: ${chapterDoneCount} of ${chapterSteps.length}`}
+              variant={chapterMeta.campaign === 'INTERmission' ? 'violet' : 'atb'}
+              showScaleTags
+              ariaLabel={`${chapterMeta.displayNumber} step progress: ${chapterDoneCount} of ${chapterSteps.length}`}
             />
             <span className="font-mono text-[11px] text-[var(--text-muted)]">
               {chapterDoneCount === chapterSteps.length
