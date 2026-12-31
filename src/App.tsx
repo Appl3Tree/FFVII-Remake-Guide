@@ -553,11 +553,11 @@ export function App() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
-            <div className="mako-inset hidden items-center gap-2 px-2.5 py-1 lg:flex">
+            <div className="mako-inset hidden items-center gap-1.5 px-2 py-1 lg:flex xl:gap-2 xl:px-2.5">
               <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 {playstyle === '100%' ? '100%' : playstyle === 'platinum' ? 'Platinum' : 'Story'}
               </span>
-              <div className="w-20">
+              <div className="w-14 xl:w-20">
                 <AtbStaggerGauge
                   value={playstyleProgress.done}
                   max={playstyleProgress.total}
@@ -575,7 +575,7 @@ export function App() {
               type="button"
               onClick={() => openOverlay('search')}
               aria-label="Search guide (Ctrl+K)"
-              className="mako-btn-ghost mako-touch inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-bold sm:px-3"
+              className="mako-btn-ghost mako-touch inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-2 text-xs font-bold sm:px-3 lg:px-2 xl:px-3"
             >
               <Search className="h-4 w-4 text-[var(--accent-mako-strong)]" aria-hidden="true" />
               <span className="hidden sm:inline">Search</span>
@@ -586,9 +586,41 @@ export function App() {
 
             <button
               type="button"
+              aria-label="Spoiler-Safe mode"
+              aria-pressed={spoilerSafe}
+              onClick={() => setSpoilerSafe(!spoilerSafe)}
+              className={`mako-touch hidden items-center gap-1.5 whitespace-nowrap px-2 py-2 text-[11px] font-bold lg:inline-flex xl:px-2.5 xl:text-xs ${
+                spoilerSafe ? 'mako-btn-active' : 'mako-btn-ghost'
+              }`}
+            >
+              {spoilerSafe ? (
+                <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+              ) : (
+                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span aria-hidden="true" className="hidden xl:inline">
+                Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}
+              </span>
+              <span aria-hidden="true" className="xl:hidden">
+                Spoilers {spoilerSafe ? 'Safe' : 'ON'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              aria-label="Backup & Restore Progress"
+              onClick={() => openOverlay('backup')}
+              className="mako-btn-ghost mako-touch hidden items-center gap-1.5 whitespace-nowrap px-2 py-2 text-[11px] font-bold lg:inline-flex xl:px-2.5 xl:text-xs"
+            >
+              <Archive className="h-3.5 w-3.5 text-[var(--accent-amber-strong)]" aria-hidden="true" />
+              <span>Backup</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => openOverlay('auth')}
               aria-label={getSyncPillLabel(syncStatus, Boolean(user))}
-              className="mako-btn-ghost mako-touch inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-bold sm:px-3"
+              className="mako-btn-ghost mako-touch inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-2 text-xs font-bold sm:px-3 lg:px-2 xl:px-3"
             >
               <Cloud
                 className={`h-4 w-4 ${
@@ -635,10 +667,10 @@ export function App() {
 
         {/* Desktop lg+ Sector-Plate Horizontal HUD Mode Bar */}
         <div className="mako-sector-nav-bar hidden lg:block">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 xl:px-5">
+          <div className="mx-auto max-w-7xl px-3 sm:px-5">
             <nav
               aria-label="Midgar Tactical HUD sections"
-              className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto"
+              className="flex min-w-0 items-center gap-0.5 overflow-x-auto"
             >
               {SECTOR_TABS.map((tab) => {
                 const Icon = tab.icon;
@@ -649,7 +681,7 @@ export function App() {
                     type="button"
                     aria-current={current ? 'page' : undefined}
                     onClick={() => navigateTo(tab.id)}
-                    className="mako-sector-tab mako-touch inline-flex shrink-0 items-center gap-1 py-2 pl-5 pr-1.5 text-[11px] font-bold xl:gap-1.5 xl:pl-[22px] xl:pr-2 xl:text-[11.5px]"
+                    className="mako-sector-tab mako-touch inline-flex shrink-0 items-center gap-1 py-2 pl-5 pr-2 text-[11px] font-bold xl:gap-1.5 xl:pl-[22px] xl:pr-2.5 xl:text-[11.5px]"
                   >
                     <span className="mako-menu-cursor" aria-hidden="true">
                       <MenuCursorIcon className="h-3.5 w-4" />
@@ -660,40 +692,6 @@ export function App() {
                 );
               })}
             </nav>
-
-            <div className="flex shrink-0 items-center gap-1.5 py-1">
-              <button
-                type="button"
-                aria-label="Spoiler-Safe mode"
-                aria-pressed={spoilerSafe}
-                onClick={() => setSpoilerSafe(!spoilerSafe)}
-                className={`mako-touch inline-flex items-center gap-1.5 px-2 py-1.5 text-[11px] font-bold xl:px-2.5 xl:text-xs ${
-                  spoilerSafe ? 'mako-btn-active' : 'mako-btn-ghost'
-                }`}
-              >
-                {spoilerSafe ? (
-                  <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                <span aria-hidden="true" className="hidden xl:inline">
-                  Spoiler-Safe {spoilerSafe ? 'ON' : 'OFF'}
-                </span>
-                <span aria-hidden="true" className="xl:hidden">
-                  Spoilers {spoilerSafe ? 'Safe' : 'ON'}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                aria-label="Backup & Restore Progress"
-                onClick={() => openOverlay('backup')}
-                className="mako-btn-ghost mako-touch inline-flex items-center gap-1.5 px-2 py-1.5 text-[11px] font-bold xl:px-2.5 xl:text-xs"
-              >
-                <Archive className="h-3.5 w-3.5 text-[var(--accent-amber-strong)]" aria-hidden="true" />
-                <span>Backup</span>
-              </button>
-            </div>
           </div>
         </div>
 
