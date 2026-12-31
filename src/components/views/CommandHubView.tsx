@@ -393,7 +393,7 @@ export function CommandHubView({
             id="hub-telemetry-heading"
             className="font-hud text-lg font-bold uppercase tracking-wider text-[var(--text-primary)]"
           >
-            Live Telemetry — Play Log &amp; Completion Counters
+            Play Log &amp; Completion Counters
           </h2>
           <span className="font-mono text-xs text-[var(--text-muted)]">
             {isPs4Base ? 'PS4 Base Scope (Ch. 1–18)' : 'Intergrade Full Scope (Base + INTERmission)'}

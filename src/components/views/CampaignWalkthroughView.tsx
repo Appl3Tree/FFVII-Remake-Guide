@@ -185,7 +185,7 @@ function InlineDossierDrawer({
             {countLabel}
           </span>
           {alertLabel && (
-            <span className="mako-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[10px] font-bold uppercase">
+            <span className="mako-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold uppercase">
               {alertLabel}
             </span>
           )}
@@ -440,7 +440,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
               {step.scopes.map((scope) => (
                 <span
                   key={scope}
-                  className="mako-badge-muted rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-medium"
+                  className="mako-badge-muted rounded-[2px] px-1.5 py-0.5 font-mono text-[11px] font-medium"
                 >
                   {SCOPE_LABEL_MAP.get(scope) ?? scope}
                 </span>
@@ -526,24 +526,23 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
         </div>
       )}
 
-      {/* 100% Inline Collapsible Dossiers — ZERO Page Redirects */}
+      {/* Inline Collapsible Dossiers */}
       {hasAnyDossiers && (
         <div className="space-y-2 border-t border-[var(--border-subtle)] pt-3">
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
-            Inline Step Dossiers — Expand &amp; Check Off Without Leaving This Chapter
+            Chapter Dossiers
           </p>
 
-          {/* New Shop Stock & Recommended Buys (Inline <details> — Zero Tab Redirects!) */}
+          {/* Shop Stock */}
           {inlineShops.length > 0 && (
             <InlineDossierDrawer
-              title="New Shop Stock & Recommended Buys"
+              title="Shop"
               countLabel={
                 inlineShops.length === 1
-                  ? '1 Vendor Unlocked'
-                  : `${inlineShops.length} Vendors Unlocked`
+                  ? '1 vendor'
+                  : `${inlineShops.length} vendors`
               }
               accentBadgeClass="mako-badge-teal"
-              alertLabel="Recommended Buys"
               icon={
                 <ShoppingBag
                   className="h-4 w-4 shrink-0 text-[var(--accent-mako-strong)]"
@@ -563,17 +562,16 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
             />
           )}
 
-          {/* Step-by-Step Corridor Puzzles, Vaults & Field Pickups */}
+          {/* Route Guides */}
           {routeGuides.length > 0 && (
             <InlineDossierDrawer
-              title="Corridor Puzzles, Vaults & Field Pickups"
+              title="Route"
               countLabel={
                 routeGuides.length === 1
-                  ? '1 Step-by-Step Route'
-                  : `${routeGuides.length} Step-by-Step Routes`
+                  ? '1 guide'
+                  : `${routeGuides.length} guides`
               }
               accentBadgeClass="mako-badge-cyan"
-              alertLabel="Exact Route"
               icon={
                 <MidgarReactorIcon className="h-4 w-4 shrink-0 text-[var(--accent-cyan-strong)]" />
               }
@@ -585,17 +583,17 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
             />
           )}
 
-          {/* Hard Mode Walls, Top Secrets & Superboss Loadouts */}
+          {/* Boss Loadouts */}
           {allBossLoadouts.length > 0 && (
             <InlineDossierDrawer
-              title="Hard Mode & Superboss Loadouts"
+              title="Boss build"
               countLabel={
                 allBossLoadouts.length === 1
-                  ? '1 Complete Build'
-                  : `${allBossLoadouts.length} Complete Builds`
+                  ? '1 build'
+                  : `${allBossLoadouts.length} builds`
               }
               accentBadgeClass="mako-badge-crimson"
-              alertLabel={step.id === 'step-22' ? '3-Phase Superboss' : 'Gear & Materia'}
+              alertLabel={step.id === 'step-22' ? 'Superboss' : undefined}
               icon={
                 <ShieldAlert
                   className="h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]"
@@ -610,13 +608,13 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
             />
           )}
 
-          {/* Ch. 9 Wall Market Guaranteed Decision Recipes (step-11) */}
+          {/* Ch. 9 Wall Market Routes (step-11) */}
           {isWallMarketDecisionStep && (
             <InlineDossierDrawer
-              title="Wall Market Decision Recipes (Chocobo Sam vs. Madam M)"
-              countLabel="2 Guaranteed Routes"
+              title="Wall Market routes"
+              countLabel="2 routes"
               accentBadgeClass="mako-badge-amber"
-              alertLabel="Mutually Exclusive"
+              alertLabel="Exclusive"
               icon={
                 <BridalRibbonIcon className="h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]" />
               }
@@ -665,12 +663,12 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           {/* Enemies & Bosses */}
           {enemies.length > 0 && (
             <InlineDossierDrawer
-              title="Enemies & Bosses"
-              countLabel={`${enemiesDone}/${enemies.length} Assessed`}
+              title="Enemies"
+              countLabel={`${enemiesDone}/${enemies.length} assessed`}
               accentBadgeClass={
                 enemiesDone === enemies.length ? 'mako-badge-teal' : 'mako-badge-crimson'
               }
-              alertLabel={enemyHasCriticalSteal ? 'Critical Steal' : undefined}
+              alertLabel={enemyHasCriticalSteal ? 'Steal' : undefined}
               icon={
                 <AssessReticleIcon className="h-4 w-4 shrink-0 text-[var(--accent-crimson-strong)]" />
               }
@@ -709,7 +707,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           {jobs.length > 0 && (
             <InlineDossierDrawer
               title="Odd Jobs"
-              countLabel={`${jobsDone}/${jobs.length} Complete`}
+              countLabel={`${jobsDone}/${jobs.length}`}
               accentBadgeClass={jobsDone === jobs.length ? 'mako-badge-teal' : 'mako-badge-amber'}
               icon={
                 <BridalRibbonIcon className="h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]" />
@@ -740,8 +738,8 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           {/* Bridal Dresses */}
           {dresses.length > 0 && (
             <InlineDossierDrawer
-              title="Bridal Dresses"
-              countLabel={`${dressesDone}/${dresses.length} Registered`}
+              title="Dresses"
+              countLabel={`${dressesDone}/${dresses.length}`}
               accentBadgeClass={
                 dressesDone === dresses.length ? 'mako-badge-teal' : 'mako-badge-violet'
               }
@@ -793,8 +791,8 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           {/* Chapter 14 Resolutions */}
           {resolutions.length > 0 && (
             <InlineDossierDrawer
-              title="Chapter 14 Resolutions"
-              countLabel={`${resolutionsDone}/${resolutions.length} Viewed`}
+              title="Ch. 14 resolutions"
+              countLabel={`${resolutionsDone}/${resolutions.length}`}
               accentBadgeClass={
                 resolutionsDone === resolutions.length ? 'mako-badge-teal' : 'mako-badge-cyan'
               }
@@ -846,8 +844,8 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           {/* INTERmission Happy Turtle Flyers */}
           {flyers.length > 0 && (
             <InlineDossierDrawer
-              title="Happy Turtle Flyers (DLC Ch. 1)"
-              countLabel={`${flyersDone}/${flyers.length} Found`}
+              title="Happy Turtle flyers"
+              countLabel={`${flyersDone}/${flyers.length}`}
               accentBadgeClass={
                 flyersDone === flyers.length ? 'mako-badge-teal' : 'mako-badge-violet'
               }
@@ -895,8 +893,8 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           {/* INTERmission Fort Condor Opponents */}
           {fortCondor.length > 0 && (
             <InlineDossierDrawer
-              title="Fort Condor Opponents"
-              countLabel={`${fortCondorDone}/${fortCondor.length} Defeated`}
+              title="Fort Condor"
+              countLabel={`${fortCondorDone}/${fortCondor.length}`}
               accentBadgeClass={
                 fortCondorDone === fortCondor.length ? 'mako-badge-teal' : 'mako-badge-violet'
               }
@@ -960,8 +958,8 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           {/* Music Discs */}
           {discs.length > 0 && (
             <InlineDossierDrawer
-              title="Music Discs"
-              countLabel={`${discsDone}/${discs.length} Collected`}
+              title="Music discs"
+              countLabel={`${discsDone}/${discs.length}`}
               accentBadgeClass={discsDone === discs.length ? 'mako-badge-teal' : 'mako-badge-cyan'}
               icon={
                 <Disc3
@@ -995,8 +993,8 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           {/* Chadley Battle Intel Reports */}
           {intels.length > 0 && (
             <InlineDossierDrawer
-              title="Chadley Battle Intel Reports"
-              countLabel={`${intelsDone}/${intels.length} Complete`}
+              title="Battle Intel"
+              countLabel={`${intelsDone}/${intels.length}`}
               accentBadgeClass={
                 intelsDone === intels.length ? 'mako-badge-teal' : 'mako-badge-cyan'
               }
@@ -1029,11 +1027,11 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           {/* Weapon Manuscripts */}
           {manuscripts.length > 0 && (
             <InlineDossierDrawer
-              title="Weapon Manuscripts"
+              title="Manuscripts"
               countLabel={
                 msHasPaired
-                  ? `${msBooksDone}/${msBooksTotal} Books`
-                  : `${msBooksDone}/${msBooksTotal} Collected`
+                  ? `${msBooksDone}/${msBooksTotal} books`
+                  : `${msBooksDone}/${msBooksTotal}`
               }
               accentBadgeClass={
                 msBooksDone === msBooksTotal ? 'mako-badge-teal' : 'mako-badge-amber'
@@ -1065,8 +1063,8 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           {/* Combat Simulator & Colosseum Bouts */}
           {sims.length > 0 && (
             <InlineDossierDrawer
-              title="Combat Simulator & Colosseum Bouts"
-              countLabel={`${simsDone}/${sims.length} Cleared`}
+              title="Combat Sim"
+              countLabel={`${simsDone}/${sims.length}`}
               accentBadgeClass={simsDone === sims.length ? 'mako-badge-teal' : 'mako-badge-cyan'}
               icon={
                 <ChadleyPrismIcon className="h-4 w-4 shrink-0 text-[var(--accent-cyan-strong)]" />
@@ -1103,18 +1101,18 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           {/* Weapons Acquired */}
           {weapons.length > 0 && (
             <InlineDossierDrawer
-              title="Weapons Acquired"
+              title="Weapons"
               countLabel={
                 trackableWeapons.length > 0
-                  ? `${weaponsDone}/${trackableWeapons.length} Abilities Mastered`
-                  : `${weapons.length} Listed`
+                  ? `${weaponsDone}/${trackableWeapons.length} mastered`
+                  : `${weapons.length}`
               }
               accentBadgeClass={
                 trackableWeapons.length > 0 && weaponsDone === trackableWeapons.length
                   ? 'mako-badge-teal'
                   : 'mako-badge-cyan'
               }
-              alertLabel={weaponHasStealWarning ? 'Steal Required' : undefined}
+              alertLabel={weaponHasStealWarning ? 'Steal' : undefined}
               icon={
                 <WeaponRackIcon className="h-4 w-4 shrink-0 text-[var(--accent-mako-strong)]" />
               }
@@ -1131,7 +1129,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                             ariaLabel={`Mark weapon ability mastered: ${wpn.name} (${wpn.ability})`}
                           />
                         ) : (
-                          <span className="mako-badge-violet mt-1.5 rounded-[2px] px-2 py-0.5 font-mono text-[10px] font-bold">
+                          <span className="mako-badge-violet mt-1.5 rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
                             DLC
                           </span>
                         )}
@@ -1191,8 +1189,8 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           {/* Trophies / Achievements */}
           {achievements.length > 0 && (
             <InlineDossierDrawer
-              title="Trophies & Achievements"
-              countLabel={`${achDone}/${achievements.length} Earned`}
+              title="Trophies"
+              countLabel={`${achDone}/${achievements.length}`}
               accentBadgeClass={
                 achDone === achievements.length ? 'mako-badge-teal' : 'mako-badge-amber'
               }
@@ -1554,7 +1552,7 @@ export function CampaignWalkthroughView({
       >
         <span className="font-mono text-xs font-bold leading-none">{ch.displayNumber}</span>
         <span
-          className={`inline-flex items-center gap-0.5 font-mono text-[10px] tabular-nums ${
+          className={`inline-flex items-center gap-0.5 font-mono text-[11px] tabular-nums ${
             allDone
               ? 'font-bold text-[var(--accent-mako-strong)]'
               : 'text-[var(--text-muted)]'
@@ -1609,7 +1607,7 @@ export function CampaignWalkthroughView({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)] pt-2">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-violet-strong)]">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-violet-strong)]">
               Episode INTERmission:
             </span>
             <div className="grid flex-1 grid-cols-2 gap-1.5 sm:max-w-xs">
@@ -1793,7 +1791,7 @@ export function CampaignWalkthroughView({
                 aria-hidden="true"
               />
               <div className="space-y-0.5">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[var(--accent-amber-strong)]">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-amber-strong)]">
                   Next Missable Cutoff · {nextUpcomingCutoff.chapterDisplay} (
                   {nextUpcomingCutoff.remaining} Unchecked)
                 </p>

@@ -547,7 +547,7 @@ export function App() {
                 <span className="truncate sm:hidden">FF7R</span>
                 <span className="hidden truncate sm:inline xl:hidden">FFVII Remake</span>
                 <span className="hidden truncate xl:inline">
-                  FFVII Remake Intergrade · Mako Tactical HUD
+                  FFVII Remake Intergrade
                 </span>
               </button>
             </div>
@@ -555,7 +555,7 @@ export function App() {
 
           <div className="flex shrink-0 items-center gap-1.5">
             <div className="mako-inset hidden items-center gap-2 px-2.5 py-1 lg:flex">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
                 {playstyle === '100%' ? '100%' : playstyle === 'platinum' ? 'Plat' : 'Story'}
               </span>
               <div className="w-20">
@@ -575,12 +575,12 @@ export function App() {
             <button
               type="button"
               onClick={() => openOverlay('search')}
-              aria-label="Search Shinra Mako HUD (Ctrl+K)"
+              aria-label="Search guide (Ctrl+K)"
               className="mako-btn-ghost mako-touch inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-bold sm:px-3"
             >
               <Search className="h-4 w-4 text-[var(--accent-mako-strong)]" aria-hidden="true" />
               <span className="hidden sm:inline">Search</span>
-              <kbd className="hidden rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] xl:inline">
+              <kbd className="hidden rounded-[2px] border border-[var(--border-subtle)] bg-[var(--bg-inset)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)] xl:inline">
                 Ctrl+K
               </kbd>
             </button>
@@ -650,7 +650,7 @@ export function App() {
                     type="button"
                     aria-current={current ? 'page' : undefined}
                     onClick={() => navigateTo(tab.id)}
-                    className="mako-sector-tab mako-touch inline-flex shrink-0 items-center gap-1 py-2 pl-5 pr-1.5 text-[10.5px] font-bold xl:gap-1.5 xl:pl-[22px] xl:pr-2 xl:text-[11.5px]"
+                    className="mako-sector-tab mako-touch inline-flex shrink-0 items-center gap-1 py-2 pl-5 pr-1.5 text-[11px] font-bold xl:gap-1.5 xl:pl-[22px] xl:pr-2 xl:text-[11.5px]"
                   >
                     <span className="mako-menu-cursor" aria-hidden="true">
                       <MenuCursorIcon className="h-3.5 w-4" />
@@ -824,12 +824,11 @@ export function App() {
 
       <footer
         inert={effectiveOverlay !== 'none'}
-        className="mt-8 border-t-2 border-[var(--border-steel)] bg-[var(--bg-plate)] py-4 text-xs text-[var(--text-muted)]"
+        className="mt-8 border-t border-[var(--border-steel)] bg-[var(--bg-plate)] py-4 text-xs text-[var(--text-muted)]"
       >
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 sm:flex-row">
           <p>
-            Final Fantasy VII Remake Intergrade · Shinra / Mako Tactical HUD (PS5 / PC / Xbox /
-            Switch 2 / PS4)
+            Final Fantasy VII Remake Intergrade · PS5 / PC / Xbox / Switch 2 / PS4
           </p>
           <p className="inline-flex items-center gap-2 font-mono font-semibold text-[var(--text-secondary)]">
             <LinkedMateriaOrbsIcon className="h-4 w-6" />
@@ -897,7 +896,7 @@ export function App() {
                       <span className="mako-menu-cursor" aria-hidden="true">
                         <MenuCursorIcon className="h-3.5 w-4" />
                       </span>
-                      <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                      <span className="font-mono text-[11px] text-[var(--text-muted)]">
                         {tab.sectorCode}
                       </span>
                       <Icon className="h-4 w-4 shrink-0" />
@@ -932,7 +931,7 @@ export function App() {
                         <span className="font-mono font-bold text-[var(--text-primary)]">
                           {ch.displayNumber}
                         </span>
-                        <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                        <span className="font-mono text-[11px] text-[var(--text-muted)]">
                           {ch.campaign}
                         </span>
                       </button>
@@ -948,13 +947,13 @@ export function App() {
       {/* Lazy Modals */}
       {effectiveOverlay === 'search' && (
         <ModalErrorBoundary
-          title="Search Shinra Mako HUD"
+          title="Search Guide"
           onClose={() => closeOverlay()}
           onRetry={() => retryModal('search')}
         >
           <Suspense
             fallback={
-              <ModalLoadingFallback title="Search Shinra Mako HUD" onClose={() => closeOverlay()} />
+              <ModalLoadingFallback title="Search Guide" onClose={() => closeOverlay()} />
             }
           >
             <CommandPalette open={true} onClose={closeOverlay} onSelect={handleSearchSelect} />

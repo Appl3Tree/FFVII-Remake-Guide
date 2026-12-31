@@ -28,9 +28,12 @@
   --bg-nav-grad: linear-gradient(180deg, #edf4fb 0%, #dfeaf6 100%);
   --bg-menu-active: linear-gradient(90deg, #cfe9f7 0%, #d8f4ec 58%, #e6f2fc 100%);
   --bg-menu-hover: linear-gradient(90deg, #e1eefb 0%, #ebf4fc 100%);
-  --bg-ground-grid: rgba(23, 58, 112, 0.06);
-  --bg-ground-glow-a: rgba(0, 110, 84, 0.09);
-  --bg-ground-glow-b: rgba(12, 92, 168, 0.11);
+  --bg-ground-tint: rgba(0, 110, 84, 0.06);
+  --chip-border-mako: rgba(0, 110, 84, 0.24);
+  --chip-border-cyan: rgba(12, 92, 168, 0.24);
+  --chip-border-amber: rgba(154, 86, 0, 0.24);
+  --chip-border-crimson: rgba(184, 20, 59, 0.28);
+  --chip-border-violet: rgba(100, 36, 201, 0.24);
 
   --text-primary: #091529;
   --text-secondary: #1d3554;
@@ -145,9 +148,12 @@
   --bg-nav-grad: linear-gradient(180deg, #0c2150 0%, #061028 100%);
   --bg-menu-active: linear-gradient(90deg, rgba(0, 229, 168, 0.22) 0%, rgba(56, 189, 248, 0.18) 65%, rgba(15, 39, 92, 0.4) 100%);
   --bg-menu-hover: linear-gradient(90deg, rgba(56, 189, 248, 0.14) 0%, rgba(19, 49, 114, 0.45) 100%);
-  --bg-ground-grid: rgba(56, 189, 248, 0.052);
-  --bg-ground-glow-a: rgba(0, 229, 168, 0.11);
-  --bg-ground-glow-b: rgba(28, 92, 214, 0.22);
+  --bg-ground-tint: rgba(0, 229, 168, 0.07);
+  --chip-border-mako: rgba(0, 229, 168, 0.24);
+  --chip-border-cyan: rgba(56, 189, 248, 0.24);
+  --chip-border-amber: rgba(245, 184, 0, 0.24);
+  --chip-border-crimson: rgba(244, 63, 94, 0.30);
+  --chip-border-violet: rgba(183, 139, 250, 0.24);
 
   --text-primary: #eef6ff;
   --text-secondary: #c2d7ef;
@@ -264,12 +270,12 @@
   body {
     margin: 0;
     background-color: var(--bg-ground);
-    background-image:
-      radial-gradient(ellipse 68% 36% at 14% 0%, var(--bg-ground-glow-a), transparent 62%),
-      radial-gradient(ellipse 58% 34% at 88% 4%, var(--bg-ground-glow-b), transparent 60%),
-      linear-gradient(var(--bg-ground-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--bg-ground-grid) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    background-image: radial-gradient(
+      ellipse 72% 32% at 50% 0%,
+      var(--bg-ground-tint),
+      transparent 68%
+    );
+    background-repeat: no-repeat;
     background-attachment: scroll;
     color: var(--text-primary);
     -webkit-font-smoothing: antialiased;
@@ -307,11 +313,10 @@
   .mako-masthead {
     background-color: var(--bg-plate);
     background-image: var(--bg-masthead-grad);
-    border-bottom: 2px solid var(--border-silver);
+    border-bottom: 1px solid var(--border-steel);
     box-shadow:
       inset 0 1px 0 var(--frame-bevel-top),
-      inset 0 -1px 0 var(--frame-mako-inner),
-      0 8px 24px rgba(2, 8, 24, 0.32);
+      0 4px 16px rgba(2, 8, 24, 0.22);
   }
 
   /* Desktop Sector Navigation Bar Chrome */
@@ -319,41 +324,31 @@
     background-color: var(--bg-elevated);
     background-image: var(--bg-nav-grad);
     border-top: 1px solid var(--frame-silver-inner);
-    box-shadow: inset 0 1px 0 var(--frame-bevel-top);
   }
 
-  /* Persistent Hub Return Link: Chamfered Shinra Tactical Plate */
+  /* Persistent Hub Return Link */
   .mako-hub-backlink {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
     min-height: 44px;
     background-color: var(--bg-elevated);
-    background-image:
-      linear-gradient(225deg, var(--border-silver) 0 6px, transparent 6.5px),
-      var(--bg-window-grad);
-    background-position: top right, 0 0;
-    background-size: 11px 11px, 100% 100%;
-    background-repeat: no-repeat;
+    background-image: var(--bg-window-grad);
     color: var(--text-primary);
-    border: 2px solid var(--border-control);
+    border: 1px solid var(--border-control);
     border-left: 3px solid var(--accent-mako);
-    border-radius: 2px;
+    border-radius: 3px;
     font-family: 'Chakra Petch', system-ui, sans-serif;
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     white-space: nowrap;
-    box-shadow: inset 3px 0 10px -5px var(--mako-glow);
-    transition: border-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+    transition: border-color 120ms ease, color 120ms ease;
   }
 
   .mako-hub-backlink:hover {
     border-color: var(--accent-mako);
     color: var(--accent-mako-strong);
-    box-shadow:
-      inset 4px 0 14px -5px var(--mako-glow-strong),
-      0 0 10px -4px var(--mako-glow);
   }
 
   .mako-hub-backlink:focus-visible {
@@ -361,48 +356,33 @@
     outline-offset: 2px;
   }
 
-  /* Classic FFVII Silver-Bevelled Royal-Cobalt Menu Box */
+  /* Classic FFVII Single-Bevel Royal-Cobalt Menu Box */
   .mako-plate {
     background-color: var(--bg-plate);
     background-image: var(--bg-window-grad);
-    border: 2px solid var(--border-silver);
+    border: 1px solid var(--border-steel);
     border-radius: 3px;
     box-shadow:
       inset 0 1px 0 var(--frame-bevel-top),
-      inset 0 0 0 1px var(--frame-silver-inner),
-      inset 0 0 18px -12px var(--frame-mako-inner),
-      0 6px 20px rgba(2, 8, 24, 0.28);
+      0 2px 10px rgba(2, 8, 24, 0.16);
   }
 
-  /* Asymmetric Diagonal Chamfered Hero / Primary FFVII Menu Window */
+  /* Primary FFVII Hero / Section Header Window */
   .mako-hud-rule {
     position: relative;
     background-color: var(--bg-plate);
-    background-origin: border-box;
-    background-clip: border-box;
     background-image:
-      linear-gradient(225deg, var(--border-silver) 0 15px, transparent 15.2px),
-      linear-gradient(45deg, var(--border-silver) 0 15px, transparent 15.2px),
       linear-gradient(90deg, var(--accent-mako) 0%, var(--accent-cyan) 48%, transparent 90%),
       var(--bg-hero-grad);
-    background-position: top right, bottom left, top left, 0 0;
-    background-size: 24px 24px, 24px 24px, 100% 2px, 100% 100%;
+    background-position: top left, 0 0;
+    background-size: 100% 2px, 100% 100%;
     background-repeat: no-repeat;
-    border: 2px solid var(--border-silver);
-    border-left: 4px solid var(--accent-mako);
-    border-radius: 0;
-    clip-path: polygon(
-      0 0,
-      calc(100% - 18px) 0,
-      100% 18px,
-      100% 100%,
-      18px 100%,
-      0 calc(100% - 18px)
-    );
+    border: 1px solid var(--border-steel);
+    border-left: 3px solid var(--accent-mako);
+    border-radius: 3px;
     box-shadow:
       inset 0 1px 0 var(--frame-bevel-top),
-      inset 0 0 0 1px var(--frame-silver-inner),
-      inset 8px 0 26px -10px var(--mako-glow-strong);
+      0 3px 14px rgba(2, 8, 24, 0.2);
   }
 
   /* ========================================================================
@@ -463,53 +443,35 @@
     background-image: linear-gradient(270deg, transparent, var(--border-silver), var(--accent-mako));
   }
 
-  /* Compact Chamfered Shinra KPI / Telemetry Card (12px Diagonal Corner Bevels) */
+  /* Compact Single-Bevel Stat / Boss Card */
   .mako-chamfer {
     background-color: var(--bg-plate);
-    background-origin: border-box;
-    background-clip: border-box;
-    background-image:
-      linear-gradient(225deg, var(--border-silver) 0 10.6px, transparent 10.8px),
-      linear-gradient(45deg, var(--border-silver) 0 10.6px, transparent 10.8px),
-      var(--bg-window-grad);
-    background-position: top right, bottom left, 0 0;
-    background-size: 18px 18px, 18px 18px, 100% 100%;
-    background-repeat: no-repeat;
-    border: 2px solid var(--border-steel);
+    background-image: var(--bg-window-grad);
+    border: 1px solid var(--border-steel);
     border-left: 3px solid var(--accent-mako);
-    border-radius: 0;
-    clip-path: polygon(
-      0 0,
-      calc(100% - 12px) 0,
-      100% 12px,
-      100% 100%,
-      12px 100%,
-      0 calc(100% - 12px)
-    );
+    border-radius: 3px;
     box-shadow:
-      inset 0 0 0 1px var(--frame-silver-inner),
-      inset 4px 0 14px -8px var(--mako-glow);
+      inset 0 1px 0 var(--frame-bevel-top),
+      0 2px 8px rgba(2, 8, 24, 0.14);
   }
 
-  /* Classic FFVII Silver-Framed Modal Window (no clip-path so scrollbars & focus ring stay crisp) */
+  /* Classic FFVII Single-Bevel Modal Window */
   .mako-modal-window {
     background-color: var(--bg-plate);
     background-image: var(--bg-hero-grad);
-    border: 2px solid var(--border-silver);
-    border-top: 3px solid var(--accent-mako);
-    border-left: 4px solid var(--accent-mako);
-    border-radius: 2px;
+    border: 1px solid var(--border-steel);
+    border-top: 2px solid var(--accent-mako);
+    border-left: 3px solid var(--accent-mako);
+    border-radius: 3px;
     box-shadow:
-      inset 0 0 0 1px var(--frame-silver-inner),
-      inset 5px 0 18px -8px var(--mako-glow-strong),
-      0 20px 50px rgba(2, 6, 18, 0.65);
+      inset 0 1px 0 var(--frame-bevel-top),
+      0 20px 50px rgba(2, 6, 18, 0.6);
   }
 
   .mako-inset {
     background-color: var(--bg-inset);
     border: 1px solid var(--border-subtle);
-    border-radius: 2px;
-    box-shadow: inset 0 1px 3px rgba(2, 6, 16, 0.25);
+    border-radius: 3px;
   }
 
   .mako-touch {
@@ -520,8 +482,8 @@
   .mako-control {
     background-color: var(--bg-inset);
     color: var(--text-primary);
-    border: 2px solid var(--border-control);
-    border-radius: 2px;
+    border: 1px solid var(--border-control);
+    border-radius: 3px;
     min-height: 44px;
     transition: border-color 120ms ease, box-shadow 120ms ease;
   }
@@ -536,20 +498,27 @@
     box-shadow: inset 3px 0 0 0 var(--accent-mako);
   }
 
-  /* Tactical Shinra Command Buttons */
+  /* Primary CTA — Chamfered Shinra Command Button */
   .mako-btn-primary {
     background-color: var(--accent-mako);
     background-image: linear-gradient(
       225deg,
-      rgba(255, 255, 255, 0.32) 0 6px,
+      rgba(255, 255, 255, 0.34) 0 6px,
       transparent 6.5px
     );
     background-position: top right;
     background-size: 10px 10px;
     background-repeat: no-repeat;
     color: var(--accent-mako-ink);
-    border: 2px solid var(--accent-mako-strong);
+    border: 1px solid var(--accent-mako-strong);
     border-radius: 2px;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 8px) 0,
+      100% 8px,
+      100% 100%,
+      0 100%
+    );
     font-family: 'Chakra Petch', system-ui, sans-serif;
     font-weight: 700;
     letter-spacing: 0.03em;
@@ -568,27 +537,32 @@
 
   .mako-btn-ghost {
     background-color: var(--bg-elevated);
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 100%);
     color: var(--text-primary);
-    border: 2px solid var(--border-control);
-    border-radius: 2px;
-    box-shadow: inset 0 1px 0 var(--frame-silver-inner);
-    transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+    border: 1px solid var(--border-control);
+    border-radius: 3px;
+    transition: border-color 120ms ease, background-color 120ms ease;
   }
 
   .mako-btn-ghost:hover:not(:disabled) {
     border-color: var(--accent-mako);
-    box-shadow: inset 3px 0 0 0 var(--accent-mako);
   }
 
+  /* Selected Nav / Active State — Chamfered HUD Accent */
   .mako-btn-active {
     background-color: var(--accent-mako-soft);
+    background-image: linear-gradient(
+      225deg,
+      var(--accent-mako) 0 6px,
+      transparent 6.5px
+    );
+    background-position: top right;
+    background-size: 10px 10px;
+    background-repeat: no-repeat;
     color: var(--accent-mako-strong);
-    border: 2px solid var(--accent-mako);
-    border-left: 4px solid var(--accent-mako);
+    border: 1px solid var(--accent-mako);
+    border-left: 3px solid var(--accent-mako);
     border-radius: 2px;
     font-weight: 700;
-    box-shadow: inset 4px 0 12px -6px var(--mako-glow-strong);
   }
 
   /* Sector-Plate Horizontal HUD Nav Tab + FFVII Pointing-Glove Cursor */
@@ -648,12 +622,14 @@
 
   .mako-sector-tab[aria-current='page'] {
     border-bottom-color: var(--accent-mako);
-    background-image: var(--bg-menu-active);
+    background-image:
+      linear-gradient(225deg, var(--accent-mako) 0 5px, transparent 5.5px),
+      var(--bg-menu-active);
+    background-position: top right, 0 0;
+    background-size: 9px 9px, 100% 100%;
+    background-repeat: no-repeat;
     color: var(--accent-mako-strong);
     font-weight: 700;
-    box-shadow:
-      inset 0 1px 0 var(--frame-mako-inner),
-      inset 0 -8px 16px -8px var(--mako-glow-strong);
   }
 
   .mako-menu-row {
@@ -661,7 +637,6 @@
     transition:
       border-color 120ms ease,
       background-image 120ms ease,
-      box-shadow 120ms ease,
       color 120ms ease;
   }
 
@@ -671,13 +646,15 @@
   }
 
   .mako-menu-row[aria-current='page'] {
-    background-image: var(--bg-menu-active);
+    background-image:
+      linear-gradient(225deg, var(--accent-mako) 0 6px, transparent 6.5px),
+      var(--bg-menu-active);
+    background-position: top right, 0 0;
+    background-size: 10px 10px, 100% 100%;
+    background-repeat: no-repeat;
     border-color: var(--accent-mako);
-    border-left: 4px solid var(--accent-mako);
+    border-left: 3px solid var(--accent-mako);
     color: var(--accent-mako-strong);
-    box-shadow:
-      inset 0 1px 0 var(--frame-mako-inner),
-      inset 6px 0 18px -8px var(--mako-glow-strong);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -694,8 +671,7 @@
   }
 
   /* ========================================================================
-     Linked Materia Socket Badges — 2px Beveled Industrial Steel Plates
-     with Glowing Canonical Materia-Orb Socket Dots:
+     Soft Tinted Materia Chips — Calm 1px Tinted Borders + 11px Floor
        teal    = Green Magick Materia
        amber   = Yellow Command Materia (Hard Mode / Warnings)
        cyan    = Blue Support Materia
@@ -710,13 +686,12 @@
   .mako-badge-muted {
     display: inline-flex;
     align-items: center;
-    gap: 0.375rem;
-    border-width: 2px;
+    gap: 0.35rem;
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    border-width: 1px;
     border-style: solid;
-    border-radius: 2px;
-    box-shadow:
-      inset 0 1px 0 var(--badge-sheen),
-      0 1px 2px rgba(2, 6, 16, 0.24);
+    border-radius: 3px;
   }
 
   .mako-badge-teal:not(:has(> svg))::before,
@@ -726,8 +701,8 @@
   .mako-badge-violet:not(:has(> svg))::before {
     content: '';
     display: inline-block;
-    width: 0.46rem;
-    height: 0.46rem;
+    width: 0.38rem;
+    height: 0.38rem;
     border-radius: 9999px;
     flex-shrink: 0;
   }
@@ -735,119 +710,109 @@
   .mako-badge-teal {
     background-color: var(--accent-mako-soft);
     color: var(--accent-mako-strong);
-    border-color: var(--accent-mako);
+    border-color: var(--chip-border-mako);
   }
 
   .mako-badge-teal:not(:has(> svg))::before {
-    background: radial-gradient(circle at 35% 30%, #c6ffef 0%, #00e5a8 48%, #046c50 100%);
-    box-shadow:
-      0 0 0 1.5px var(--orb-socket-ring),
-      0 0 5px rgba(0, 229, 168, 0.75);
+    background-color: var(--accent-mako);
   }
 
   .mako-badge-cyan {
     background-color: var(--accent-cyan-soft);
     color: var(--accent-cyan-strong);
-    border-color: var(--accent-cyan);
+    border-color: var(--chip-border-cyan);
   }
 
   .mako-badge-cyan:not(:has(> svg))::before {
-    background: radial-gradient(circle at 35% 30%, #e0f2fe 0%, #38bdf8 48%, #075985 100%);
-    box-shadow:
-      0 0 0 1.5px var(--orb-socket-ring),
-      0 0 5px rgba(56, 189, 248, 0.75);
+    background-color: var(--accent-cyan);
   }
 
   .mako-badge-amber {
     background-color: var(--accent-amber-soft);
     color: var(--accent-amber-strong);
-    border-color: var(--accent-amber);
+    border-color: var(--chip-border-amber);
   }
 
   .mako-badge-amber:not(:has(> svg))::before {
-    background: radial-gradient(circle at 35% 30%, #fef9c3 0%, #facc15 48%, #a16207 100%);
-    box-shadow:
-      0 0 0 1.5px var(--orb-socket-ring),
-      0 0 5px rgba(250, 204, 21, 0.75);
+    background-color: var(--accent-amber);
   }
 
   .mako-badge-crimson {
     background-color: var(--accent-crimson-soft);
     color: var(--accent-crimson-strong);
-    border-color: var(--accent-crimson);
+    border-color: var(--chip-border-crimson);
   }
 
   .mako-badge-crimson:not(:has(> svg))::before {
-    background: radial-gradient(circle at 35% 30%, #ffe4e6 0%, #fb7185 46%, #be123c 100%);
-    box-shadow:
-      0 0 0 1.5px var(--orb-socket-ring),
-      0 0 5px rgba(244, 63, 94, 0.75);
+    background-color: var(--accent-crimson);
   }
 
   .mako-badge-violet {
     background-color: var(--accent-violet-soft);
     color: var(--accent-violet-strong);
-    border-color: var(--accent-violet);
+    border-color: var(--chip-border-violet);
   }
 
   .mako-badge-violet:not(:has(> svg))::before {
-    background: radial-gradient(circle at 35% 30%, #f3e8ff 0%, #c084fc 48%, #6b21a8 100%);
-    box-shadow:
-      0 0 0 1.5px var(--orb-socket-ring),
-      0 0 5px rgba(192, 132, 252, 0.75);
+    background-color: var(--accent-violet);
   }
 
   .mako-badge-muted {
     background-color: var(--bg-inset);
     color: var(--text-secondary);
-    border-color: var(--border-steel);
+    border-color: var(--border-subtle);
   }
 
-  /* Tactical Callouts — 4px Glowing Materia Bracket + Beveled Steel Frame */
+  /* Tactical Callouts — Single-Bevel 1px Frame + Left Accent Bar */
   .mako-callout-teal {
     background-color: var(--accent-mako-soft);
-    border-left: 4px solid var(--accent-mako);
-    border-top: 1px solid var(--border-steel);
-    border-right: 1px solid var(--border-steel);
-    border-bottom: 1px solid var(--border-steel);
-    border-radius: 2px;
-    box-shadow: inset 4px 0 14px -8px var(--mako-glow);
+    border: 1px solid var(--chip-border-mako);
+    border-left: 3px solid var(--accent-mako);
+    border-radius: 3px;
   }
 
   .mako-callout-amber {
     background-color: var(--accent-amber-soft);
-    border-left: 4px solid var(--accent-amber);
-    border-top: 1px solid var(--border-steel);
-    border-right: 1px solid var(--border-steel);
-    border-bottom: 1px solid var(--border-steel);
-    border-radius: 2px;
+    border: 1px solid var(--chip-border-amber);
+    border-left: 3px solid var(--accent-amber);
+    border-radius: 3px;
   }
 
+  /* Critical Cutoff / Missable Alert — Chamfered HUD Treatment */
   .mako-callout-crimson {
     background-color: var(--accent-crimson-soft);
-    border-left: 4px solid var(--accent-crimson);
-    border-top: 1px solid var(--border-steel);
-    border-right: 1px solid var(--border-steel);
-    border-bottom: 1px solid var(--border-steel);
+    background-image: linear-gradient(
+      225deg,
+      var(--accent-crimson) 0 6px,
+      transparent 6.5px
+    );
+    background-position: top right;
+    background-size: 10px 10px;
+    background-repeat: no-repeat;
+    border: 1px solid var(--chip-border-crimson);
+    border-left: 3px solid var(--accent-crimson);
     border-radius: 2px;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 8px) 0,
+      100% 8px,
+      100% 100%,
+      0 100%
+    );
   }
 
   .mako-callout-cyan {
     background-color: var(--accent-cyan-soft);
-    border-left: 4px solid var(--accent-cyan);
-    border-top: 1px solid var(--border-steel);
-    border-right: 1px solid var(--border-steel);
-    border-bottom: 1px solid var(--border-steel);
-    border-radius: 2px;
+    border: 1px solid var(--chip-border-cyan);
+    border-left: 3px solid var(--accent-cyan);
+    border-radius: 3px;
   }
 
   .mako-callout-violet {
     background-color: var(--accent-violet-soft);
-    border-left: 4px solid var(--accent-violet);
-    border-top: 1px solid var(--border-steel);
-    border-right: 1px solid var(--border-steel);
-    border-bottom: 1px solid var(--border-steel);
-    border-radius: 2px;
+    border: 1px solid var(--chip-border-violet);
+    border-left: 3px solid var(--accent-violet);
+    border-radius: 3px;
   }
 
   /* Diamond ATB / Stagger Charge Indicator Pips */
