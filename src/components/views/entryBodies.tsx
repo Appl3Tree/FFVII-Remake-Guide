@@ -393,9 +393,11 @@ export const BattleIntelDossierBody = memo(function BattleIntelDossierBody({
 export const ManuscriptDossierBody = memo(function ManuscriptDossierBody({
   ms,
   spoilerSafe,
+  showReplays = true,
 }: {
   ms: ManuscriptEntry;
   spoilerSafe?: boolean;
+  showReplays?: boolean;
 }) {
   return (
     <div className="space-y-1.5 text-xs text-[var(--text-secondary)]">
@@ -407,7 +409,9 @@ export const ManuscriptDossierBody = memo(function ManuscriptDossierBody({
         >
           {ms.character}
         </span>
-        <span className="mako-badge-muted rounded-[2px] px-2 py-0.5 font-mono">{ms.chapter}</span>
+        {showReplays && (
+          <span className="mako-badge-muted rounded-[2px] px-2 py-0.5 font-mono">{ms.chapter}</span>
+        )}
         <span
           className={`rounded-[2px] px-2 py-0.5 font-bold ${
             ms.difficulty === 'Hard Only' ? 'mako-badge-amber' : 'mako-badge-cyan'
@@ -437,9 +441,11 @@ export const ManuscriptDossierBody = memo(function ManuscriptDossierBody({
 export const CombatBoutDossierBody = memo(function CombatBoutDossierBody({
   bout,
   spoilerSafe,
+  showReplays = true,
 }: {
   bout: CombatBoutEntry;
   spoilerSafe?: boolean;
+  showReplays?: boolean;
 }) {
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
@@ -455,10 +461,12 @@ export const CombatBoutDossierBody = memo(function CombatBoutDossierBody({
         )}
       </div>
       <dl className="grid gap-1.5 sm:grid-cols-2">
-        <div>
-          <dt className="font-semibold text-[var(--text-primary)]">Availability</dt>
-          <dd>{bout.availability}</dd>
-        </div>
+        {showReplays && (
+          <div>
+            <dt className="font-semibold text-[var(--text-primary)]">Availability</dt>
+            <dd>{bout.availability}</dd>
+          </div>
+        )}
         <div>
           <dt className="font-semibold text-[var(--text-primary)]">First-Clear Reward</dt>
           <dd className="font-semibold text-[var(--accent-mako-strong)]">
@@ -529,13 +537,15 @@ export const AchievementDossierBody = memo(function AchievementDossierBody({
         <Award className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-amber-strong)]" aria-hidden="true" />
         <SpoilerText text={ach.description} spoilerSafe={spoilerSafe} />
       </p>
-      <p className="leading-relaxed">
-        <ShieldAlert
-          className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-cyan-strong)]"
-          aria-hidden="true"
-        />
-        <SpoilerText text={ach.guideTip} spoilerSafe={spoilerSafe} allowReveal />
-      </p>
+      {(showReplays || (ach.id !== 'ach-19' && ach.id !== 'ach-56')) && (
+        <p className="leading-relaxed">
+          <ShieldAlert
+            className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-cyan-strong)]"
+            aria-hidden="true"
+          />
+          <SpoilerText text={ach.guideTip} spoilerSafe={spoilerSafe} allowReveal />
+        </p>
+      )}
     </div>
   );
 });

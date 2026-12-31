@@ -472,7 +472,7 @@ export const BATTLE_INTEL_REPORTS: BattleIntelEntry[] = [
     title: 'Monster Bio Pt. 4',
     condition: 'Assess 30 enemy types.',
     reward: 'Enemy Skill Materia',
-    tip: 'Equip immediately to learn Algid Aura, Spirit Siphon, and Self-Destruct before tackling Malboro for Bad Breath in Chapter 17 Hard VR.',
+    tip: 'Equip Enemy Skill Materia on the character you control to learn Algid Aura, Spirit Siphon, Self-Destruct, and Bad Breath when struck by those moves.',
   },
   {
     id: 'intel-17',
@@ -480,7 +480,7 @@ export const BATTLE_INTEL_REPORTS: BattleIntelEntry[] = [
     title: 'Weapon Abilities',
     condition: 'Acquire 16 weapon abilities.',
     reward: 'Skill Master Materia',
-    tip: 'Clarification: the in-game text says "all 16 weapon abilities" due to a localization mistake. The base campaign has 24 total weapon abilities (all 24 are needed for Weapons Expert), while Report #17 clears once you learn any 16.',
+    tip: 'The in-game text says "all 16 weapon abilities," but the base campaign has 24 weapon abilities total. Report #17 finishes once you learn any 16.',
   },
   {
     id: 'intel-18',
@@ -488,7 +488,7 @@ export const BATTLE_INTEL_REPORTS: BattleIntelEntry[] = [
     title: 'MP Consumption',
     condition: 'Master all 12 types of Magic (green) Materia.',
     reward: 'MP Absorption Materia',
-    tip: 'Required 12 green Magic types: Healing, Cleansing, Revival, Fire, Ice, Lightning, Wind, Poison, Barrier, Binding, Subversion, and Time. Keep unmastered orbs equipped as you play; postgame replays give 3x AP if you want to finish them later.',
+    tip: 'Required 12 green Magic types: Healing, Cleansing, Revival, Fire, Ice, Lightning, Wind, Poison, Barrier, Binding, Subversion, and Time. Keep unmastered orbs equipped as you play.',
   },
   {
     id: 'intel-19',
@@ -503,7 +503,7 @@ export const BATTLE_INTEL_REPORTS: BattleIntelEntry[] = [
     title: 'Combat Simulation: Bahamut',
     condition: 'Defeat Bahamut in Chadley VR (unlocks after completing Reports #01–#19).',
     reward: 'Bahamut Summoning Materia',
-    tip: 'Completing Report #20 unlocks Intelligence Agent and helps open the hardest endgame simulator trials later. Portable VR scales with story difficulty (Easy is valid here).',
+    tip: 'Completing Report #20 unlocks Intelligence Agent. Portable VR scales with story difficulty, so Easy works here if you want a softer fight.',
   },
 ];
 
@@ -1335,7 +1335,7 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
     availability: 'Ch. 9 & Ch. 14',
     rounds: 'R1 Wererat x2 | R2 Blugu & Gorger x2 | R3 Guard Dog x2 | R4 Grashtrike & Hedgehog Pie | R5 Lesser Drake',
     reward: 'Legacy: Ascension (Cloud Lv. 2 Limit)',
-    trophyNote: 'Clearing any optional Colosseum bout unlocks Returning Champion; clearing all 11 also unlocks a late-game simulator trial.',
+    trophyNote: 'Clearing any optional Colosseum bout unlocks Returning Champion.',
   },
   {
     id: 'sim-02',

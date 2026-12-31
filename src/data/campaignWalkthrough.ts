@@ -19,7 +19,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     objectives: [
       'Look for Ether at the north dead end of the Storage Area, in the southwest corner of the B4 Armory before the Sweeper, and on the B7 Left Bridge past the Monodrives. Take Phoenix Down from the front gate after fighting four Security Officers and from the B5 Right Bridge.',
       'Watch the B4 and B3 security lasers before you run. The three lower gates flash 3, 4, and 7 times before they stay off long enough to pass.',
-      'At the reactor core, set the bomb timer to 20 minutes instead of 30. Jessie will give you an Ether and two Hi-Potions in Chapter 2 for choosing the shorter timer.',
+      'At the reactor core, set the bomb timer to 20 minutes instead of 30 (the countdown starts after the boss fight). Jessie will give you an Ether and two Hi-Potions in Chapter 2 for choosing the shorter timer.',
       'Right after setting the bomb, use Thunder against Scorpion Sentinel until its barrier goes up. Circle behind and break the Field Generator: Lightning does nothing while the barrier is active. Hide behind fallen metal when Tail Laser appears, and damage the legs to stop Auto-Repair when the boss is nearly down.',
       'On the escape stairs after the boss, block the Shock Troopers’ lunges in Punisher Mode to counter them when normal swings miss.',
     ],
@@ -82,22 +82,19 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     campaign: 'Base',
     order: 3,
     kind: 'story',
-    title: 'Home Sweet Slum — Arrival, Seventh Heaven & Darts',
+    title: 'Home Sweet Slum — Arrival, Seventh Heaven & Neighborhood Watch',
     scopes: ['base-story', 'chapter-missable'],
     recoveryStatus: 'chapter-select',
     summary:
-      'Settle into the Sector 7 Slums, help Tifa with the Neighborhood Watch, and look around Seventh Heaven for the dartboard and your first Music Disc.',
+      'Settle into the Sector 7 Slums, check the jukebox in Seventh Heaven, collect town discs and chests, and help Tifa with the Neighborhood Watch.',
     newMechanics: [
       { name: 'Weapon Upgrades', tip: 'Biggs opens Upgrade Weapons in the Beginner’s Hall above the weapon shop. Spend Skill Points (SP) there to improve a weapon’s stats or add Materia slots.' },
-      { name: 'Weapon Proficiency', tip: 'When the shop gives Cloud Iron Blade, equip it and use Triple Slash in battle. Follow the proficiency bonus shown in Materia & Equipment if one is listed; at 100% you can use the move with any of Cloud’s swords.' },
-      { name: 'Summoning Materia', tip: 'Jessie gives you Ifrit at the end of the chapter. Equip it in the red summon slot, then use Summon from Commands when the summon gauge fills during a tough fight.' },
+      { name: 'Weapon Proficiency', tip: 'When the shop gives Cloud Iron Blade after the Scrap Boulevard job, equip it and use Triple Slash in battle. Follow the proficiency bonus shown in Materia & Equipment if one is listed; at 100% you can use the move with any of Cloud’s swords.' },
     ],
     objectives: [
-      'In the morning, climb the Stargazer Heights balcony ladder for a Phoenix Down. Check the Beginner’s Hall east balcony on 2F for an Ether. Tifa joins with Leather Gloves and Chakra Materia, and the weapon shop gives Cloud Iron Blade after the Neighborhood Watch job.',
-      'Take the upper cave path at the Scrap Boulevard fork to find Ice Materia. During the factory job, open the Abandoned Talagger Factory’s south gate by the bench and vending machine for Fire Materia. Keep both Fire orbs equipped if you want two characters to learn Fira by Chapter 8.',
-      'Gather the four Music Discs: buy #01 The Prelude at the item shop and #04 Barret’s Theme at the station for 50 Gil each. Use the Seventh Heaven jukebox for #03 Tifa’s Theme and talk to the DJ behind the bar for #27 Hip Hop de Chocobo. The station also sells #04 in Chapter 4.',
-      'While waiting at Seventh Heaven, reduce 301 to exactly zero in seven darts or fewer. Five bullseyes leave 51: aim for triple 17, or use 11 and double 20. Yellow spaces show which hits finish the game. Beating Wedge earns Heavenly Dart Player and a gift from him at the end of Chapter 4.',
-      'Equip Ifrit when Jessie hands it over and summon it in a later fight to earn My First Summon.',
+      'When you first reach Seventh Heaven, interact with the jukebox for Music Disc #03 (Tifa’s Theme). The next morning, climb the Stargazer Heights balcony ladder for a Phoenix Down, check the Beginner’s Hall east balcony on 2F for an Ether, and talk to the DJ behind Seventh Heaven for Disc #27 (Hip Hop de Chocobo).',
+      'Buy Disc #01 (The Prelude) at the item shop for 50 Gil during Tifa’s tour, and buy Disc #04 (Barret’s Theme) for 50 Gil at the Sector 7 station kiosk once free roam opens (it is also sold in Chapter 4).',
+      'After Biggs’s weapon tutorial, Tifa joins with Leather Gloves and Chakra Materia. Follow the Scrap Boulevard path and take the upper cave fork for Ice Materia, then return to the weapon shop to receive Cloud’s Iron Blade for free.',
     ],
     linkedShopIds: ['shop-s7-item', 'shop-s7-weapon'],
     inlineShops: [
@@ -125,7 +122,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     ],
     linkedDiscIds: ['disc-01', 'disc-03', 'disc-04', 'disc-27'],
     linkedWeaponIds: ['wpn-01', 'wpn-02', 'wpn-07', 'wpn-13'],
-    linkedAchievementIds: ['ach-24', 'ach-28', 'ach-30'],
+    linkedAchievementIds: ['ach-24'],
   },
   {
     id: 'step-04',
@@ -133,21 +130,23 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     campaign: 'Base',
     order: 4,
     kind: 'side-hub',
-    title: 'Sector 7 Odd Jobs, Chadley & Tifa’s Outfit Choice',
+    title: 'Sector 7 Odd Jobs, Chadley, Darts & Tifa’s Outfit Choice',
     scopes: ['base-story', 'branch-choice', 'chapter-missable', 'hard-mode'],
     recoveryStatus: 'single-run-lockin',
     summary:
-      'Meet Chadley by Wymer and help with the six Odd Jobs in the Sector 7 Slums. If you finish all six, you can visit Tifa’s apartment to choose an outfit for her.',
+      'Meet Chadley by Wymer, finish all six Sector 7 Odd Jobs, pick Tifa’s outfit, beat Wedge at darts inside Seventh Heaven, and claim Ifrit from Jessie before leaving.',
     newMechanics: [
       { name: 'Assess and Battle Intel', tip: 'Chadley gives you Assess Materia when you meet him by Wymer. Equip it and use Assess in battle to see an enemy’s weaknesses, then bring your completed Battle Intel reports back to Chadley to unlock Materia in his shop.' },
+      { name: 'Summoning Materia', tip: 'At the very end of Chapter 3, Jessie hands you Ifrit. Equip it in the red summon slot, then choose Summon from Commands when the summon gauge fills during a tough battle.' },
     ],
     warningBanner:
       'Want to choose Tifa’s outfit? Finish all six Odd Jobs, visit her at Stargazer Heights for Alone at Last, and finish Chapter 3. Choose Mature (called Refined in Intergrade), Sporty, or Exotic. If you skip the visit or finish fewer than six jobs, she uses the default Mature or Refined outfit.',
     objectives: [
       'Assess two different enemy types for Chadley’s Report. Work on Reports #01–#04 to unlock Auto-Cure, Wind, First Strike, and ATB Boost. Check with Katie near Wymer: she gives five Potions for 10 kills, Revival Earrings for 20, and MP Up Materia for 50. Fight more enemies in Scrap Boulevard if you are short.',
       'For Lost Friends, find one cat through the crawlspace west of the item shop (near the chest with two Adrenalines), one on the Seventh Heaven porch, and one east of the bar. After Rat Problem, buy Cleansing Materia for 300 Gil and keep it equipped; reaching Lv. 3 before Chapter 9 earns extra rewards in The Party Never Stops.',
-      'In the second Wrath Hound fight for On the Prowl, let it use Throat Clamp. It is easier to interrupt once it becomes Enraged, so cast Blizzard then. After Nuisance in the Factory, break the crates beside the Abandoned Factory bench and Fire Materia for the Watch Security Key. Use the key to reach the Cerulean Drake in Just Flew In from the Graveyard.',
-      'Visit Tifa’s apartment for Alone at Last, choose her outfit, and take the Crescent Moon Charm. During the Hoodlum fight, go after the bald Hoodlum and the one in red pants before they drink juice to power up. Finish the chapter to save your outfit choice.',
+      'In the second Wrath Hound fight for On the Prowl, let it use Throat Clamp. It is easier to interrupt once it becomes Enraged, so cast Blizzard then. During Nuisance in the Factory, open the Abandoned Talagger Factory’s south gate by the bench and vending machine for a second Fire Materia (keep both equipped so two characters learn Fira by Chapter 8). Break the crates beside that bench for the Watch Security Key, then defeat the Cerulean Drake in Just Flew In from the Graveyard.',
+      'Visit Tifa’s apartment for Alone at Last, choose her outfit, and take the Crescent Moon Charm. Return to Seventh Heaven to advance; while waiting for Tifa, play darts and reduce 301 to exact zero in seven darts or fewer (five bullseyes leave 51: hit triple 17, or 11 and double 20; yellow tiles mark exact finishes) for Heavenly Dart Player and a gift from Wedge at the end of Chapter 4.',
+      'Outside the bar, target the bald Hoodlum and the one in red pants before they drink juice to power up. Back at your apartment, take Ifrit from Jessie and accept her job to finish the chapter and save your outfit choice. Summon Ifrit in a later fight for My First Summon.',
     ],
     linkedShopIds: ['shop-s7-item'],
     inlineShops: [
@@ -166,7 +165,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     preCutoffGate: {
       id: 'gate-ch03-slums',
       title: 'Before Leaving Sector 7: Odd Jobs and Tifa’s Outfit',
-      cutoffTrigger: 'Returning to Seventh Heaven when Tifa asks if you’re done in town',
+      cutoffTrigger: 'Finish the town jobs and choose Tifa’s outfit before telling her you’re done in town. Play darts once you’re back inside Seventh Heaven.',
       recoveryStatus: 'single-run-lockin',
       recoveryNote:
         'Items and discs save as soon as you pick them up. Finish all of Chapter 3 to save the jobs you completed and the outfit you chose at Alone at Last.',
@@ -182,7 +181,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
         { id: 'g3-disc03', kind: 'single', label: 'Disc #03 — Tifa’s Theme (Seventh Heaven Jukebox)', targetIds: ['disc-03'] },
         { id: 'g3-disc04', kind: 'single', label: 'Disc #04 — Barret’s Theme (Station Shop, 50 Gil)', targetIds: ['disc-04'] },
         { id: 'g3-disc27', kind: 'single', label: 'Disc #27 — Hip Hop de Chocobo (DJ behind bar)', targetIds: ['disc-27'] },
-        { id: 'g3-darts', kind: 'single', label: 'Beat Wedge’s Darts score (≤7 darts → Wedge’s Ch. 4 Luck Up!)', targetIds: ['ach-30'], modes: ['platinum', '100%'] },
+        { id: 'g3-darts', kind: 'single', label: 'While you wait inside Seventh Heaven, beat Wedge’s score in seven darts or fewer (Luck Up Materia in Ch. 4)', targetIds: ['ach-30'], modes: ['platinum', '100%'] },
         { id: 'g3-job01', kind: 'single', label: 'Odd Job #01 — Lost Friends', targetIds: ['job-01'], modes: ['platinum', '100%'] },
         { id: 'g3-job02', kind: 'single', label: 'Odd Job #02 — Rat Problem (unlocks 300 Gil Cleansing)', targetIds: ['job-02'], modes: ['platinum', '100%'] },
         { id: 'g3-job03', kind: 'single', label: 'Odd Job #03 — On the Prowl', targetIds: ['job-03'], modes: ['platinum', '100%'] },
@@ -229,7 +228,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     linkedIntelIds: ['intel-01', 'intel-02', 'intel-03', 'intel-04'],
     linkedManuscriptIds: ['ms-05', 'ms-32'],
     linkedBestiaryIds: ['ei-016', 'ei-037', 'ei-045', 'ei-046', 'ei-047', 'ei-049', 'ei-050'],
-    linkedAchievementIds: ['ach-04', 'ach-25'],
+    linkedAchievementIds: ['ach-04', 'ach-25', 'ach-28', 'ach-30'],
   },
   {
     id: 'step-05',

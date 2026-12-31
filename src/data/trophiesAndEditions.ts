@@ -428,7 +428,7 @@ export const FF7R_ACHIEVEMENTS: AchievementEntry[] = [
     psGrade: 'Bronze',
     tag: 'Chapter Select',
     guideTip:
-      'Chapter 4 Motor Chase. Easy difficulty is completely valid and recommended. Aim to finish with 80%+ HP remaining (sources put Jessie’s praise threshold at 75%–80%) by braking and weaving around soldier bombs, shock drones, and Roche’s lightning.',
+      'Aim to finish Chapter 4’s motorcycle chase with at least 80% bike HP for Jessie’s praise. Easy works. Use the brake to weave around the soldiers’ bombs, shock drones, and Roche’s lightning.',
     targetView: 'walkthrough',
     targetChapter: 4,
     targetAnchorId: 'step-05',
@@ -445,7 +445,7 @@ export const FF7R_ACHIEVEMENTS: AchievementEntry[] = [
       'Chapter 3 Seventh Heaven dartboard. Beat Wedge’s 8-dart score by finishing 301 on exact zero in 7 darts or fewer (clean 6-dart route: five bullseyes + triple-17). Wedge hands over Luck Up Materia in Chapter 4.',
     targetView: 'walkthrough',
     targetChapter: 3,
-    targetAnchorId: 'step-03',
+    targetAnchorId: 'step-04',
   },
   {
     id: 'ach-31',
@@ -622,7 +622,7 @@ export const FF7R_ACHIEVEMENTS: AchievementEntry[] = [
     psGrade: 'Bronze',
     tag: 'Chapter Select',
     guideTip:
-      'Completing all 9 Chapter 14 Odd Jobs in a single Ch. 14 run spawns the glowing Guardian Angel letter on the Sector 5–6 path toward the Wall (natural on a 24-job first pass; on Chapter Select cleanup, you do not need to redo Ch. 3, 8, or 9 jobs). Pick it up before climbing the Wall.',
+      'Complete all 9 Chapter 14 Odd Jobs in a single Ch. 14 run to spawn the glowing Guardian Angel letter on the Sector 5–6 path toward the Wall. Pick it up before climbing the Wall (on a replay, you only need Chapter 14’s 9 jobs—not Ch. 3, 8, or 9).',
     targetView: 'walkthrough',
     targetChapter: 14,
     targetAnchorId: 'step-17',

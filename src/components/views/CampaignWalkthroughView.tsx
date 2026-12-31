@@ -1087,7 +1087,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                           {ms.volumeLabel}
                         </h4>
                       </div>
-                      <ManuscriptDossierBody ms={ms} spoilerSafe={spoilerSafe} />
+                      <ManuscriptDossierBody ms={ms} spoilerSafe={spoilerSafe} showReplays={showReplays} />
                     </div>
                   );
                 })
@@ -1125,7 +1125,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                           />
                         </h4>
                       </div>
-                      <CombatBoutDossierBody bout={bout} spoilerSafe={spoilerSafe} />
+                      <CombatBoutDossierBody bout={bout} spoilerSafe={spoilerSafe} showReplays={showReplays} />
                     </div>
                   );
                 })
