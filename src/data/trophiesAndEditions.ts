@@ -428,7 +428,7 @@ export const FF7R_ACHIEVEMENTS: AchievementEntry[] = [
     psGrade: 'Bronze',
     tag: 'Chapter Select',
     guideTip:
-      'Aim to finish Chapter 4’s motorcycle chase with at least 80% bike HP for Jessie’s praise. Easy works. Use the brake to weave around the soldiers’ bombs, shock drones, and Roche’s lightning.',
+      'Finish Chapter 4’s motorcycle chase with over 75% bike HP to unlock Biker Boy (over 80% earns Jessie’s best praise and cheek kiss). Easy works. Use the brake to weave around the soldiers’ bombs, shock drones, and Roche’s lightning.',
     targetView: 'walkthrough',
     targetChapter: 4,
     targetAnchorId: 'step-05',
@@ -539,7 +539,7 @@ export const FF7R_ACHIEVEMENTS: AchievementEntry[] = [
     psGrade: 'Bronze',
     tag: 'Chapter Select',
     guideTip:
-      'Chapter 9 Honeybee Inn stage performance. Save beforehand, earn roughly 22–24+ "Great" timings so Aerith cheers, and collect Andrea’s Earrings. (Grab Disc #26 during the practice tutorial first!)',
+      'Chapter 9 Honeybee Inn stage performance. Save beforehand, aim for ~22–24+ "Great" prompts (exact cutoff not confirmed) so Aerith cheers, and collect Andrea’s Earrings. (Grab Disc #26 during the practice tutorial first!)',
     targetView: 'walkthrough',
     targetChapter: 9,
     targetAnchorId: 'step-12',

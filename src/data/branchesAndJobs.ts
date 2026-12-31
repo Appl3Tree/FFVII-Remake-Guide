@@ -830,7 +830,7 @@ export const BASE_AND_DLC_MINIGAMES: MinigameGuideEntry[] = [
     campaign: 'Base',
     chapterLabel: 'Ch. 4',
     rulesAndThresholds:
-      'Finish the motorcycle escape with 80%+ remaining HP (75%+ minimum band) to earn Jessie’s top praise. Easy difficulty is completely valid.',
+      'Over 75% remaining bike HP unlocks the Biker Boy trophy; over 80% earns Jessie’s best praise and cheek kiss. Easy difficulty is completely valid.',
     rewards: 'Unlocks Biker Boy trophy; skippable in Chapter Select / Hard Mode (drops no Manuscript)',
     trophyName: 'Biker Boy',
     tip: 'Use ramps to charge Spinning Slash, brake to dodge soldier bombs, weave around shock drones, and stay wide during Roche’s electric waves.',
@@ -863,7 +863,7 @@ export const BASE_AND_DLC_MINIGAMES: MinigameGuideEntry[] = [
     campaign: 'Base',
     chapterLabel: 'Ch. 9',
     rulesAndThresholds:
-      'Practice tutorial: score 10× “Great” for Music Disc #26 (repeatable before starting main stage). Main stage: ~22–24+ Greats earns Andrea’s top gift.',
+      'Practice tutorial: score 10× “Great” for Music Disc #26 (repeatable before starting main stage). Main stage: aim for ~22–24+ Greats for Andrea’s Earrings (exact cutoff not confirmed).',
     rewards: 'Practice: Music Disc #26 (Let the Battles Begin! -REMAKE-) | Main Stage: Andrea’s Earrings',
     trophyName: 'Dancing Queen',
     tip: 'Make a manual save outside Honeybee Inn before starting; reload immediately if Aerith does not cheer enthusiastically after the routine.',

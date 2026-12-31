@@ -49,7 +49,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 0,
     manuscriptsCount: 2,
     summary:
-      'Ride to the Sector 7 Plate with Jessie, Biggs, and Wedge. Aim to finish the chase with at least 80% bike HP for Biker Boy. Back in the slums, talk to Wedge if you beat his darts score.',
+      'Ride to the Sector 7 Plate with Jessie, Biggs, and Wedge. Finish the chase with over 75% bike HP for Biker Boy (over 80% earns Jessie’s best praise and cheek kiss). Back in the slums, talk to Wedge if you beat his darts score.',
   },
   {
     chapter: 5,
@@ -346,12 +346,12 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
   {
     id: 'wp-biker-boy-easy-80hp',
     chapterLabel: 'Ch. 4',
-    title: 'Biker Boy Is Valid on Easy — Aim for 80%+ Remaining HP',
+    title: 'Biker Boy Is Valid on Easy — Over 75% HP (Over 80% for Best Praise)',
     severity: 'warning',
     recoveryStatus: 'chapter-select',
     cutoff: 'End of the Chapter 4 Motor Chase sequence',
     summary:
-      'Biker Boy does not require Normal or Hard difficulty—Easy is completely valid and much more forgiving. Finishing with 80%+ HP guarantees Jessie’s highest praise tier.',
+      'Biker Boy does not require Normal or Hard difficulty—Easy is completely valid and much more forgiving. Over 75% remaining bike HP unlocks the trophy; over 80% earns Jessie’s best praise and cheek kiss.',
     action:
       'Brake or weave around soldier bombs, shock drones, and Roche’s electric waves. On Hard Mode replays, pause and skip both bike chases since neither drops a Manuscript.',
     targetView: 'walkthrough',

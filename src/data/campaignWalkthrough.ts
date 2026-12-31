@@ -242,7 +242,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
     summary:
       'Ride with Jessie to the Sector 7 Plate. Pick up Revival Materia before you parachute back down, and visit Wedge before the chapter ends if you beat his darts score.',
     objectives: [
-      'On the motorcycle, aim to finish with at least 80% bike HP for Biker Boy; Easy works. Use L1 + △ for a long-range shockwave, take the center ramps to refill the Special gauge, and tap L2 to brake around Roche’s lightning and bombs.',
+      'On the motorcycle, finishing with over 75% bike HP unlocks Biker Boy, while over 80% earns Jessie’s best praise and cheek kiss; Easy works. Use L1 + △ for a long-range shockwave, take the center ramps to refill the Special gauge, and tap L2 to brake around Roche’s lightning and bombs.',
       'Enter Jessie’s house by the back door and take the Shinra ID Card from the suit’s chest pocket in her father’s room. Go west, then north from the vending machine for two Hi-Potions. If you need more enemies to Assess, fight the three Sentry Rays down the west stairs.',
       'Fight Roche on foot. Guard in Punisher Mode to counter his sword rushes and break his guard, then cast Fire to pressure him. On the narrow Plate Edge path, pick up Revival Materia before parachuting. Keep it equipped if you want to master it, which takes 5,000 AP.',
       'After you land, visit Jessie during Remaining Payment for Barrier Materia. Hold □ when Tifa leaves Cloud’s room if you want to change gear for Enigmatic Spectre. During A New Operation at the end of the chapter, talk to Wedge inside Seventh Heaven for Luck Up Materia if you beat his darts score. If you missed Disc #04, buy it at the station.',
@@ -867,7 +867,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'For Burning Thighs, press △, ○, ×, and □ in order, then repeat. Press the next button when Cloud briefly pauses. Beat Trainee, Amateur, and Pro for Luck Up Materia, Champion Belt, and Sultan of Squat.',
       'On Sam’s route, complete The Party Never Stops and A Dynamite Body. At the inn, 30 or more enemies Assessed earns all three drinks and a Moogle Medal. At the restaurant, use Fire for the stove, Ice for the fridge, or Lightning for the power supply; Lv. 3 earns another Moogle Medal. Lv. 3 Cleansing lets you bring all three medicines to the Drunkard’s Den bathroom, the alley south of the Honeybee Inn, and the alley east of the pharmacy.',
       'On Madam M’s route, finish The Price of Thievery and Shears’ Counterattack. Completing either full set of jobs earns Aerith’s Arcane Scepter. Skip all three jobs if you want Cloud’s Simple Black dress.',
-      'Save outside the Honeybee Inn. Get ten Great inputs during practice for Disc #26, then aim for Great on as many of the 28 stage prompts as possible for Andrea’s Earrings and Dancing Queen. Buy Disc #11, Don of the Slums, for 50 Gil in the Basement Forbidden Room.',
+      'Save outside the Honeybee Inn. Get ten Great inputs during practice for Disc #26, then aim for ~22–24+ Great prompts on the 28 stage prompts for Andrea’s Earrings and Dancing Queen (exact cutoff not confirmed). Buy Disc #11, Don of the Slums, for 50 Gil in the Basement Forbidden Room.',
       'During Tifa and Aerith’s escape, defeat the three lackeys downstairs in the Central Foyer. Squeeze through the gap under the stairs for Fury Ring (+30% damage dealt and taken), also available in Chapter 14. Check the secret bookcase in the room on the right on 2F and go down the hidden stairs for Otherworldly Crystal.',
     ],
     linkedShopIds: ['shop-colosseum-souvenir', 'shop-base-vending'],
@@ -1720,16 +1720,16 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'When Tifa climbs the 1F lobby alone, climb the car and black structures to the first landing, skip the ladder, and swing west, south, and west across the monkey bars to open the purple chest for Purple Pain (True Strike). Backtrack to the ladder afterward. Later, the elevator gives quick fights for EXP, AP, and Gil, while the 59-flight stairs have funny dialogue and no battles.',
       'On 62F, pay Hart 10,000 Gil outside Mayor Domino’s office for Barret’s EKG Cannon (Point Blank), then check the opposite (north) side of the circular hall for 3,000 Gil. On 63F, take the free Disc #31 (Scarlet’s Theme) from the jukebox—the last disc for Disc Jockey—and clear the six Combat Simulator matches to earn Gil Up and EXP Up Materia.',
       'On 64F, enter the lower-right men’s bathroom and climb into the vents. At the last fork, turn left into the dead end for a free HP Up Materia before turning right to the meeting room.',
-      'Pick up Iron Maiden in the Exhibition Hall. Against Specimen H0512, cast Sleep in Phase 1, steal Timeworn Talisman, and hit its Left Claw with physical attacks. In Phase 3, H0512-OPT β’s Apoptosis also teaches Self-Destruct if you still need it. Rest at the bench before the elevator ambush with two Armored Shock Troopers—use Lightning and let one pilot eject so you can Assess Enhanced Shock Trooper.',
+      'Pick up Iron Maiden in the Exhibition Hall. Against Specimen H0512, cast Sleep in Phase 1 (35 lesser resistance; Poison and Slow are immune), steal Timeworn Talisman, and hit its Left Claw with physical attacks. In Phase 3, summoned H0512-OPT β’s Apoptosis detonation teaches Self-Destruct (learned from H0512-OPT β, not Specimen H0512 itself) if you still need it. Rest at the bench before the elevator ambush with two Armored Shock Troopers—use Lightning and let one pilot eject so you can Assess Enhanced Shock Trooper.',
     ],
     bossQuickCards: [
       {
         id: 'bqc-specimen-h0512',
         bossName: 'Specimen H0512',
         enemyIntelId: 'ei-087',
-        weakness: 'Physical melee (Lower DEF than MDEF; Sleep WORKS in Phase 1!)',
-        immuneOrResist: 'Immune: Poison, Slow · Lesser Resist: Lightning (Vulnerable to SLEEP!)',
-        mustStealOrAssess: 'Assess BOTH #087 & #088 H0512-OPT · Steal: Timeworn Talisman · P3 OPT β Apoptosis = Self-Destruct!',
+        weakness: 'Physical melee (Lower DEF than MDEF; Sleep WORKS with 35 lesser resist!)',
+        immuneOrResist: 'Immune: Poison, Slow · Lesser Resist: Lightning, Silence, Sleep, Stop, Berserk',
+        mustStealOrAssess: 'Assess BOTH #087 & #088 H0512-OPT · Steal: Timeworn Talisman · P3 H0512-OPT β Apoptosis = Self-Destruct!',
         staggerTrigger: 'Cast Sleep in P1 → cripple Left Claw with physical skills (Tifa Divekick)',
         killMoveWarning: 'Mako Poison Breath (equip Star Pendant / Warding + Poison!) & P3 H0512-OPT β Apoptosis explosions!',
         highlightSteal: true,
