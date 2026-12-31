@@ -181,7 +181,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 1,
     manuscriptsCount: 1,
     summary:
-      'Scale the wreckage of the Sector 7 Plate, buy Music Disc #05 (Lurking in the Darkness), loot the Enchanted Ring chest, and bring down The Valkyrie using Lightning and Wind magic.',
+      'Scale the wreckage of the Sector 7 Plate, buy Music Disc #05 (Lurking in the Darkness) and Time Materia, loot Enchanted Ring and Magician’s Bracelet, and bring down The Valkyrie using Wind magic (and Lightning on Normal/Easy; Hard Mode is Wind ONLY).',
   },
   {
     chapter: 16,

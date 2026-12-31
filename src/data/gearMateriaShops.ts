@@ -376,7 +376,7 @@ export const ARMOR: ArmorEntry[] = [
     defense: 5,
     magicDefense: 5,
     slots: '○–○ ○',
-    acquisition: 'Ch. 8 Twilight Valley chest; shops Ch. 8–12 (3,200 Gil).',
+    acquisition: 'Ch. 8 Twilight Valley chest (climb west ladder → cross monkey bars); shops Ch. 8–12 (3,200 Gil).',
   },
   {
     id: 'arm-08',
@@ -412,7 +412,7 @@ export const ARMOR: ArmorEntry[] = [
     defense: 7,
     magicDefense: 7,
     slots: '○ ○ ○ ○',
-    acquisition: 'Steal from Reno in Ch. 12; Ch. 15 chest; shops Ch. 13–15 (4,800 Gil).',
+    acquisition: 'Steal from Reno in Ch. 12; Ch. 15 145M Collapsed Highway west Grappling Gun detour chest; shops Ch. 13–15 (4,800 Gil).',
   },
   {
     id: 'arm-12',
@@ -547,7 +547,7 @@ export const ARMOR: ArmorEntry[] = [
     magicDefense: 38,
     slots: '○–○ ○',
     acquisition: "Yuffie's starting armor in INTERmission Ch. 1.",
-    effect: 'Doubles AP earned by equipped Materia.',
+    effect: 'Doubles AP earned across all 3 Materia slots (6 total AP per 1 earned — outpaces Volant Armlet’s 1 slot × 3× AP!).',
   },
   {
     id: 'arm-26',
@@ -654,7 +654,7 @@ export const ACCESSORIES: AccessoryEntry[] = [
     campaign: 'Base',
     name: 'Protective Boots',
     effect: 'Grants immunity to Slow and Stop.',
-    acquisition: 'Ch. 8 Odd Job Weapons on a Rampage reward; Ch. 14 Sewer chest.',
+    acquisition: 'Only 2 Base copies: (1) Ch. 8 Odd Job Weapons on a Rampage reward; (2) Ch. 14 Sewers — Former Disposal Area chest tucked in the right-angle bend just before Vault #3.',
   },
   {
     id: 'acc-11',
@@ -731,7 +731,7 @@ export const ACCESSORIES: AccessoryEntry[] = [
     campaign: 'Base',
     name: 'Otherworldly Crystal',
     effect: 'Reduces the duration of detrimental status ailments suffered by the wearer.',
-    acquisition: 'Don Corneo’s Mansion chest in Ch. 9 (revisitable in Ch. 14).',
+    acquisition: 'Don Corneo’s Mansion in Ch. 9 (flip the secret bookcase switch in the right 2F room and head down the basement stairs; revisitable in Ch. 14).',
   },
   {
     id: 'acc-22',
@@ -758,8 +758,8 @@ export const ACCESSORIES: AccessoryEntry[] = [
     id: 'acc-25',
     campaign: 'Base',
     name: 'Fury Ring',
-    effect: 'Start battle under Berserk (raises damage dealt and damage taken).',
-    acquisition: "Don Corneo's Mansion chest in Ch. 9 (revisitable in Ch. 14).",
+    effect: 'Start battle under Berserk (+30% damage dealt and +30% damage taken — premier endgame DPS/farming accessory).',
+    acquisition: "Don Corneo's Mansion Central Foyer in Ch. 9 (during Tifa & Aerith's escape, head downstairs, defeat the 3 lackeys, and squeeze through the narrow gap under the stairs); revisitable & farmable via Ch. 14 Chapter Select.",
   },
   {
     id: 'acc-26',
@@ -819,7 +819,7 @@ export const ACCESSORIES: AccessoryEntry[] = [
     campaign: 'INTERmission',
     name: 'Kindred Cord',
     effect: 'Reduces the ATB cost of Synergized abilities.',
-    acquisition: 'INTERmission Ch. 2 chest during Back to Base.',
+    acquisition: 'INTERmission Ch. 1 chest beside the breakable wall in Municipal Storage Area during Back to Base.',
   },
   {
     id: 'acc-34',
@@ -1010,7 +1010,7 @@ export const MATERIA: MateriaEntry[] = [
     name: 'Ninja Cannonball',
     color: 'Command (Yellow)',
     campaign: 'INTERmission Only',
-    effect: 'Yuffie and Sonon unleash a high-impact synchronized aerial strike.',
+    effect: 'While Synergized (L2), press R1 + △ (0 ATB cost) to hurl Yuffie off Sonon’s staff — landing it COMPLETELY FILLS Sonon’s ATB gauge!',
     acquisition: 'INTERmission Ch. 2 B15 Advanced Weaponry Materia pod during Find That Materia.',
     copyLimitNote: '1 copy (INTERmission-exclusive).',
   },
@@ -1115,7 +1115,7 @@ export const MATERIA: MateriaEntry[] = [
     color: 'Complete (Purple)',
     campaign: 'Base & INTERmission',
     effect: 'Increases Luck (critical hit & steal rate) by +10 / 20 / 30 / 40 / 50%.',
-    acquisition: 'Base: Ch. 3 Darts #1 leaderboard (handed over by Wedge in Ch. 4) & Ch. 9 Squats (Amateur). INTERmission: Sector 7 Junk Shop Rotation Set 4 (1,000 Gil).',
+    acquisition: 'Base: Ch. 3 Darts #1 leaderboard (handed over by Wedge at the END of Ch. 4 in Seventh Heaven after Enigmatic Spectre) & Ch. 9 Squats (Amateur). INTERmission: Sector 7 Junk Shop Rotation Set 4 (1,000 Gil, ~10% roll rate).',
     copyLimitNote: 'Limited — 2 Base copies; 1 INTERmission Junk Shop copy.',
   },
   {
@@ -1214,7 +1214,7 @@ export const MATERIA: MateriaEntry[] = [
     name: 'Skill Master',
     color: 'Complete (Purple)',
     campaign: 'Base & INTERmission',
-    effect: 'Grants an ATB surge after using three different ATB commands in sequence.',
+    effect: 'Grants an ATB surge after using three different ATB commands in sequence (INTERmission quirk: chaining Synergized Windstorm + Synergized Art of War counts EACH synergized skill twice toward the 3-command refund!).',
     acquisition:
       'Base: Chadley Battle Intel Report 17 (learn 16 weapon abilities). INTERmission: Ch. 2 B15 – Advanced Weaponry Production Compressor Facilities (east walkway Materia pod after restoring power during Find That Materia).',
   },
@@ -1908,7 +1908,7 @@ export const SHOPS: ShopEntry[] = [
     name: 'INTERmission Junk Shop — Rotation Set 1',
     campaign: 'INTERmission',
     availability: 'DLC Ch. 1 (Northern Sector 7 Slums Junk Shop)',
-    notes: 'Rotation Trick: Start any Fort Condor match (e.g., Jessie) and immediately forfeit to rotate the Junk Shop to the next inventory set!',
+    notes: 'Rotation Trick (~30% roll rate): Start any Fort Condor match (e.g., Jessie) and immediately forfeit to rotate the Junk Shop inventory!',
     stock: [
       { item: 'Potion (30% Off)', price: '15 Gil', notes: 'Unlimited across all 4 sets' },
       { item: 'Ether', price: '100 Gil' },
@@ -1921,12 +1921,13 @@ export const SHOPS: ShopEntry[] = [
     name: 'INTERmission Junk Shop — Rotation Set 2',
     campaign: 'INTERmission',
     availability: 'DLC Ch. 1 (Northern Sector 7 Slums Junk Shop)',
-    notes: 'ONLY source of HP Absorption Materia in INTERmission! Start and forfeit a Fort Condor match to cycle sets.',
+    notes: 'ONLY source of HP Absorption Materia in INTERmission (~30% roll rate) — also carries BOTH M.O.T.H. Unit & Security Officer Barracks!',
     stock: [
       { item: 'Potion (30% Off)', price: '15 Gil', notes: 'Unlimited across all 4 sets' },
       { item: 'Hi-Potion', price: '100 Gil' },
       { item: 'HP Absorption Materia', price: '5,000 Gil', notes: 'Limited — only INTERmission copy!' },
       { item: 'Astral Cuff', price: '8,000 Gil' },
+      { item: 'M.O.T.H. Unit (Fort Condor Unit)', price: '500 Gil', notes: 'Required for 28/28 Fort Condor units' },
       { item: 'Security Officer Barracks (Fort Condor Unit)', price: '600 Gil', notes: 'Required for 28/28 Fort Condor units' },
     ],
   },
@@ -1935,7 +1936,7 @@ export const SHOPS: ShopEntry[] = [
     name: 'INTERmission Junk Shop — Rotation Set 3',
     campaign: 'INTERmission',
     availability: 'DLC Ch. 1 (Northern Sector 7 Slums Junk Shop)',
-    notes: 'ONLY source of MP Absorption Materia in INTERmission! Start and forfeit a Fort Condor match to cycle sets.',
+    notes: 'ONLY source of MP Absorption Materia in INTERmission (~30% roll rate) — carries both Missile Launcher & Security Officer Barracks.',
     stock: [
       { item: 'Potion (30% Off)', price: '15 Gil', notes: 'Unlimited across all 4 sets' },
       { item: 'Phoenix Down', price: '300 Gil' },
@@ -1950,11 +1951,11 @@ export const SHOPS: ShopEntry[] = [
     name: 'INTERmission Junk Shop — Rotation Set 4',
     campaign: 'INTERmission',
     availability: 'DLC Ch. 1 (Northern Sector 7 Slums Junk Shop)',
-    notes: 'Carries Luck Up Materia, a 1-stock Elixir, M.O.T.H. Unit for Fort Condor, and all three 8,000 Gil endgame armors.',
+    notes: 'Rare roll (~10% appearance rate — expect ~10–20 Fort Condor forfeit cycles!): ONLY source of Luck Up Materia in INTERmission, plus 1-stock Elixir, Missile Launcher, M.O.T.H. Unit, and all three 8,000 Gil endgame armors.',
     stock: [
       { item: 'Potion (30% Off)', price: '15 Gil', notes: 'Unlimited across all 4 sets' },
       { item: 'Elixir', price: '1,000 Gil', notes: 'Stock: 1' },
-      { item: 'Luck Up Materia', price: '1,000 Gil', notes: 'Only INTERmission Luck Up source' },
+      { item: 'Luck Up Materia', price: '1,000 Gil', notes: 'Only INTERmission Luck Up source (~10% set roll!)' },
       { item: 'Force Bracelet', price: '8,000 Gil' },
       { item: 'Iron Maiden', price: '8,000 Gil' },
       { item: 'Astral Cuff', price: '8,000 Gil' },

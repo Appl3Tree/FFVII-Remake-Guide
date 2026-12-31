@@ -315,7 +315,7 @@ async function main() {
   }
   check(!possibleScores.has(0), 'SAM_MADAM_M_DECISIONS should make a 0 tie impossible');
 
-  // 5. INTERMISSION_INTEL_TRAPS covers #30 Wererat, #18 Sentry Launcher, and #21-#23 Ch. 2 trials
+  // 5. INTERMISSION_INTEL_TRAPS covers #30 Wererat, #18 Sentry Launcher, and the Ch. 2 trial branches
   check(
     INTERMISSION_INTEL_TRAPS.some(
       (t) =>
@@ -337,14 +337,11 @@ async function main() {
   check(
     INTERMISSION_INTEL_TRAPS.some(
       (t) =>
-        t.relatedIds.includes('ei-dlc-21') &&
-        t.relatedIds.includes('ei-dlc-22') &&
-        t.relatedIds.includes('ei-dlc-23') &&
-        /#21/.test(`${t.title} ${t.intelNumbers}`) &&
-        /#22/.test(`${t.title} ${t.intelNumbers}`) &&
-        /#23/.test(`${t.title} ${t.intelNumbers}`),
+        ['16', '21', '22', '23'].every((n) =>
+          t.relatedIds.includes(`ei-dlc-${n}`) && t.intelNumbers.split(', ').includes(`#${n}`),
+        ),
     ),
-    'INTERMISSION_INTEL_TRAPS must cover #21-#23 Ch. 2 trials (ei-dlc-21, ei-dlc-22, ei-dlc-23)',
+    'INTERMISSION_INTEL_TRAPS must cover both choices in the first two Ch. 2 trials (#16, #21, #22, #23)',
   );
 
   // 6. INTERGRADE_VS_PS4_DIFFS includes a warning-severity entry documenting 2026 Streamlined Progression Max Materia Levels vs. Materia for Beginners

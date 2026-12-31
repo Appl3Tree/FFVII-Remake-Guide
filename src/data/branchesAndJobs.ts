@@ -206,9 +206,9 @@ export const ODD_JOBS: OddJobEntry[] = [
     client: 'Clothes Shop Owner’s Son',
     location: 'Wall Market – Clothes Shop (south alley)',
     objective:
-      'Team up with Johnny across Wall Market: inspect the Materia Shop VIP card, Honeybee Inn line, Pharmacy medicine, and Restaurant grill to restore the shop owner.',
-    reward: 'Full HP/MP recovery + unlocks A Dynamite Body',
-    notes: 'Chocobo Sam route exclusive. Mandatory for The Johnny Experience trophy.',
+      'Team up with Johnny across Wall Market: (1) Inn Vending Machine (30+ Assessed awards all 3 drinks + Moogle Medal; 15–29 = Phoenix Down; 0–14 = Smelling Salts); (2) Restaurant (Stove=Fire / Fridge=Ice / Power Supply=Lightning — Lv. 3 Materia awards a Moogle Medal!); (3) Pharmacist (Lv. 3 Cleansing awards all 3 medicines for patients in Drunkard’s Den bathroom, alley S of Honeybee Inn, and alley E of Pharmacy → Sedative, Celeris, 3× Big Bombers).',
+    reward: 'Full HP/MP recovery + bonus Moogle Medals/consumables + unlocks A Dynamite Body',
+    notes: 'Chocobo Sam route exclusive. Mandatory for The Johnny Experience trophy. Level Cleansing Materia from Ch. 3 onward to claim all 3 Pharmacist medicines.',
   },
   {
     id: 'job-15',
@@ -262,7 +262,7 @@ export const ODD_JOBS: OddJobEntry[] = [
     client: 'Chocobo Sam’s Stablehand',
     location: 'Sector 5 Slums – Outskirts (Chocobo Stop)',
     objective:
-      'Calm 3 runaway Chocobos across Sector 5 Church outskirts (Trypapolises), Collapsed Expressway (Rust Drake), and S6-5 Road.',
+      'Calm 3 runaway Chocobos: (1) Sanctuary Way north of Sector 5 Station (no combat); (2) Nuts ’n’ Bolts Hills east fork down the ladder (Rust Drake); (3) Collapsed Expressway – Old Bypass (3× Trypapolises — remove Elemental weapon links, cast Bio, and damage them while Dancing to spawn Proto-Trypapolis clones whose defeat strips 30% HP each!).',
     reward: 'Sam’s Delivery Lifetime Pass (free Chocobo fast travel)',
     hardModeManuscript:
       'Sharpshooter’s Companion Vol. XI (Barret — Rust Drake) & Way of the Fist Vol. XI (Tifa — Trypapolises)',
@@ -605,14 +605,14 @@ export const HAPPY_TURTLE_FLYERS: HappyTurtleFlyerEntry[] = [
     number: 2,
     hint: 'Near Old Snapper’s friend’s apartment',
     location: 'Sector 7 Slums – Stargazer Heights 2F (Cloud & Tifa’s apartment)',
-    tip: 'Wait until the guard dog sleeps, move behind the cover panels, and grab the flyer on the left wall without alerting it (also opens the ladder to Chakra Materia).',
+    tip: 'Make a quick manual save before slipping past the red obstacle: wait until the guard dog sleeps, stand slightly back from the wall past the red barrier, and tilt the camera UP until the grab prompt appears (also opens the rooftop ladder to Chakra Materia).',
   },
   {
     id: 'flyer-03',
     number: 3,
     hint: 'Floating through the air',
     location: 'Sector 7 Slums – Southeast alley near Wedge and the neighborhood kids',
-    tip: 'Vault the crate behind the fenced grate and throw Yuffie’s shuriken (△) to pop the floating turtle balloon, then collect the dropped flyer.',
+    tip: 'Vault the crate behind the fenced grate and throw Yuffie’s shuriken (△) to pop the floating turtle balloon, then collect the dropped flyer — and open the SW corner chest here for Fort Condor Unit: Riot Trooper Barracks!',
   },
   {
     id: 'flyer-04',
@@ -817,10 +817,10 @@ export const BASE_AND_DLC_MINIGAMES: MinigameGuideEntry[] = [
     id: 'mini-darts',
     name: 'Seventh Heaven Darts',
     campaign: 'Base',
-    chapterLabel: 'Ch. 3 (reward collected in Ch. 4)',
+    chapterLabel: 'Ch. 3 (reward collected at the end of Ch. 4)',
     rulesAndThresholds:
-      'Classic 301 countdown finishing on exact 0. Beat Wedge’s #1 record of 8 darts by finishing in 7 darts or fewer (6-dart route: 5× Bullseye [250] + Triple-17 [51]).',
-    rewards: 'Luck Up Materia (handed over by Wedge at the start of Ch. 4)',
+      'Classic 301 countdown finishing on exact 0. Beat Wedge’s #1 record of 8 darts by finishing in 7 darts or fewer (6-dart route: 5× Bullseye [250] + Triple-17 [51], or 11 + Double-20; the board highlights exact-zero winning tiles in yellow).',
+    rewards: 'Luck Up Materia (handed over by Wedge at the END of Ch. 4 in Seventh Heaven after defeating Enigmatic Spectre)',
     trophyName: 'Heavenly Dart Player',
     tip: 'Aim when the shrinking reticle slows to its tightest golden ring; practice 1–2 games right while waiting for Tifa.',
   },
@@ -875,9 +875,9 @@ export const BASE_AND_DLC_MINIGAMES: MinigameGuideEntry[] = [
     chapterLabel: 'Ch. 14',
     rulesAndThresholds:
       '90-second starting timer (separate from story difficulty). Reach 30,000 points (48,200 max possible) using tighter crate routing.',
-    rewards: '30,000: Transference Module (+ unlimited Moogle Medal farming)',
+    rewards: '30,000: Transference Module (+ 1 Moogle Medal per entry — start and immediately quit to farm Moogle Medals rapidly!)',
     trophyName: 'Whack-a-Box Wunderkind',
-    tip: 'Equip Hardedge or Buster Sword with First Strike + ATB Boost; use Infinity’s End on the 1,500-point crates and Triple Slash to clear yellow/blue clusters.',
+    tip: 'Immediately turn around at spawn to whack the hidden Red +10s time box tucked BEHIND and to your LEFT! Equip Hardedge or Buster Sword with First Strike + ATB Boost; use Infinity’s End on 1,500-point crates and Triple Slash on clusters.',
   },
   {
     id: 'mini-pullups',

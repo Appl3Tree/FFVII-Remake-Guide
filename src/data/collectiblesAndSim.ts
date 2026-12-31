@@ -74,7 +74,7 @@ export const MUSIC_DISCS: MusicDiscEntry[] = [
     sourceType: 'Vending Machine',
     location: 'Mako Reactor 5 — Gate Office (beyond the required synchronized switch pull)',
     cost: '50 Gil',
-    notes: 'Unlock the optional security lock during Waste Recovery (In Lockstep) to access this machine.',
+    notes: 'Accessible behind the REQUIRED synchronized security door leading into the Gate Office — the optional 4× Waste Recovery switch sync (In Lockstep) only opens the separate Waste Storage vault (Magic Up Materia + sabotaged Airbuster parts).',
   },
   {
     id: 'disc-03',
@@ -881,10 +881,10 @@ export const WEAPON_MANUSCRIPTS: ManuscriptEntry[] = [
     character: 'Tifa',
     volumeLabel: 'Way of the Fist Vol. VI',
     chapter: 'Ch. 6',
-    source: 'Plate Ventilation Facilities room (spawns opposite/beside the Chocobo & Moogle pedestal)',
+    source: 'Plate Ventilation Facilities — Interior (Hard Mode chest to the LEFT after passing through the second fan-room door, rather than right toward the Chocobo & Moogle fan)',
     difficulty: 'Hard Only',
     bookCount: 1,
-    notes: 'Only field-pickup Weapon Manuscript in the entire game; belongs to Tifa (not Barret).',
+    notes: 'Only field-chest Weapon Manuscript in the entire game; belongs to Tifa (not Barret). Clear the 1-minute timed fan fight (fallback wave on Hard: 1× Queen Grashtrike + 3× Grashtrikes) to open the second door.',
   },
   {
     id: 'ms-35',
@@ -1644,10 +1644,10 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
         },
       ],
       tacticalLoop: [
-        'Round 1 — Shiva: Pressure with Fire magic and clear Frost Familiars immediately before Diamond Dust; conserve MP with Prayer/Chakra once staggered.',
-        'Round 2 — Fat Chocobo: Build stagger quickly with Tifa’s Unbridled Strength / True Strike and instantly wipe summoned Plush Tonberries before Chef’s Knife (keep Assess ready if you still need rare Cactuar #103).',
-        'Round 3 — Leviathan: Keep Magnify + Healing and Barrier active; pelt with Lightning and Barret’s ranged skills whenever it flies, and stagger during Aquatic Focus to cancel Tidal Wave.',
-        'Round 4 — Bahamut + Ifrit: Maxed Elemental + Fire on Cloud’s armor turns Ifrit’s attacks into free HP healing! Unload heavy burst during Bahamut’s countdowns to pressure/finish before Megaflare #2 (keep Manawall / Weapon Lv. 6 Reprieve up if a Megaflare lands).',
+        'Round 1 — Shiva: Open with Fire while she is unprotected. Frost Familiars can absorb spell hits for her; clear the familiars or wait out the protection, then resume Fire. Block Whiteout rather than chasing her around the arena.',
+        'Round 2 — Fat Chocobo: Clear the Moogle’s adds, especially the Plush Tonberries before Chef’s Knife. Assess the rare Cactuar (#103) if it appears. Build stagger, then spend Tifa’s Unbridled Strength finishers and True Strike to amplify damage.',
+        'Round 3 — Leviathan: Build ATB and pressure its dorsal fin with Lightning while grounded. When it takes flight, use Barret’s Overcharge and ranged ATB skills and keep clear of the moving waterspouts. Interrupt Tidal Wave with stagger or top off and cast Manaward.',
+        'Round 4 — Bahamut + Ifrit: Bank ATB for Bahamut’s countdown, then alternate high-tier spells to interrupt it and use Focused skills during pressure. Maxed Elemental + Fire armor absorbs Ifrit’s fire when he joins at half HP. If you cannot stagger Bahamut before Megaflare, use Manawall and have Reprieve or Revival ready.',
         'Round 5 — Pride and Joy Prototype: Circle directly behind it to stay clear of Beam Cannon and grabs, shred its legs with Lightning to topple and stagger it, and immediately focus its arm if it grabs a teammate.',
       ],
       note: 'Bring Weapon Lv. 6 Reprieve where unlocked and maxed Elemental (Lv. 3) linked to Fire on Armor so Round 4 Ifrit and Round 5 fire puddles heal rather than drain MP.',
@@ -1701,12 +1701,12 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
         },
       ],
       tacticalLoop: [
-        'Phase 1 — Dual Katanas (Dodge → Parry Stagger Race): Control Tifa exclusively (Weiss locks onto whoever you control). Open with Cloud’s Magnify + Haste and keep Barrier active on Tifa via R2. Slide with Parry (R1+○) to evade Stab (dodge toward him to vault over), Crosswise Cleave (dodge sideways), and Evisceration (dodge straight back) → Weiss turns Pressured → land 3–4× □ + Focused Strike. Stack Unbridled Strength ×2 and bank 2 ATB on all three heroes BEFORE staggering!',
-        'Phase 1 Stagger Burst (50%+ HP Delete): You must stagger before Phase Shift (otherwise restart). Immediately fire Tifa’s True Strike ×2 → Rise and Fall (△) → Whirling Uppercuts to rocket the multiplier to 250–300% while issuing 4× Thundaga from Cloud/Aerith (plus Ascension if Götterdämmerung filled Cloud’s Limit).',
-        'Phase 2 — Azul Stance (Two-Handed Gun · Magic Only + Bahamut): Weiss becomes immune to physical hits and fires Dehabilitation Silence puddles + Rejuvenation (drains his stagger bar). Drop Lustrous Shield (blocks projectiles) and Arcane Ward with Aerith, summon Bahamut for Megaflare burst, kite Weiss away from the ward with Tifa’s Parry-slide (building ATB from behind), and spam double Thundaga / Firaga from the ward to disrupt and finish him before Phase 3!',
-        'Phase 3 — Rosso Stance (Dual Sabers · Healing & Immaculate End Race): If reached, Weiss shifts and casts Immaculate End (9,999 party-wide wipe — survivable only with Manawall/Barrier at >8,000 HP, Weapon Lv. 6 Reprieve, Revival Earrings, or Carbuncle’s Ruby Rebirth), then becomes immune to magic and siphons HP on melee hits (Decimation, Extermination, Crimson Whirl). Burn every Limit Break (Ascension / Dolphin Flurry) and punish every dodge immediately before he heals and chains another Immaculate End!',
+        'Phase 1 — Dual Katanas (Hard 3-Minute Phase Shift Timer!): Control Tifa exclusively (Weiss locks onto the active hero; if you fail to stagger within 3:00, he forces Phase Shift early — restart!). Open with Cloud’s Magnify + Haste and keep Barrier on Tifa. Master his 3 red-exclamation strikes to trigger Pressured: Stab = point TOWARD Weiss and press ○ to vault over him (Parry R1+○ fails!); Crosswise Cleave = ○ or Parry (R1+○); Evisceration = wait until he begins charging, then delayed Parry (R1+○) and ALWAYS confirm the orange Pressured tag before closing in. Follow each Pressure with 3–4× □ + Focused Strike; stack Unbridled Strength ×2 (Chi Lv. 3) and bank full ATB on all three heroes BEFORE staggering!',
+        'Phase 1 Stagger Burst (Delete >50% HP): You must stagger before Phase Shift (else restart). Drop Aerith’s Arcane Ward around Tifa/Cloud, fire Tifa’s True Strike → ATB Boost → True Strike ×2 → Rise and Fall (△) → Whirling Uppercuts to rocket the multiplier to 250–300% while Cloud and Aerith double-cast Thundaga nonstop from the ward (Fury Ring maximizes burst vs. Götterdämmerung for an early Ascension).',
+        'Phase 2 — Azul Stance (Two-Handed Gun · Magic Only Stun-Lock): Weiss turns physical-immune and uses Dehabilitation Silence zones + Rejuvenation (drains stagger). Immediately double-cast Thundaga from Arcane Ward as he shifts, then space Thundaga casts evenly (~2-second cadence) across Cloud, Aerith, and Tifa while non-casters refill ATB with basic attacks (or drop Lustrous Shield + Bahamut) to keep him stun-locked and finish him BEFORE Phase 3!',
+        'Phase 3 — Rosso Stance (Dual Sabers · Healing & Immaculate End Race): If reached, Weiss casts Immaculate End (9,999 party wipe — survive via Manawall/Barrier at >8,000 HP, Weapon Lv. 6 Reprieve, Revival Earrings, or Carbuncle’s Ruby Rebirth), turns magic-immune, and drains HP on melee hits. Dump every Limit Break and dodge-punish immediately before a second Immaculate End fires.',
       ],
-      note: 'Despite the in-game tooltip, Götterdämmerung still starts its wearer at ~50% Limit gauge and accelerates Limit gain during this fight.',
+      note: 'Fury Ring maximizes Phase 1–2 magic/stagger DPS, whereas Götterdämmerung still starts its wearer near ~50% Limit gauge and accelerates Limit gain despite the tooltip.',
     },
   },
 
@@ -1748,6 +1748,37 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
     reward: 'Götterdämmerung x2 (INTERmission inventory)',
     trophyNote: 'Unlocks Ultimate Weapon 2.0 (Silver). Use Brumal Form, Wind Ninjutsu, and Synergized Art of War to melt Ramuh and Pride and Joy Mk 0.5.',
     intergradeOnly: true,
+    loadoutGuide: {
+      id: 'loadout-dlc-top-secrets',
+      bossName: 'DLC Top Secrets — Pride and Joy Mk 0.5 (3-Round Gauntlet)',
+      spoilerSafeBossName: 'DLC Top Secrets — Endgame VR Gauntlet (3 Rounds)',
+      contextLabel: 'DLC Ch. 2 Hard Sim ★7',
+      partyEquipment: [
+        {
+          character: 'Yuffie',
+          weapon: 'Boomerang (6 slots)',
+          armor: 'Chthonian Armlet (4 slots)',
+          accessory: 'Gozu Drive',
+          materia:
+            'Weapon (6): Wind + Elemental, Lightning, Revival, MP Up, First Strike · Armor (4): Healing + Magnify, HP Up, Parry · Summon: Ramuh (Defensive R1/R3 swap: move the sole Elemental to Armor linked with Fire and shift Healing into Weapon).',
+        },
+        {
+          character: 'Sonon',
+          weapon: 'Djinn Staff or Indurate Staff (6 slots)',
+          armor: 'Force Bracelet (4 slots)',
+          accessory: 'Kindred Cord or Healing Carcanet',
+          materia:
+            'Weapon (6): Synergy + Lightning (free 0-MP Thunder follow-ups!), Magnify + Time (Haste), First Strike, HP Up · Armor (4): Healing, Revival, MP Up, Ninja Cannonball',
+        },
+      ],
+      tacticalLoop: [
+        'Round 1 — Bahamut (+ Ifrit at 50% HP): Open with Sonon’s Haste and evade the rush with Brumal Form. During Countdown use L2 to Synergize, then △ Throw → △ Retrieve → □ repeatedly. Back off at Umbral Aura and dodge Umbral Strikes; repeat at the next Countdown to stagger. Use Ninja Cannonball (R1 + △ while Synergized) on a clear hit to refill Sonon’s ATB for Synergized Windstorm → Synergized Art of War. Finish Bahamut first, then switch to Ice Ninjutsu against Ifrit.',
+        'Round 2 — Ramuh: Stay Synergized (L2) with Wind Ninjutsu and chain Throw → Retrieve → □ aerial loops to chase Ramuh cleanly across the arena; clear Sparks quickly in Phase 2 to pressure him and top off HP before Judgment Bolt.',
+        'Round 3 — Pride and Joy Mk 0.5 (Catch & Beam Cannon Survival Loop): Stay UN-SYNERGIZED so Sonon draws aggro and mimics Yuffie’s Thundaga via Synergy + Lightning. The instant “Catch” appears, sprint away and press L2 (Synergize) to teleport Sonon out of the grab — if Sonon is grabbed anyway, target the Right Arm with Throw + Thundaga to force a release.',
+        'Beam Cannon Slow-Mo Brumal Form Trick: ALWAYS keep at least 1 ATB banked on Yuffie! When Beam Cannon is signaled, press × to open Tactical Slow-Mo, hover Brumal Form, wait until the twin super-bright fireballs fly directly toward Yuffie, then trigger Brumal Form and dodge/Parry until the beam ends. Between Beam Cannons, stay clear of floor fire pools and poke with Thundaga + 3× Ninjutsu to rebuild ATB.',
+      ],
+      note: 'Because Synergy Materia costs 0 ATB and 0 MP in Intergrade, pairing Synergy + Lightning on Sonon adds constant free Lightning follow-ups every time Yuffie casts Thundaga against Pride and Joy Mk 0.5.',
+    },
   },
 ];
 

@@ -297,6 +297,7 @@ describe('Phase 5 Companion Mode, Playstyle Progress, Cloud Sync Isolation & Pre
     const priorRunCh3Pickups: Record<string, boolean> = {
       'pickup-ch03-cleansing': true,
       'pickup-ch03-crescent-charm': true,
+      'pickup-ch03-katie-mp-up': true,
     };
     expect(
       countRemainingCutoffChecks(ch3Gate, priorRunCh3Checked, 'story', priorRunCh3Pickups, {}),

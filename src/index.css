@@ -512,13 +512,6 @@
     color: var(--accent-mako-ink);
     border: 1px solid var(--accent-mako-strong);
     border-radius: 2px;
-    clip-path: polygon(
-      0 0,
-      calc(100% - 8px) 0,
-      100% 8px,
-      100% 100%,
-      0 100%
-    );
     font-family: 'Chakra Petch', system-ui, sans-serif;
     font-weight: 700;
     letter-spacing: 0.03em;
@@ -792,13 +785,6 @@
     border: 1px solid var(--chip-border-crimson);
     border-left: 3px solid var(--accent-crimson);
     border-radius: 2px;
-    clip-path: polygon(
-      0 0,
-      calc(100% - 8px) 0,
-      100% 8px,
-      100% 100%,
-      0 100%
-    );
   }
 
   .mako-callout-cyan {
@@ -849,4 +835,16 @@
     background-color: var(--accent-violet);
     box-shadow: 0 0 6px rgba(183, 139, 250, 0.55);
   }
+}
+
+/* Enforce 11px minimum typography floor on tinted chips paired with sub-11px utilities */
+:is(
+    .mako-badge-teal,
+    .mako-badge-cyan,
+    .mako-badge-amber,
+    .mako-badge-crimson,
+    .mako-badge-violet,
+    .mako-badge-muted
+  ):is(.text-\[8px\], .text-\[9px\], .text-\[10px\], .text-\[10\.5px\]) {
+  font-size: 0.6875rem;
 }
