@@ -867,7 +867,7 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       'For Burning Thighs, press △, ○, ×, and □ in order, then repeat. Press the next button when Cloud briefly pauses. Beat Trainee, Amateur, and Pro for Luck Up Materia, Champion Belt, and Sultan of Squat.',
       'On Sam’s route, complete The Party Never Stops and A Dynamite Body. At the inn, 30 or more enemies Assessed earns all three drinks and a Moogle Medal. At the restaurant, use Fire for the stove, Ice for the fridge, or Lightning for the power supply; Lv. 3 earns another Moogle Medal. Lv. 3 Cleansing lets you bring all three medicines to the Drunkard’s Den bathroom, the alley south of the Honeybee Inn, and the alley east of the pharmacy.',
       'On Madam M’s route, finish The Price of Thievery and Shears’ Counterattack. Completing either full set of jobs earns Aerith’s Arcane Scepter. Skip all three jobs if you want Cloud’s Simple Black dress.',
-      'Save outside the Honeybee Inn. Get ten Great inputs during practice for Disc #26, then aim for ~22–24+ Great prompts on the 28 stage prompts for Andrea’s Earrings and Dancing Queen (exact cutoff not confirmed). Buy Disc #11, Don of the Slums, for 50 Gil in the Basement Forbidden Room.',
+      'Save outside the Honeybee Inn. Get 10 Great ratings in practice for Disc #26. On stage, 20 Great, 6 Good, and 2 Bad across 28 prompts is enough for Andrea’s Earrings and Dancing Queen. Buy Disc #11, Don of the Slums, for 50 Gil in the Basement Forbidden Room.',
       'During Tifa and Aerith’s escape, defeat the three lackeys downstairs in the Central Foyer. Squeeze through the gap under the stairs for Fury Ring (+30% damage dealt and taken), also available in Chapter 14. Check the secret bookcase in the room on the right on 2F and go down the hidden stairs for Otherworldly Crystal.',
     ],
     linkedShopIds: ['shop-colosseum-souvenir', 'shop-base-vending'],
@@ -1401,12 +1401,13 @@ export const CAMPAIGN_WALKTHROUGH: WalkthroughStep[] = [
       {
         shopId: 'shop-moogle-emporium',
         vendorLabel: 'Moogle Emporium (Moggie — Ch. 14 Tier)',
-        unlockContext: 'Adds Barret’s melee Steel Pincers, quest Mortar & unlimited Turbo Ethers.',
+        unlockContext: 'Adds Barret’s Steel Pincers, Moogle’s Mortar, and unlimited Turbo Ethers and Elixirs.',
         recommendedBuys: [
           { item: 'Steel Pincers (Barret)', price: '7 Moogle Medals', note: 'Charging Uppercut — required for Weapons Expert!' },
           { item: 'Moogle’s Mortar', price: '1 Moogle Medal', note: 'Required for Secret Medicine Odd Job' },
           { item: 'Enfeeblement Ring', price: '1 Moogle Medal', note: 'Stock: 1 novelty Toad accessory' },
           { item: 'Turbo Ether', price: '4 Moogle Medals', note: 'Unlimited restock for Normal / Easy runs' },
+          { item: 'Elixir', price: '8 Moogle Medals', note: 'Unlimited stock' },
         ],
       },
       {

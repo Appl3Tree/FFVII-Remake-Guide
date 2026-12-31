@@ -863,7 +863,7 @@ export const BASE_AND_DLC_MINIGAMES: MinigameGuideEntry[] = [
     campaign: 'Base',
     chapterLabel: 'Ch. 9',
     rulesAndThresholds:
-      'Practice tutorial: score 10× “Great” for Music Disc #26 (repeatable before starting main stage). Main stage: aim for ~22–24+ Greats for Andrea’s Earrings (exact cutoff not confirmed).',
+      'Get 10 Great ratings in practice for Music Disc #26. You can repeat practice before going on stage. On stage, 20 Great, 6 Good, and 2 Bad across 28 prompts is enough for both rewards.',
     rewards: 'Practice: Music Disc #26 (Let the Battles Begin! -REMAKE-) | Main Stage: Andrea’s Earrings',
     trophyName: 'Dancing Queen',
     tip: 'Make a manual save outside Honeybee Inn before starting; reload immediately if Aerith does not cheer enthusiastically after the routine.',

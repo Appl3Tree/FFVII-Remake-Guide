@@ -539,7 +539,7 @@ export const FF7R_ACHIEVEMENTS: AchievementEntry[] = [
     psGrade: 'Bronze',
     tag: 'Chapter Select',
     guideTip:
-      'Chapter 9 Honeybee Inn stage performance. Save beforehand, aim for ~22–24+ "Great" prompts (exact cutoff not confirmed) so Aerith cheers, and collect Andrea’s Earrings. (Grab Disc #26 during the practice tutorial first!)',
+      'Save before the Chapter 9 Honeybee Inn dance. A stage score of 20 Great, 6 Good, and 2 Bad across 28 prompts earns Andrea’s Earrings and Dancing Queen. Get 10 Great ratings in practice first for Disc #26.',
     targetView: 'walkthrough',
     targetChapter: 9,
     targetAnchorId: 'step-12',
