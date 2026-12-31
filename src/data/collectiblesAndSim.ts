@@ -178,7 +178,6 @@ export const MUSIC_DISCS: MusicDiscEntry[] = [
     sourceType: 'Vending Machine',
     location: 'Sewer System — Aqueduct 4 (small room along the main return path)',
     cost: '50 Gil',
-    notes: 'Official track title is "The Chase".',
   },
   {
     id: 'disc-14',
@@ -188,7 +187,6 @@ export const MUSIC_DISCS: MusicDiscEntry[] = [
     sourceType: 'Vending Machine',
     location: 'Shinra Underground Test Site — B1 Break Room',
     cost: '50 Gil',
-    notes: 'Official track title is "Main Theme of FFVII".',
   },
   {
     id: 'disc-15',
@@ -273,7 +271,7 @@ export const MUSIC_DISCS: MusicDiscEntry[] = [
     sourceType: 'NPC',
     location: 'Sector 5 Undercity Station — Man standing near the station entrance and Johnny',
     cost: 'Free',
-    notes: 'Official singular title ("Descendant of Shinobi"). Already obtainable during Chapter 8 free roam as well as Chapter 14.',
+    notes: 'Available in both Chapter 8 and Chapter 14.',
   },
   {
     id: 'disc-24',
@@ -329,7 +327,6 @@ export const MUSIC_DISCS: MusicDiscEntry[] = [
     sourceType: 'NPC',
     location: 'Wall Market — Karaoke singer inside the bar across from the Gym',
     cost: 'Free',
-    notes: 'Official track title is "The Midgar Blues".',
   },
   {
     id: 'disc-30',
@@ -361,7 +358,7 @@ export const BATTLE_INTEL_REPORTS: BattleIntelEntry[] = [
     title: 'Monster Bio Pt. 1',
     condition: 'Assess 2 enemy types.',
     reward: 'Auto-Cure Materia',
-    tip: 'Keep Assess equipped from Chapter 3 onward so every story encounter feeds Reports #01, #06, #11, and #16 automatically.',
+    tip: 'Keep Assess equipped after you meet Chadley. Each new enemy type you scan counts toward his later reports as well.',
   },
   {
     id: 'intel-02',
@@ -413,7 +410,7 @@ export const BATTLE_INTEL_REPORTS: BattleIntelEntry[] = [
     title: 'The Manipulation Technique',
     condition: 'Defeat 2 or more enemies with a single attack.',
     reward: 'Provoke Materia',
-    tip: 'Cloud Triple Slash or an elemental spell paired with Magnify clears this instantly against Sector 7 or Sector 5 packs.',
+    tip: 'Try Cloud’s Triple Slash against a group of weak enemies to finish two with one move.',
   },
   {
     id: 'intel-09',
@@ -444,7 +441,7 @@ export const BATTLE_INTEL_REPORTS: BattleIntelEntry[] = [
     title: 'The Stagger Effect Pt. 3',
     condition: 'Increase the stagger damage bonus to 200%.',
     reward: 'Parry Materia',
-    tip: 'Use Tifa with two stacks of Unbridled Strength (Rise and Fall, Omnistrike, and True Strike) on Fat Chocobo. Motor Ball scripted 500% stagger in Chapter 18 does not count.',
+    tip: 'With Tifa, use Unbridled Strength twice before Fat Chocobo staggers. While it’s down, use Rise and Fall and Omnistrike to raise the damage bonus. If you’ve learned True Strike, that also raises it.',
   },
   {
     id: 'intel-13',
@@ -491,7 +488,7 @@ export const BATTLE_INTEL_REPORTS: BattleIntelEntry[] = [
     title: 'MP Consumption',
     condition: 'Master all 12 types of Magic (green) Materia.',
     reward: 'MP Absorption Materia',
-    tip: 'Required 12 green Magic types: Healing, Cleansing, Revival, Fire, Ice, Lightning, Wind, Poison, Barrier, Binding, Subversion, and Time. Chapter Select grants 3x AP to finish this rapidly.',
+    tip: 'Required 12 green Magic types: Healing, Cleansing, Revival, Fire, Ice, Lightning, Wind, Poison, Barrier, Binding, Subversion, and Time. Keep unmastered orbs equipped as you play; postgame replays give 3x AP if you want to finish them later.',
   },
   {
     id: 'intel-19',
@@ -506,7 +503,7 @@ export const BATTLE_INTEL_REPORTS: BattleIntelEntry[] = [
     title: 'Combat Simulation: Bahamut',
     condition: 'Defeat Bahamut in Chadley VR (unlocks after completing Reports #01–#19).',
     reward: 'Bahamut Summoning Materia',
-    tip: 'Completing Report #20 unlocks Intelligence Agent and fulfills the Battle Intel prerequisite for Top Secrets in Chapter 17. Portable VR scales with story difficulty (Easy is valid here).',
+    tip: 'Completing Report #20 unlocks Intelligence Agent and helps open the hardest endgame simulator trials later. Portable VR scales with story difficulty (Easy is valid here).',
   },
 ];
 
@@ -884,7 +881,7 @@ export const WEAPON_MANUSCRIPTS: ManuscriptEntry[] = [
     source: 'Plate Ventilation Facilities — Interior (Hard Mode chest to the LEFT after passing through the second fan-room door, rather than right toward the Chocobo & Moogle fan)',
     difficulty: 'Hard Only',
     bookCount: 1,
-    notes: 'Only field-chest Weapon Manuscript in the entire game; belongs to Tifa (not Barret). Clear the 1-minute timed fan fight (fallback wave on Hard: 1× Queen Grashtrike + 3× Grashtrikes) to open the second door.',
+    notes: 'Only field-chest Weapon Manuscript in the entire game; belongs to Tifa (not Barret). Clear the 1-minute timed fan fight (second-try wave on Hard: 1× Queen Grashtrike + 3× Grashtrikes) to open the second door.',
   },
   {
     id: 'ms-35',
@@ -986,6 +983,7 @@ export const WEAPON_MANUSCRIPTS: ManuscriptEntry[] = [
     chapter: 'Ch. 9',
     source: 'Corneo Colosseum: Aerith vs. Shinra Thugs (Chapter Select with Aerith)',
     difficulty: 'Any',
+    requiresReplay: true,
     bookCount: 1,
     notes: 'Only available in Chapter 9 via Chapter Select while Aerith is in your party before changing outfits.',
   },
@@ -1337,7 +1335,7 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
     availability: 'Ch. 9 & Ch. 14',
     rounds: 'R1 Wererat x2 | R2 Blugu & Gorger x2 | R3 Guard Dog x2 | R4 Grashtrike & Hedgehog Pie | R5 Lesser Drake',
     reward: 'Legacy: Ascension (Cloud Lv. 2 Limit)',
-    trophyNote: 'Clearing any optional Colosseum bout unlocks Returning Champion; all 11 are required to unlock Top Secrets.',
+    trophyNote: 'Clearing any optional Colosseum bout unlocks Returning Champion; clearing all 11 also unlocks a late-game simulator trial.',
   },
   {
     id: 'sim-02',
@@ -1371,7 +1369,7 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
     availability: 'Ch. 9 only (with Aerith before dress change)',
     rounds: 'R1 Wererat x2 | R2 Blugu & Gorger x2 | R3 Guard Dog x2 | R4 Grashtrike & Hedgehog Pie | R5 Lesser Drake',
     reward: "Legacy: Planet's Protection (Aerith Lv. 2 Limit)",
-    trophyNote: 'Clear this during Chapter 9 before entering Madam M’s salon or revisit Ch. 9 via Chapter Select.',
+    trophyNote: 'Clear this during Chapter 9 before returning to Madam M’s salon with Aerith.',
   },
   {
     id: 'sim-05',
@@ -1428,6 +1426,7 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
     rounds: 'R1 Security Officer, Grenadier x2, Sentry Gun Prototype | R2 Flametrooper x2 | R3 Shock Trooper & Sentry Ray x2 | R4 Riot Trooper & Slug-Ray x2 | R5 Sweeper & Sentry Launcher',
     reward: 'Telluric Scriptures Vol. II',
     trophyNote: 'Only playable on a Chapter Select revisit to Ch. 9 while Aerith is in your party.',
+    requiresReplay: true,
   },
   {
     id: 'sim-10',
@@ -1703,7 +1702,7 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
       tacticalLoop: [
         'Phase 1 — Dual Katanas (Hard 3-Minute Phase Shift Timer!): Control Tifa exclusively (Weiss locks onto the active hero; if you fail to stagger within 3:00, he forces Phase Shift early — restart!). Open with Cloud’s Magnify + Haste and keep Barrier on Tifa. Master his 3 red-exclamation strikes to trigger Pressured: Stab = point TOWARD Weiss and press ○ to vault over him (Parry R1+○ fails!); Crosswise Cleave = ○ or Parry (R1+○); Evisceration = wait until he begins charging, then delayed Parry (R1+○) and ALWAYS confirm the orange Pressured tag before closing in. Follow each Pressure with 3–4× □ + Focused Strike; stack Unbridled Strength ×2 (Chi Lv. 3) and bank full ATB on all three heroes BEFORE staggering!',
         'Phase 1 Stagger Burst (Delete >50% HP): You must stagger before Phase Shift (else restart). Drop Aerith’s Arcane Ward around Tifa/Cloud, fire Tifa’s True Strike → ATB Boost → True Strike ×2 → Rise and Fall (△) → Whirling Uppercuts to rocket the multiplier to 250–300% while Cloud and Aerith double-cast Thundaga nonstop from the ward (Fury Ring maximizes burst vs. Götterdämmerung for an early Ascension).',
-        'Phase 2 — Azul Stance (Two-Handed Gun · Magic Only Stun-Lock): Weiss turns physical-immune and uses Dehabilitation Silence zones + Rejuvenation (drains stagger). Immediately double-cast Thundaga from Arcane Ward as he shifts, then space Thundaga casts evenly (~2-second cadence) across Cloud, Aerith, and Tifa while non-casters refill ATB with basic attacks (or drop Lustrous Shield + Bahamut) to keep him stun-locked and finish him BEFORE Phase 3!',
+        'Phase 2 — Azul Stance (Two-Handed Gun · Magic Only Stun-Lock): Weiss turns physical-immune and uses Dehabilitation Silence zones plus Rejuvenation (which drains stagger). Immediately double-cast Thundaga from Arcane Ward as he shifts, then space Thundaga casts about 2 seconds apart across Cloud, Aerith, and Tifa while non-casters refill ATB with basic attacks (or drop Lustrous Shield and Bahamut) to keep him stun-locked and finish him before Phase 3.',
         'Phase 3 — Rosso Stance (Dual Sabers · Healing & Immaculate End Race): If reached, Weiss casts Immaculate End (9,999 party wipe — survive via Manawall/Barrier at >8,000 HP, Weapon Lv. 6 Reprieve, Revival Earrings, or Carbuncle’s Ruby Rebirth), turns magic-immune, and drains HP on melee hits. Dump every Limit Break and dodge-punish immediately before a second Immaculate End fires.',
       ],
       note: 'Fury Ring maximizes Phase 1–2 magic/stagger DPS, whereas Götterdämmerung still starts its wearer near ~50% Limit gauge and accelerates Limit gain despite the tooltip.',
@@ -1784,12 +1783,12 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
 
 // Complete Base Game (15 Play Log rows) & Episode INTERmission Play Log / 100% Checklist
 export const PLAY_LOG_CHECKLIST: PlayLogChecklistData = {
-  unlockRule: 'System -> Play Log unlocks on a clear save after finishing the campaign once (tracked separately for Base and Episode INTERmission).',
-  rewardNote: 'There is no secret ending or hidden item for hitting 100% in the Play Log; it serves as your authoritative encyclopedic completion ledger.',
+  unlockRule: 'After finishing the story, open System and choose Play Log. The base game and Episode INTERmission each have their own Play Log.',
+  rewardNote: 'There is no secret ending or hidden item for reaching 100% in the Play Log; it is a full completion checklist for everything in the game.',
   chapterSelectRules: [
-    'Chapter Select grants permanent 2x EXP and 3x AP regardless of chosen difficulty (level cap is 50).',
-    'Immediate persistence (no need to finish the chapter): Weapons, Materia, EXP/AP, Music Discs, Weapon Manuscripts, Enemy Skills, Battle Intel, Colosseum/Sim clears, and Bridal Dresses once seen in Ch. 9.',
-    'Finish-chapter persistence required: Ch. 3 Tifa dress & Odd Jobs, Ch. 8 Aerith Odd Job count, Ch. 9 Sam/Madam M quest branch, Ch. 14 Resolution affection points, and Hard Mode chapter clear credits.',
+    'Chapter Select gives a permanent 2x EXP and 3x AP boost on any difficulty (level cap is 50).',
+    'Saves right away (no need to finish the chapter): Weapons, Materia, EXP/AP, Music Discs, Weapon Manuscripts, Enemy Skills, Battle Intel, Colosseum/Sim clears, and Bridal Dresses once seen in Ch. 9.',
+    'Requires finishing the chapter to save: Ch. 3 Tifa dress & Odd Jobs, Ch. 8 Aerith Odd Job count, Ch. 9 Sam/Madam M quest branch, Ch. 14 Resolution affection points, and Hard Mode chapter clears.',
     'Hard Mode rules: No items allowed, benches restore HP only (not MP), enemies deal heavier damage, and Hard Mode can only be entered through Chapter Select.',
   ],
   baseCategories: [

@@ -388,6 +388,9 @@ async function main() {
       `CAMPAIGN_WALKTHROUGH[${step.id}].warningBanner`,
       cleanSpoilerText(step.warningBanner ?? '', true),
     );
+    for (const { name, tip } of step.newMechanics ?? []) {
+      assertNoSpoilers(`CAMPAIGN_WALKTHROUGH[${step.id}].newMechanics`, cleanSpoilerText(`${name}: ${tip}`, true));
+    }
     assertNoSpoilers(
       `CAMPAIGN_WALKTHROUGH[${step.id}].hardModeTip`,
       cleanSpoilerText(step.hardModeTip ?? '', true),
@@ -455,7 +458,7 @@ async function main() {
       );
       assertNoSpoilers(
         `CAMPAIGN_WALKTHROUGH[${step.id}].bossQuickCards[${qc.id}].mustStealOrAssess`,
-        cleanSpoilerText(qc.mustStealOrAssess, true),
+        cleanSpoilerText(qc.mustStealOrAssess ?? '', true),
       );
       assertNoSpoilers(
         `CAMPAIGN_WALKTHROUGH[${step.id}].bossQuickCards[${qc.id}].staggerTrigger`,

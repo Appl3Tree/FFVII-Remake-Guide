@@ -636,9 +636,9 @@ export function GearMateriaShopsView({
               Weapons, Armor, Accessories, Materia, Items &amp; Shops
             </h1>
             <p className="mt-1 max-w-3xl text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
-              Complete Base and Episode INTERmission equipment database — including Eligor’s
-              missable Bladed Staff steal, strictly limited Support Materia copies, cross-linked
-              enemy item drops, and concrete shop stock tables.
+              Find every weapon, piece of armor, accessory, and Materia in the main game and
+              Episode INTERmission. Check what each shop sells and look up the gear you have
+              to steal, such as Eligor’s Bladed Staff.
             </p>
           </div>
           <span className="mako-badge-teal shrink-0 self-start rounded-[2px] px-2.5 py-1 font-mono text-xs font-bold">
@@ -649,7 +649,7 @@ export function GearMateriaShopsView({
         <div className="mako-inset mt-4 space-y-1.5 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-bold text-[var(--text-primary)]">
-              Base Weapon Abilities Mastered (24 Trackable for Weapons Expert + 7 INTERmission)
+              Base Game Weapon Abilities Mastered for Weapons Expert
             </span>
             <span className="font-mono font-bold text-[var(--accent-mako-strong)]">
               {summary.weaponsDone} / {summary.weaponsTotal} ({weaponsPercent}%)
@@ -716,7 +716,7 @@ export function GearMateriaShopsView({
           <div className="mako-plate space-y-3 p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-hud text-lg font-bold uppercase tracking-wide text-[var(--text-primary)]">
-                Weapons ({WEAPONS.length} Total — 24 Base Trackable + 7 INTERmission)
+                Weapons ({WEAPONS.length}: 24 Base Game, 7 INTERmission)
               </h2>
               <span role="status" className="font-mono text-xs text-[var(--text-muted)]">
                 Showing {filteredWeapons.length} of {WEAPONS.length}
@@ -875,8 +875,8 @@ export function GearMateriaShopsView({
                               }`}
                             >
                               {wpn.campaign === 'INTERmission'
-                                ? 'INTERmission (Non-Trophy)'
-                                : 'Base · Weapons Expert'}
+                                ? 'INTERmission (Not Needed for Weapons Expert)'
+                                : 'Base Game · Weapons Expert'}
                             </span>
                           </div>
                         </div>
@@ -884,7 +884,7 @@ export function GearMateriaShopsView({
                     </div>
 
                     <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                      <span className="font-semibold text-[var(--text-primary)]">Acquisition: </span>
+                      <span className="font-semibold text-[var(--text-primary)]">Where to Get It: </span>
                       <SpoilerText text={wpn.acquisition} spoilerSafe={spoilerSafe} />
                     </p>
 
@@ -906,7 +906,7 @@ export function GearMateriaShopsView({
                             className="h-3.5 w-3.5 text-[var(--accent-crimson-strong)]"
                             aria-hidden="true"
                           />
-                          <span>Open Eligor Bestiary Dossier</span>
+                          <span>See Eligor’s Enemy Info</span>
                         </button>
                       </div>
                     )}
@@ -1438,7 +1438,7 @@ export function GearMateriaShopsView({
                     </p>
 
                     <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                      <span className="font-semibold text-[var(--text-primary)]">Acquisition: </span>
+                      <span className="font-semibold text-[var(--text-primary)]">Where to Get It: </span>
                       <SpoilerText text={mat.acquisition} spoilerSafe={spoilerSafe} />
                     </p>
 

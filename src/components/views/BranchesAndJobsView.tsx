@@ -479,7 +479,7 @@ export function BranchesAndJobsView({
             <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
               <h2 className="inline-flex items-center gap-2 font-hud text-base font-bold uppercase tracking-wider text-[var(--accent-mako-strong)]">
                 <BridalRibbonIcon className="h-4 w-4" />
-                <span>Bridal Dress, Ch. 9 Score &amp; Ch. 14 Resolution Schematic</span>
+                <span>Dress Choices, Chapter 9 Jobs &amp; the Chapter 14 Scene</span>
               </h2>
               <span className="font-mono text-[11px] text-[var(--text-muted)]">
                 Scroll horizontally on narrow screens

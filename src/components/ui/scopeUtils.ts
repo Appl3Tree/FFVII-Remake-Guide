@@ -12,8 +12,8 @@ export const SCOPE_OPTIONS: readonly ScopeOption[] = [
   { id: 'intermission', label: 'Episode INTERmission', shortLabel: 'INTERmission' },
   { id: 'chapter-missable', label: 'Chapter Missables', shortLabel: 'Missables' },
   { id: 'hard-mode', label: 'Hard Mode & Manuscripts', shortLabel: 'Hard Mode' },
-  { id: 'branch-choice', label: 'Branches, Dresses & Ch. 14', shortLabel: 'Branches' },
-  { id: 'sim-superboss', label: 'Combat Sim & Superbosses', shortLabel: 'Combat Sim' },
+  { id: 'branch-choice', label: 'Story Choices', shortLabel: 'Choices' },
+  { id: 'sim-superboss', label: 'Battle Challenges', shortLabel: 'Challenges' },
 ];
 
 export function matchesScope(

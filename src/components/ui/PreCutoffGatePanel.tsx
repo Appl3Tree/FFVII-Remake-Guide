@@ -14,6 +14,7 @@ type RunConfirmationMap = Readonly<Record<string, string>>;
 export const PreCutoffGatePanel = memo(function PreCutoffGatePanel({
   gate,
   playstyle,
+  showReplays,
   spoilerSafe,
   checkedMap,
   gatePickups,
@@ -25,6 +26,7 @@ export const PreCutoffGatePanel = memo(function PreCutoffGatePanel({
 }: {
   gate: PreCutoffGate;
   playstyle: PlaystyleMode;
+  showReplays: boolean;
   spoilerSafe: boolean;
   checkedMap: CheckedMap;
   gatePickups: CheckedMap;
@@ -84,7 +86,9 @@ export const PreCutoffGatePanel = memo(function PreCutoffGatePanel({
               ? 'Safe to Advance'
               : `Before You Leave · ${pending.length} check${pending.length === 1 ? '' : 's'} remaining`}
           </span>
-          <RecoveryBadge status={gate.recoveryStatus} />
+          {(showReplays || gate.recoveryStatus !== 'chapter-select') && (
+            <RecoveryBadge status={gate.recoveryStatus} />
+          )}
         </div>
 
         {confirmedRunChoices.length > 0 && (
@@ -94,7 +98,7 @@ export const PreCutoffGatePanel = memo(function PreCutoffGatePanel({
             className="mako-btn-ghost mako-touch inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-bold"
           >
             <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Reset This Run (New Replay)</span>
+            <span>Clear My Choices</span>
           </button>
         )}
       </div>
@@ -109,8 +113,7 @@ export const PreCutoffGatePanel = memo(function PreCutoffGatePanel({
 
       {safe ? (
         <p className="font-semibold text-[var(--text-primary)]">
-          All route pickups, current-run choices, and tracked checks for this cutoff are confirmed.
-          Safe to advance!
+          You’ve checked everything on this list. Safe to advance!
         </p>
       ) : (
         <ul className="space-y-2">
@@ -126,7 +129,7 @@ export const PreCutoffGatePanel = memo(function PreCutoffGatePanel({
                   <div className="space-y-0.5">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="mako-badge-amber rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase">
-                        This-Run Lock-In
+                        This Run
                       </span>
                       <p className="font-semibold">{label}</p>
                     </div>
@@ -134,7 +137,7 @@ export const PreCutoffGatePanel = memo(function PreCutoffGatePanel({
                       {item.detail ? (
                         <SpoilerText text={item.detail} spoilerSafe={spoilerSafe} />
                       ) : (
-                        'Confirm the route you chose on THIS run (tracked separately from prior runs in your lifetime Play Log).'
+                        'Choose what you did this time, even if you picked a different route before.'
                       )}
                     </p>
                   </div>
@@ -215,7 +218,7 @@ export const PreCutoffGatePanel = memo(function PreCutoffGatePanel({
       {confirmedRunChoices.length > 0 && (
         <div className="mako-inset space-y-1.5 p-2.5">
           <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-mako-strong)]">
-            Confirmed For This Run (Resets on Chapter Change or Replay):
+            Your Choices This Run
           </p>
           <ul className="space-y-1">
             {confirmedRunChoices.map(({ item, optionLabel }) => (

@@ -22,7 +22,7 @@ export const ChapterSelectAndDressSvg = memo(function ChapterSelectAndDressSvg()
     <div
       tabIndex={0}
       role="region"
-      aria-label="Chapter Select persistence and dress lock-in schematic"
+      aria-label="What Chapter Select carries over"
       className="overflow-x-auto pb-1"
     >
       <svg
@@ -32,7 +32,7 @@ export const ChapterSelectAndDressSvg = memo(function ChapterSelectAndDressSvg()
         aria-labelledby={`${titleId} ${descId}`}
         className="h-auto w-full min-w-[760px]"
       >
-        <title id={titleId}>Chapter Select Persistence and Dress Lock-In Schematic</title>
+        <title id={titleId}>What Chapter Select Carries Over</title>
         <desc id={descId}>
           Compares items that save immediately across Chapter Select (weapons, materia, music discs,
           chests, Battle Intel, Enemy Skills, Manuscripts) against narrative choices that require
@@ -84,7 +84,7 @@ export const ChapterSelectAndDressSvg = memo(function ChapterSelectAndDressSvg()
           fontWeight="700"
           letterSpacing="0.06em"
         >
-          CHAPTER SELECT PERSISTENCE &amp; LOCK-IN SCHEMATIC
+          WHAT CHAPTER SELECT CARRIES OVER
         </text>
 
         <rect
@@ -216,7 +216,7 @@ export const ChapterSelectAndDressSvg = memo(function ChapterSelectAndDressSvg()
           REQUIRES FULL CHAPTER CLEAR TO LOCK IN
         </text>
         <text x="704" y="90" fill="var(--text-muted)" fontSize="11">
-          Latest completed run sets downstream state
+          The last finished run decides the outcome
         </text>
 
         {/* Upstream Chapter Nodes */}

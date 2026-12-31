@@ -154,7 +154,6 @@ function ViewLoadingFallback({ label }: { label: string }) {
       <p className="font-hud text-base font-bold uppercase tracking-wider text-[var(--text-primary)]">
         Loading {label}…
       </p>
-      <p className="font-mono text-xs text-[var(--text-muted)]">Accessing Shinra Sector Terminal</p>
     </div>
   );
 }
@@ -556,7 +555,7 @@ export function App() {
           <div className="flex shrink-0 items-center gap-1.5">
             <div className="mako-inset hidden items-center gap-2 px-2.5 py-1 lg:flex">
               <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                {playstyle === '100%' ? '100%' : playstyle === 'platinum' ? 'Plat' : 'Story'}
+                {playstyle === '100%' ? '100%' : playstyle === 'platinum' ? 'Platinum' : 'Story'}
               </span>
               <div className="w-20">
                 <AtbStaggerGauge
@@ -629,7 +628,7 @@ export function App() {
               className="mako-btn-primary mako-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs lg:hidden"
             >
               <Menu className="h-4 w-4" aria-hidden="true" />
-              <span>Sectors</span>
+              <span>Menu</span>
             </button>
           </div>
         </div>
@@ -853,7 +852,7 @@ export function App() {
             id="mako-sector-drawer"
             role="dialog"
             aria-modal="true"
-            aria-label="Midgar Sector HUD Navigation"
+            aria-label="Guide navigation"
             tabIndex={-1}
             className="mako-modal-window flex h-full w-full max-w-xs flex-col border-y-0 border-r-0"
           >
@@ -861,13 +860,13 @@ export function App() {
               <div className="flex items-center gap-2">
                 <MeteorCrestSvg size={30} />
                 <span className="font-hud text-base font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                  Sector Terminal
+                  Guide Menu
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => closeOverlay()}
-                aria-label="Close sector drawer"
+                aria-label="Close guide menu"
                 className="mako-btn-ghost mako-touch inline-flex h-11 w-11 items-center justify-center"
               >
                 <X className="h-4 w-4" aria-hidden="true" />

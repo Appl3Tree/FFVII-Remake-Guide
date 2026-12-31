@@ -12,19 +12,19 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 0,
     manuscriptsCount: 1,
     summary:
-      'Infiltrate Mako Reactor 1 with Avalanche, learn ATB, Assess, and stagger fundamentals, and defeat Scorpion Sentinel (Hard Mode drops Sharpshooter’s Companion Vol. IV).',
+      'Follow Avalanche into Mako Reactor 1, plant the bomb, and escape past Scorpion Sentinel.',
   },
   {
     chapter: 2,
     campaign: 'Base',
     displayNumber: 'Ch. 2',
     title: 'Fateful Encounters',
-    keyBosses: 'The Huntsman (Hard Mode Manuscript encounter)',
+    keyBosses: 'The Huntsman',
     oddJobsCount: 0,
     musicDiscsCount: 0,
     manuscriptsCount: 1,
     summary:
-      'Escape burning Sector 8 streets, receive the yellow flower, and fight past Shinra blockades to the Sector 7 train (Hard Mode The Huntsman drops The Art of Swordplay Vol. IV).',
+      'Take the yellow flower, search the streets of Sector 8 for gear, and fight past Shinra to the train.',
   },
   {
     chapter: 3,
@@ -36,7 +36,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 4,
     manuscriptsCount: 2,
     summary:
-      'First major free-roam hub in Sector 7 Slums. Beat Wedge’s Darts score in 7 darts or fewer, unlock Chadley’s Battle Intel, collect 4 Music Discs (Disc #04 is also available in Ch. 4), and complete all 6 Odd Jobs to lock in Tifa’s dress choice.',
+      'Explore the Sector 7 Slums with Tifa. Meet Chadley, look for four Music Discs, and try to beat Wedge at darts in seven throws or fewer. Finish all six Odd Jobs if you want to choose Tifa’s outfit.',
   },
   {
     chapter: 4,
@@ -49,7 +49,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 0,
     manuscriptsCount: 2,
     summary:
-      'Complete the Sector 7 Plate raid with Jessie, Biggs, and Wedge. Clear Motor Chase with 80%+ bike HP (Easy is valid) for Biker Boy, collect Wedge’s Luck Up Materia, and duel Roche on foot (Disc #04 remains purchasable at the station if missed in Ch. 3).',
+      'Ride to the Sector 7 Plate with Jessie, Biggs, and Wedge. Aim to finish the chase with at least 80% bike HP for Biker Boy. Back in the slums, talk to Wedge if you beat his darts score.',
   },
   {
     chapter: 5,
@@ -61,7 +61,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 1,
     manuscriptsCount: 1,
     summary:
-      'Traverse Corkscrew Tunnel after jumping from the Sector 4 train, buy Music Disc #28 (Stamp) in Section E, and dismantle Crab Warden with Lightning magic for Tifa’s Metal Knuckles.',
+      'Follow Corkscrew Tunnel after jumping off the train. Buy Music Disc #28, Stamp, in Section E and use Lightning against Crab Warden to win Tifa’s Metal Knuckles.',
   },
   {
     chapter: 6,
@@ -73,7 +73,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 1,
     manuscriptsCount: 1,
     summary:
-      'Power down all three Sector 4 Plate sun lamps to reach the optional ventilation fan challenge for Chocobo & Moogle Materia, grab the first Elemental Materia, and claim Tifa’s only field-pickup Hard Mode Manuscript.',
+      'Turn off the three sun lamps on the Sector 4 Plate. Take the side lifts for Elemental Materia, Music Disc #18, and Chocobo & Moogle Materia before you leave.',
   },
   {
     chapter: 7,
@@ -85,19 +85,19 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 1,
     manuscriptsCount: 1,
     summary:
-      'Sabotage Airbuster’s parts inside Mako Reactor 5, sync the switches four times for In Lockstep and Magic Up, and buy Disc #02 at the Gate Office after the required first sync. Grab Sonic Strikers before the boss.',
+      'Use reactor keycards to weaken Airbuster. Take Sonic Strikers, match the optional levers four times to get Magic Up, and use the required security door to reach the shop for Disc #02.',
   },
   {
     chapter: 8,
     campaign: 'Base',
     displayNumber: 'Ch. 8',
     title: 'Budding Bodyguard',
-    keyBosses: 'Reno, Rude (optional VR: Shiva)',
+    keyBosses: 'Reno, Rude',
     oddJobsCount: 6,
     musicDiscsCount: 5,
     manuscriptsCount: 10,
     summary:
-      'Reunite with Aerith in Sector 5 Slums. Unlock Moggie’s Moogle Emporium (all four Vol. I Manuscripts and Silver Staff), clear Normal Whack-a-Box, grab 5 Music Discs (Disc #23 is also available in Ch. 14), and control your Odd Job count (0–2 / 3–5 / 6) to set Aerith’s dress.',
+      'Reunite with Aerith and explore the Sector 5 Slums. Visit Moggie, collect five Music Discs, and choose whether to finish 0–2, 3–5, or all six Odd Jobs for Aerith’s dress.',
   },
   {
     chapter: 9,
@@ -109,7 +109,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 7,
     manuscriptsCount: 5,
     summary:
-      'Cross the Collapsed Expressway (Magnify Materia) into Wall Market. Manage the signed Chocobo Sam vs. Madam M scoring branch (only 3 of 5 Odd Jobs are playable per run), grab 7 Music Discs including Dance Practice #26, survive Hell House, and view all three bridal dresses.',
+      'Pick up Magnify Materia in the Collapsed Expressway and head to Wall Market. Choose between Chocobo Sam’s and Madam M’s jobs, face Hell House, and collect seven Music Discs, including one from dance practice.',
   },
   {
     chapter: 10,
@@ -121,7 +121,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 1,
     manuscriptsCount: 1,
     summary:
-      'Choose whether Cloud wakes Tifa or Aerith first (+1 tiebreaker for Chapter 14 Resolutions), burn Abzu with Fire magic, pick up Tifa’s Feathered Gloves, Warding Materia #1, and Music Disc #09 in the sewers.',
+      'Choose who Cloud wakes first, use Fire against Abzu, and look for Feathered Gloves, Warding Materia, and Music Disc #09 in the sewers.',
   },
   {
     chapter: 11,
@@ -133,7 +133,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 1,
     manuscriptsCount: 2,
     summary:
-      'Navigate the haunted Train Graveyard, grab Mythril Rod and Music Disc #06, defeat Ghoul for Subversion Materia, and equip Steal Materia before Eligor to steal Aerith’s Bladed Staff.',
+      'Search the Train Graveyard for Mythril Rod and Music Disc #06. Defeat Ghoul for Subversion Materia, then steal Aerith’s Bladed Staff from Eligor before you win the fight.',
   },
   {
     chapter: 12,
@@ -145,7 +145,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 0,
     manuscriptsCount: 1,
     summary:
-      'Ascend the Sector 7 Support Pillar to defend Avalanche, steal Magician’s Bracelet from Reno and Heavy-Duty Bracer from Rude, and earn Barret’s Vol. VII Manuscript on Hard Mode.',
+      'Climb the Sector 7 Support Pillar to help Avalanche. Bring Steal Materia for Reno’s Magician’s Bracelet and Rude’s Heavy-Duty Bracer.',
   },
   {
     chapter: 13,
@@ -157,7 +157,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 2,
     manuscriptsCount: 1,
     summary:
-      'Regroup at Evergreen Park (buy Big Bertha and Disc #15), descend into the Underground Test Site (Disc #14, Warding Materia #2, Healing Carcanet), and defeat Failed Experiment with Ice magic (steal Poison Materia).',
+      'Buy Big Bertha and Disc #15 at Evergreen Park. Search the Underground Test Site for Disc #14, Warding Materia, and Healing Carcanet, then use Ice to defeat Failed Experiment.',
   },
   {
     chapter: 14,
@@ -169,7 +169,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 6,
     manuscriptsCount: 15,
     summary:
-      'Final free-roam hub before climbing to the Plate. Watch one of 3 Chapter 14 Resolutions, finish all 9 Odd Jobs for Divine Gratitude and the second Elemental Materia, clear Pull-Ups and Hard Whack-a-Box, sweep all 11 Colosseum bouts, and collect 6 Music Discs (Disc #23 also available here).',
+      'This is your last chance to explore the slums before climbing to the Plate. See your Chapter 14 scene, play Pull-Ups and Hard Whack-a-Box, and finish all nine Odd Jobs in one run for the second Elemental Materia and Divine Gratitude.',
   },
   {
     chapter: 15,
@@ -181,7 +181,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 1,
     manuscriptsCount: 1,
     summary:
-      'Scale the wreckage of the Sector 7 Plate, buy Music Disc #05 (Lurking in the Darkness) and Time Materia, loot Enchanted Ring and Magician’s Bracelet, and bring down The Valkyrie using Wind magic (and Lightning on Normal/Easy; Hard Mode is Wind ONLY).',
+      'Climb the wreckage of the Sector 7 Plate. Look for Music Disc #05, Time Materia, Enchanted Ring, and Magician’s Bracelet, then use Wind magic against The Valkyrie.',
   },
   {
     chapter: 16,
@@ -193,7 +193,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 1,
     manuscriptsCount: 1,
     summary:
-      'Infiltrate Shinra Headquarters, grab Tifa’s Purple Pain during her solo lobby traversal, pay Hart 10,000 Gil for Barret’s EKG Cannon, unlock Normal Combat Simulator bouts and Disc #31 on 63F, and defeat Specimen H0512.',
+      'Find Purple Pain while Tifa climbs across the lobby and pay Hart 10,000 Gil for Barret’s EKG Cannon. On 63F, visit the Combat Simulator and collect the last Music Disc before facing Specimen H0512.',
   },
   {
     chapter: 17,
@@ -201,14 +201,14 @@ export const CHAPTER_META: ChapterMeta[] = [
     displayNumber: 'Ch. 17',
     title: 'Deliverance from Chaos',
     keyBosses:
-      'Brain Pod, Swordipede, Jenova Dreamweaver, Rufus & Darkstar, The Arsenal (postgame VR: Pride and Joy Prototype, Weiss)',
+      'Brain Pod, Swordipede, Jenova Dreamweaver, Rufus & Darkstar, The Arsenal',
     spoilerSafeBosses:
-      'Brain Pod, Swordipede, Late-game experimental entity, Late-game executive duel, Heavy assault mech (postgame VR superbosses)',
+      'Brain Pod, Swordipede, Late-game experimental entity, Late-game executive duel, Heavy assault mech',
     oddJobsCount: 0,
     musicDiscsCount: 0,
     manuscriptsCount: 8,
     summary:
-      'Escape Hojo’s Lab and The Drum across five major boss encounters, looting Reinforced Staff, Twin Stinger, Chain Bangle, and Force Bracelet. Via Chapter Select, Hojo’s simulator hosts all Hard Mode VR trials and postgame superbosses.',
+      'Escape Hojo’s Lab and The Drum. Search the wards for Reinforced Staff, Twin Stinger, Chain Bangle, and Force Bracelet before heading up to the roof.',
   },
   {
     chapter: 18,
@@ -221,7 +221,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 0,
     manuscriptsCount: 2,
     summary:
-      'Escape along the Midgar Expressway against Motor Ball and confront the climactic sequence of bosses. Clearing Chapter 18 unlocks Chapter Select (2× EXP, 3× AP), the Play Log, and Hard Mode.',
+      'Escape Midgar on the expressway and face the final bosses. After the credits, mark the finale complete to see what you can do next.',
   },
   {
     chapter: 19,
@@ -234,7 +234,7 @@ export const CHAPTER_META: ChapterMeta[] = [
     musicDiscsCount: 0,
     manuscriptsCount: 20,
     summary:
-      'Yuffie and Sonon operate in Sector 7 Slums. Complete all 6 Happy Turtle Flyers, Chadley’s VR challenge, and all 7 Fort Condor opponents BEFORE boarding the train. Hard Mode awards 10 paired drops (20 individual Ninja + Staff books).',
+      'Explore the Sector 7 Slums with Yuffie. Find all six Happy Turtle flyers, face Chadley’s summon, and beat all seven Fort Condor opponents before you board the train.',
   },
   {
     chapter: 20,
@@ -242,14 +242,14 @@ export const CHAPTER_META: ChapterMeta[] = [
     displayNumber: 'DLC Ch. 2',
     title: 'Covert Ops',
     keyBosses:
-      'Deathwheel, The Crimson Mare, Projector, Nero (postgame VR: Pride and Joy Mk 0.5)',
+      'Deathwheel, The Crimson Mare, Projector, Nero',
     spoilerSafeBosses:
-      'Deathwheel, INTERmission antagonist mech boss, Projector, INTERmission final boss (postgame VR superboss)',
+      'Deathwheel, INTERmission mech boss, Projector, INTERmission final boss',
     oddJobsCount: 0,
     musicDiscsCount: 0,
     manuscriptsCount: 8,
     summary:
-      'Infiltrate Shinra’s Advanced Weaponry Division, score 20,000 (Basic) and 50,000 exact (SOLDIER) in Shinra Box Buster for Materia Maven, loot Ribbon, and clear the episode to unlock Hard Mode, 4 paired Hard boss drops (8 books), and DLC Top Secrets.',
+      'Search Shinra’s Advanced Weaponry Division for Ribbon. Score 20,000 on Basic and 50,000 on SOLDIER in Shinra Box Buster for Materia Maven. After the finale, you can replay the episode or try the Combat Simulator.',
   },
 ];
 
@@ -257,14 +257,14 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
   {
     id: 'wp-chapter-select-dress-lockin',
     chapterLabel: 'Ch. 3 / 8 / 9 / 14',
-    title: 'Chapter Select Choices Only Lock In on Full Chapter Completion',
+    title: 'Finish the Chapter to Save Your Choices',
     severity: 'critical',
     recoveryStatus: 'single-run-lockin',
-    cutoff: 'Before jumping to another chapter via Chapter Select',
+    cutoff: 'Before leaving a chapter after choosing a route',
     summary:
-      'Weapons, materia, music discs, and manuscripts persist the moment you acquire them, but narrative branch flags (Tifa, Aerith, and Cloud dresses plus Chapter 14 Resolutions) only overwrite your saved state when you finish the entire source chapter.',
+      'Weapons, Materia, Music Discs, and manuscripts save when you pick them up. Dress choices and the choices that affect the Chapter 14 scene only save when you finish the chapter in which you make them.',
     action:
-      'Finish all of Ch. 3 for Tifa’s dress, all of Ch. 8 for Aerith’s dress, all of Ch. 9 for Cloud’s dress, and all of Ch. 10 if changing the wake-first tiebreaker before loading Ch. 9 or Ch. 14.',
+      'Finish Chapter 3 for Tifa’s outfit, Chapter 8 for Aerith’s, and Chapter 9 for Cloud’s. If you want to change who you woke first in the sewers, finish Chapter 10 before returning to Chapter 14.',
     targetView: 'branches',
     targetChapter: 9,
     targetAnchorId: 'bridal-dresses',
@@ -287,13 +287,13 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
   {
     id: 'wp-hard-mode-mp-no-items',
     chapterLabel: 'Hard Mode (Base & DLC)',
-    title: 'Traditional Hard Mode Disables Items & Bench MP Recovery',
+    title: 'Hard Mode: No Items or MP From Benches',
     severity: 'critical',
     cutoff: 'Before entering any Hard Mode chapter',
     summary:
-      'When optional 2026 Streamlined Progression assists are turned off, Hard Mode forbids using items in or out of combat, and rest benches restore HP only—never MP.',
+      'Without Streamlined Progression assists, you can’t use items inside or outside battle on Hard Mode. Benches restore HP, but not MP.',
     action:
-      'Rely on Prayer, Chakra, Magnify + Healing, MP Absorption, Aerith’s Soul Drain, and smashing Shinra boxes for Mako Shards. Conserve MP for bosses and end-of-chapter gauntlets.',
+      'Use Prayer or Chakra to heal without MP. Break Shinra boxes for Mako Shards, or recover MP with Aerith’s Soul Drain and MP Absorption. Save your spells for the fights that need them.',
     targetView: 'walkthrough',
     targetChapter: 18,
     targetAnchorId: 'step-24',

@@ -27,7 +27,7 @@ function toFriendlyImportError(err: unknown): string {
     return 'No backup data was found. Choose a saved backup file or paste your backup text first.';
   }
   if (lower.includes('1 mb') || lower.includes('maximum allowed size')) {
-    return 'That backup exceeds the 1 MB size limit. Please choose a valid backup exported from this guide.';
+    return 'That backup is larger than 1 MB. Choose a smaller backup from this guide.';
   }
   if (lower.includes('different guide')) {
     return 'That backup belongs to a different guide and cannot be restored here.';
@@ -44,7 +44,7 @@ function toFriendlyImportError(err: unknown): string {
   ) {
     return 'This backup contains damaged or invalid entries and could not be restored.';
   }
-  return 'Could not restore that backup. Please use an unmodified backup exported from this guide.';
+  return 'Could not load that backup. Choose a backup saved from this guide without editing it.';
 }
 
 export function BackupModal({ open, onClose }: BackupModalProps) {
@@ -86,13 +86,9 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      setStatusMessage('Backup file downloaded cleanly.');
-    } catch (err) {
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : 'Could not export your progress right now. Please try again.',
-      );
+      setStatusMessage('Backup file saved.');
+    } catch {
+      setErrorMessage('Could not save the backup file. Please try again.');
     }
   };
 
@@ -102,12 +98,8 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
     let text: string;
     try {
       text = exportBackup();
-    } catch (err) {
-      setErrorMessage(
-        err instanceof Error
-          ? err.message
-          : 'Could not export your progress right now. Please try again.',
-      );
+    } catch {
+      setErrorMessage('Could not copy a backup of your progress. Please try again.');
       return;
     }
 
@@ -153,7 +145,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
     if (!file) return;
     if (file.size > MAX_IMPORT_BYTES) {
       setErrorMessage(
-        'That backup exceeds the 1 MB size limit. Please choose a valid backup exported from this guide.',
+        'That backup is larger than 1 MB. Choose a smaller backup from this guide.',
       );
       return;
     }
@@ -188,7 +180,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       open={open}
       onClose={onClose}
       title="Backup & Restore Progress"
-      subtitle="Export a portable copy of your FFVII Remake Intergrade HUD progress or restore from an earlier backup."
+      subtitle="Save a copy of your guide progress, or load an earlier backup."
       maxWidthClass="max-w-xl"
     >
       <div className="space-y-4">
@@ -214,7 +206,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
 
         <section className="mako-inset space-y-2.5 p-4">
           <h3 className="font-hud text-sm font-bold uppercase tracking-wider text-[var(--text-primary)]">
-            Export Current Progress
+            Save Your Progress
           </h3>
           <p className="text-xs text-[var(--text-secondary)]">
             Saves all completed Base &amp; INTERmission chapters, Odd Jobs, dresses, resolutions,
@@ -227,7 +219,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               className="mako-btn-primary mako-touch inline-flex items-center gap-2 px-4 py-2 text-xs"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download Backup File</span>
+              <span>Save Backup File</span>
             </button>
             <button
               type="button"
@@ -258,7 +250,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               className="mako-btn-ghost mako-touch inline-flex cursor-pointer items-center gap-2 px-4 py-2 text-xs font-bold peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--accent-mako)] peer-disabled:pointer-events-none peer-disabled:opacity-50"
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
-              <span>Choose Backup File…</span>
+              <span>Load Backup File…</span>
             </label>
           </div>
 
@@ -274,7 +266,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
               rows={4}
               value={pasteText}
               onChange={(e) => setPasteText(e.target.value)}
-              placeholder="Paste exported backup text here…"
+              placeholder="Paste your backup text here…"
               className="mako-control w-full p-2.5 font-mono text-xs"
             />
           </div>

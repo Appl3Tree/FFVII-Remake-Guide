@@ -134,12 +134,16 @@ const INTERMISSION_CHAPTERS = CHAPTER_META.filter((c) => c.campaign === 'INTERmi
 const SCOPE_LABEL_MAP = new Map<GuideScopeTag, string>(
   SCOPE_OPTIONS.map((opt) => [opt.id, opt.shortLabel]),
 );
+const FIRST_RUN_SCOPES = SCOPE_OPTIONS.filter(
+  (opt) => opt.id !== 'hard-mode' && opt.id !== 'sim-superboss',
+);
+const FIRST_RUN_SIM_SCOPES = SCOPE_OPTIONS.filter((opt) => opt.id !== 'hard-mode');
 
 const STEP_KIND_META: Record<WalkthroughStep['kind'], { label: string; badgeClass: string }> = {
-  story: { label: 'Story Beat', badgeClass: 'mako-badge-teal' },
-  'side-hub': { label: 'Side Hub & Jobs', badgeClass: 'mako-badge-cyan' },
-  branch: { label: 'Branch Split', badgeClass: 'mako-badge-amber' },
-  'hard-postgame': { label: 'Hard & Postgame', badgeClass: 'mako-badge-crimson' },
+  story: { label: 'Story', badgeClass: 'mako-badge-teal' },
+  'side-hub': { label: 'Odd Jobs', badgeClass: 'mako-badge-cyan' },
+  branch: { label: 'Story Choices', badgeClass: 'mako-badge-amber' },
+  'hard-postgame': { label: 'After the Story', badgeClass: 'mako-badge-crimson' },
   intermission: { label: 'Episode INTERmission', badgeClass: 'mako-badge-violet' },
 };
 
@@ -207,6 +211,7 @@ function InlineDossierDrawer({
 interface StepCardProps {
   step: WalkthroughStep;
   playstyle: PlaystyleMode;
+  showReplays: boolean;
   spoilerSafe: boolean;
   isBookmarked: boolean;
   checkedMap: Readonly<Record<string, boolean>>;
@@ -264,6 +269,7 @@ function areStepCardPropsEqual(prev: StepCardProps, next: StepCardProps): boolea
   if (
     prev.step !== next.step ||
     prev.playstyle !== next.playstyle ||
+    prev.showReplays !== next.showReplays ||
     prev.spoilerSafe !== next.spoilerSafe ||
     prev.isBookmarked !== next.isBookmarked ||
     prev.toggleChecked !== next.toggleChecked ||
@@ -311,6 +317,7 @@ function areStepCardPropsEqual(prev: StepCardProps, next: StepCardProps): boolea
 const WalkthroughStepCard = memo(function WalkthroughStepCard({
   step,
   playstyle,
+  showReplays,
   spoilerSafe,
   isBookmarked,
   checkedMap,
@@ -326,7 +333,11 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
   const isWallMarketDecisionStep = step.id === 'step-11';
   const kindMeta = STEP_KIND_META[step.kind];
 
-  const enemies = useMemo(() => resolveEntries(step.linkedBestiaryIds, enemyMap), [step.linkedBestiaryIds]);
+  const canAssess = showReplays || step.order >= 4;
+  const enemies = useMemo(
+    () => resolveEntries(canAssess ? step.linkedBestiaryIds : undefined, enemyMap),
+    [canAssess, step.linkedBestiaryIds],
+  );
   const jobs = useMemo(() => resolveEntries(step.linkedJobIds, jobMap), [step.linkedJobIds]);
   const dresses = useMemo(() => resolveEntries(step.linkedDressIds, dressMap), [step.linkedDressIds]);
   const resolutions = useMemo(
@@ -341,10 +352,16 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
   const discs = useMemo(() => resolveEntries(step.linkedDiscIds, discMap), [step.linkedDiscIds]);
   const intels = useMemo(() => resolveEntries(step.linkedIntelIds, intelMap), [step.linkedIntelIds]);
   const manuscripts = useMemo(
-    () => resolveEntries(step.linkedManuscriptIds, msMap),
-    [step.linkedManuscriptIds],
+    () => {
+      const books = resolveEntries(step.linkedManuscriptIds, msMap);
+      return showReplays ? books : books.filter((book) => book.difficulty === 'Any' && !book.requiresReplay);
+    },
+    [showReplays, step.linkedManuscriptIds],
   );
-  const sims = useMemo(() => resolveEntries(step.linkedSimIds, simMap), [step.linkedSimIds]);
+  const sims = useMemo(() => {
+    const bouts = resolveEntries(step.linkedSimIds, simMap);
+    return showReplays ? bouts : bouts.filter((bout) => !bout.requiresReplay);
+  }, [showReplays, step.linkedSimIds]);
   const weapons = useMemo(() => resolveEntries(step.linkedWeaponIds, wpnMap), [step.linkedWeaponIds]);
   const achievements = useMemo(
     () => resolveEntries(step.linkedAchievementIds, achMap),
@@ -355,13 +372,14 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
   const inlineShops = step.inlineShops ?? [];
   const bossQuickCards = step.bossQuickCards ?? [];
   const allBossLoadouts = useMemo<BossLoadoutGuide[]>(() => {
+    if (!showReplays) return [];
     const out: BossLoadoutGuide[] = [];
     if (step.bossLoadouts) out.push(...step.bossLoadouts);
     for (const bout of sims) {
       if (bout.loadoutGuide) out.push(bout.loadoutGuide);
     }
     return out;
-  }, [step.bossLoadouts, sims]);
+  }, [showReplays, step.bossLoadouts, sims]);
 
   const hasAnyDossiers =
     isWallMarketDecisionStep ||
@@ -436,8 +454,10 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
               >
                 {kindMeta.label}
               </span>
-              {step.recoveryStatus && <RecoveryBadge status={step.recoveryStatus} compact />}
-              {step.scopes.map((scope) => (
+              {step.recoveryStatus && (showReplays || step.recoveryStatus !== 'chapter-select') && (
+                <RecoveryBadge status={step.recoveryStatus} compact />
+              )}
+              {step.scopes.map((scope) => (scope === 'hard-mode' && !showReplays) ? null : (
                 <span
                   key={scope}
                   className="mako-badge-muted rounded-[2px] px-1.5 py-0.5 font-mono text-[11px] font-medium"
@@ -489,6 +509,22 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
         <SpoilerText text={step.summary} spoilerSafe={spoilerSafe} allowReveal />
       </p>
 
+      {step.newMechanics && (
+        <section className="mako-callout-cyan space-y-2 p-3 text-sm leading-relaxed text-[var(--text-primary)]" aria-label="New in this step">
+          <h3 className="font-hud text-xs font-bold uppercase tracking-wider text-[var(--accent-cyan-strong)]">
+            New in this step
+          </h3>
+          <dl className="space-y-2">
+            {step.newMechanics.map(({ name, tip }) => (
+              <div key={name}>
+                <dt className="font-bold">{name}</dt>
+                <dd><SpoilerText text={tip} spoilerSafe={spoilerSafe} allowReveal /></dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
       {/* Compact Mid-Combat Boss Quick-Cards (Top of Major Boss Steps, 100% Spoiler-Safe) */}
       {bossQuickCards.length > 0 && (
         <BossQuickCardPanel cards={bossQuickCards} spoilerSafe={spoilerSafe} />
@@ -497,7 +533,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
       {/* Key Actions / Objectives */}
       <div className="mako-inset p-3.5">
         <h3 className="mb-2 font-hud text-xs font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
-          Tactical Objectives &amp; Checkpoints
+          What to Do
         </h3>
         <ul className="space-y-2 text-xs leading-relaxed text-[var(--text-primary)] sm:text-sm">
           {step.objectives.map((objective, idx) => (
@@ -514,23 +550,20 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
         </ul>
       </div>
 
-      {/* Hard Mode Tactical Notes */}
-      {step.hardModeTip && (
-        <div className="mako-callout-amber p-3 text-xs leading-relaxed text-[var(--text-primary)]">
-          <p>
-            <span className="font-hud text-xs font-bold uppercase tracking-wider text-[var(--accent-amber-strong)]">
-              Hard Mode Strategy:{' '}
-            </span>
-            <SpoilerText text={step.hardModeTip} spoilerSafe={spoilerSafe} allowReveal />
-          </p>
-        </div>
+      {showReplays && step.hardModeTip && (
+        <details className="mako-callout-amber p-3 text-xs leading-relaxed text-[var(--text-primary)]" open={step.kind === 'hard-postgame' ? true : undefined}>
+          <summary className="mako-touch cursor-pointer font-hud text-xs font-bold uppercase tracking-wider text-[var(--accent-amber-strong)]">
+            Replay &amp; Hard Mode Tips
+          </summary>
+          <p className="pt-2"><SpoilerText text={step.hardModeTip} spoilerSafe={spoilerSafe} allowReveal /></p>
+        </details>
       )}
 
       {/* Inline Collapsible Dossiers */}
       {hasAnyDossiers && (
         <div className="space-y-2 border-t border-[var(--border-subtle)] pt-3">
           <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
-            Chapter Dossiers
+            Chapter Guides &amp; Checklists
           </p>
 
           {/* Shop Stock */}
@@ -631,7 +664,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <h4 className="font-hud text-base font-bold text-[var(--text-primary)]">
-                            {recipe.route} Guaranteed Recipe
+                            Choices for {recipe.route}
                           </h4>
                           <span
                             className={`rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold ${
@@ -649,9 +682,11 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                         <p className="font-semibold text-[var(--text-primary)]">
                           Exclusive Odd Jobs: {recipe.exclusiveJobs.join(' · ')}
                         </p>
-                        <p className="leading-relaxed text-[var(--text-secondary)]">
-                          <SpoilerText text={recipe.notes} spoilerSafe={spoilerSafe} />
-                        </p>
+                        {showReplays && (
+                          <p className="leading-relaxed text-[var(--text-secondary)]">
+                            <SpoilerText text={recipe.notes} spoilerSafe={spoilerSafe} />
+                          </p>
+                        )}
                       </div>
                     );
                   })}
@@ -695,7 +730,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                           </h4>
                         </div>
                       </div>
-                      <EnemyIntelDossierBody entry={enemy} spoilerSafe={spoilerSafe} />
+                      <EnemyIntelDossierBody entry={enemy} spoilerSafe={spoilerSafe} showAllEncounters={showReplays} />
                     </div>
                   );
                 })
@@ -727,7 +762,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                           <SpoilerText text={job.name} spoilerSafe={spoilerSafe} />
                         </h4>
                       </div>
-                      <OddJobDossierBody job={job} spoilerSafe={spoilerSafe} />
+                      <OddJobDossierBody job={job} spoilerSafe={spoilerSafe} showReplays={showReplays} />
                     </div>
                   );
                 })
@@ -1063,7 +1098,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
           {/* Combat Simulator & Colosseum Bouts */}
           {sims.length > 0 && (
             <InlineDossierDrawer
-              title="Combat Sim"
+              title={sims[0]?.venue === 'Corneo Colosseum' ? 'Colosseum' : 'Combat Simulator'}
               countLabel={`${simsDone}/${sims.length}`}
               accentBadgeClass={simsDone === sims.length ? 'mako-badge-teal' : 'mako-badge-cyan'}
               icon={
@@ -1218,7 +1253,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
                           />
                         </h4>
                       </div>
-                      <AchievementDossierBody ach={ach} spoilerSafe={spoilerSafe} />
+                      <AchievementDossierBody ach={ach} spoilerSafe={spoilerSafe} showReplays={showReplays} />
                     </div>
                   );
                 })
@@ -1233,6 +1268,7 @@ const WalkthroughStepCard = memo(function WalkthroughStepCard({
         <PreCutoffGatePanel
           gate={step.preCutoffGate}
           playstyle={playstyle}
+          showReplays={showReplays}
           spoilerSafe={spoilerSafe}
           checkedMap={checkedMap}
           gatePickups={gatePickups}
@@ -1327,9 +1363,13 @@ export function CampaignWalkthroughView({
     [state.checked, platform, playstyle],
   );
 
+  const baseCleared = Boolean(state.checked['step-23'] || state.checked['ach-19']);
+  const episodeCleared = Boolean(state.checked['step-27'] || state.checked['ach-56']);
   const orderedPlaystyleSteps = useMemo(
-    () => CAMPAIGN_WALKTHROUGH.filter((step) => isStepIncludedInPlaystyle(step, playstyle, platform)),
-    [playstyle, platform],
+    () => CAMPAIGN_WALKTHROUGH.filter((step) =>
+      (step.kind !== 'hard-postgame' || (step.campaign === 'Base' ? baseCleared : episodeCleared)) &&
+      isStepIncludedInPlaystyle(step, playstyle, platform)),
+    [baseCleared, episodeCleared, playstyle, platform],
   );
 
   const chapterMeta = chapterMetaMap.get(activeChapter) ?? CHAPTER_META[0]!;
@@ -1345,7 +1385,19 @@ export function CampaignWalkthroughView({
     [orderedPlaystyleSteps, activeChapter],
   );
 
-  const trimmedByPlaystyleCount = chapterSteps.length - playstyleChapterSteps.length;
+  const showReplays = chapterMeta.campaign === 'Base' ? baseCleared : episodeCleared;
+  const scopeOptions = showReplays ? SCOPE_OPTIONS :
+    activeChapter >= 16 && chapterMeta.campaign === 'Base' ? FIRST_RUN_SIM_SCOPES : FIRST_RUN_SCOPES;
+  const trimmedByPlaystyleCount = chapterSteps.filter((step) =>
+    (step.kind !== 'hard-postgame' || showReplays) && !playstyleChapterSteps.includes(step),
+  ).length;
+  const manuscriptCount = showReplays ? chapterMeta.manuscriptsCount : chapterSteps.reduce((count, step) => {
+    for (const id of step.linkedManuscriptIds ?? []) {
+      const book = msMap.get(id);
+      if (book?.difficulty === 'Any' && !book.requiresReplay) count += book.bookCount;
+    }
+    return count;
+  }, 0);
 
   const chapterDoneCount = useMemo(
     () => playstyleChapterSteps.filter((step) => Boolean(state.checked[step.id])).length,
@@ -1357,11 +1409,11 @@ export function CampaignWalkthroughView({
   const visibleSteps = useMemo(
     () => chapterSteps.filter((step) => {
       if (step.id === inspectedStepId) return true;
-      if (!isStepIncludedInPlaystyle(step, playstyle, platform)) return false;
+      if (!playstyleChapterSteps.includes(step)) return false;
       if (step.preCutoffGate || step.recoveryStatus === 'permanent-save-trap') return true;
       return matchesScope(step.scopes, activeScopes) && !checkedFilter?.[step.id];
     }),
-    [chapterSteps, inspectedStepId, playstyle, platform, activeScopes, checkedFilter],
+    [chapterSteps, inspectedStepId, playstyleChapterSteps, activeScopes, checkedFilter],
   );
 
   const explicitStep = stepByIdMap.get(inspectedStepId ?? focusedStepId ?? '');
@@ -1379,7 +1431,8 @@ export function CampaignWalkthroughView({
       break;
     }
   }
-  const nextUncheckedFocusStep = orderedPlaystyleSteps.find(
+  const reachingCredits = !showReplays && (activeFocusStep?.id === 'step-23' || activeFocusStep?.id === 'step-27');
+  const nextUncheckedFocusStep = reachingCredits && playstyle !== 'story' ? undefined : orderedPlaystyleSteps.find(
     (step) => step.order > activeFocusOrder && !state.checked[step.id],
   );
 
@@ -1530,7 +1583,7 @@ export function CampaignWalkthroughView({
     let total = 0;
     let done = 0;
     for (const step of stepsByChapterMap.get(ch.chapter) ?? []) {
-      if (!isStepIncludedInPlaystyle(step, playstyle, platform)) continue;
+      if (!orderedPlaystyleSteps.includes(step)) continue;
       total += 1;
       if (state.checked[step.id]) done += 1;
     }
@@ -1577,7 +1630,7 @@ export function CampaignWalkthroughView({
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="font-hud text-xs font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
-            Midgar Sector Route — 20 Chapters
+            Choose a Chapter
           </span>
           <div className="flex items-center gap-1.5">
             <button
@@ -1623,7 +1676,7 @@ export function CampaignWalkthroughView({
           <div className="min-w-0 space-y-2">
             <p className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
               <BusterSwordIcon className="h-4 w-4" />
-              <span>Sector 1 · Story &amp; Hard Mode Route</span>
+              <span>Campaign Walkthrough</span>
             </p>
             <div className="flex flex-wrap items-center gap-1.5">
               <span
@@ -1650,10 +1703,9 @@ export function CampaignWalkthroughView({
                   {chapterMeta.musicDiscsCount} Music Discs
                 </span>
               )}
-              {chapterMeta.manuscriptsCount > 0 && (
+              {manuscriptCount > 0 && (
                 <span className="mako-badge-muted rounded-[2px] px-2 py-0.5 font-mono text-[11px] font-bold">
-                  {chapterMeta.manuscriptsCount}{' '}
-                  {chapterMeta.campaign === 'INTERmission' ? 'Hard Books' : 'Manuscripts'}
+                  {manuscriptCount} {manuscriptCount === 1 ? 'Manuscript' : 'Manuscripts'}
                 </span>
               )}
             </div>
@@ -1706,13 +1758,12 @@ export function CampaignWalkthroughView({
               value={chapterDoneCount}
               max={Math.max(1, playstyleChapterSteps.length)}
               variant={chapterMeta.campaign === 'INTERmission' ? 'violet' : 'atb'}
-              showScaleTags
               ariaLabel={`${chapterMeta.displayNumber} step progress: ${chapterDoneCount} of ${playstyleChapterSteps.length}`}
             />
             <span className="font-mono text-[11px] text-[var(--text-muted)]">
               {chapterDoneCount === playstyleChapterSteps.length
-                ? 'All active steps cleared'
-                : `${playstyleChapterSteps.length - chapterDoneCount} step(s) remaining`}
+                ? 'All steps complete'
+                : `${playstyleChapterSteps.length - chapterDoneCount} left`}
             </span>
           </div>
         </div>
@@ -1727,7 +1778,7 @@ export function CampaignWalkthroughView({
           <div className="space-y-1">
             <p className="inline-flex items-center gap-1.5 font-hud text-xs font-bold uppercase tracking-widest text-[var(--accent-mako-strong)]">
               <Smartphone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Companion Mode &amp; Playstyle Target</span>
+              <span>How You Want to Play</span>
             </p>
             <PlaystyleSelector
               playstyle={playstyle}
@@ -1757,7 +1808,7 @@ export function CampaignWalkthroughView({
               title={
                 wakeLock.supported
                   ? 'Prevents your phone or tablet screen from dimming while playing'
-                  : 'Screen Wake Lock is not supported in this browser'
+                  : 'This browser can’t keep your screen awake'
               }
               onClick={wakeLock.toggle}
               className={`mako-touch inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold disabled:opacity-55 ${
@@ -1767,10 +1818,10 @@ export function CampaignWalkthroughView({
               <Sun className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
                 {!wakeLock.supported
-                  ? 'Wake Lock Unavailable'
+                  ? 'Keep Screen Awake Unavailable'
                   : wakeLock.active
-                    ? 'Screen Awake: ON'
-                    : wakeLock.enabled ? 'Wake Lock Paused' : 'Keep Screen Awake'}
+                    ? 'Screen Staying Awake'
+                    : wakeLock.enabled ? 'Keep Screen Awake Paused' : 'Keep Screen Awake'}
               </span>
             </button>
           </div>
@@ -1805,7 +1856,7 @@ export function CampaignWalkthroughView({
               onClick={() => jumpToStep(nextUpcomingCutoff.step, nextUpcomingCutoff.step.preCutoffGate?.id)}
               className="mako-btn-ghost mako-touch inline-flex shrink-0 items-center gap-1 self-start px-3 py-1.5 text-xs font-bold sm:self-center"
             >
-              <span>Inspect Cutoff Gate</span>
+              <span>See What to Check</span>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </div>
@@ -1816,7 +1867,7 @@ export function CampaignWalkthroughView({
               aria-hidden="true"
             />
             <span className="font-semibold">
-              All upcoming Pre-Cutoff Gates for {playstyleProgress.shortLabel} mode are cleared!
+              Nothing left to check before the upcoming cutoffs.
             </span>
           </div>
         )}
@@ -1829,7 +1880,8 @@ export function CampaignWalkthroughView({
           activeScopes={activeScopes}
           onToggleScope={toggleScope}
           onResetScopes={handleResetScopes}
-          caption="Filter chapter steps by campaign track, missable warnings, branch splits, Hard Mode, or Combat Simulator."
+          options={scopeOptions}
+          caption="Choose which types of steps to show. Cutoff reminders stay visible."
         />
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3">
@@ -1865,7 +1917,7 @@ export function CampaignWalkthroughView({
           </div>
 
           <span className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
-            Showing {visibleSteps.length} of {chapterSteps.length} steps
+            Showing {visibleSteps.length} of {playstyleChapterSteps.length} steps
           </span>
         </div>
       </section>
@@ -1896,6 +1948,7 @@ export function CampaignWalkthroughView({
             key={activeFocusStep.id}
             step={activeFocusStep}
             playstyle={playstyle}
+            showReplays={showReplays || activeFocusStep.kind === 'hard-postgame'}
             spoilerSafe={spoilerSafe}
             isBookmarked={routeBookmark === `ch-${activeFocusStep.chapter}:${activeFocusStep.id}`}
             checkedMap={state.checked}
@@ -1927,7 +1980,7 @@ export function CampaignWalkthroughView({
               </span>
               {activeFocusGateRemaining > 0 && (
                 <span className="font-bold text-[var(--accent-crimson-strong)]">
-                  {activeFocusGateRemaining} Pre-Cutoff check(s) remaining above
+                  {activeFocusGateRemaining} {activeFocusGateRemaining === 1 ? 'check' : 'checks'} left above
                 </span>
               )}
             </div>
@@ -1955,6 +2008,7 @@ export function CampaignWalkthroughView({
                 key={step.id}
                 step={step}
                 playstyle={playstyle}
+                showReplays={showReplays || step.kind === 'hard-postgame'}
                 spoilerSafe={spoilerSafe}
                 isBookmarked={isBookmarked}
                 checkedMap={state.checked}
@@ -1971,9 +2025,8 @@ export function CampaignWalkthroughView({
           {trimmedByPlaystyleCount > 0 && (
             <div className="mako-inset flex flex-wrap items-center justify-between gap-2 p-3 text-xs text-[var(--text-secondary)]">
               <span>
-                {trimmedByPlaystyleCount} Hard Mode / Postgame step(s) in this chapter are hidden in{' '}
-                <strong className="text-[var(--text-primary)]">{playstyleProgress.shortLabel}</strong>{' '}
-                mode (all permanent missables &amp; cutoff gates remain visible).
+                Your <strong className="text-[var(--text-primary)]">{playstyleProgress.shortLabel}</strong>{' '}
+                goal hides some extra steps. Cutoff reminders stay visible.
               </span>
               <button
                 type="button"
@@ -1993,8 +2046,7 @@ export function CampaignWalkthroughView({
               No Visible Steps in {chapterMeta.displayNumber}
             </p>
             <p className="text-xs text-[var(--text-secondary)]">
-              Your active Playstyle Mode, scope filters, or Hide Completed toggle are hiding{' '}
-              {chapterSteps.length} step(s) in this chapter.
+              Try clearing your filters or changing your guide goal to show more steps.
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2">
@@ -2022,7 +2074,7 @@ export function CampaignWalkthroughView({
                 onClick={handleResetScopes}
                 className="mako-btn-ghost mako-touch px-3.5 py-2 text-xs font-bold"
               >
-                Reset All Scopes
+                Reset Filters
               </button>
             )}
           </div>
@@ -2079,8 +2131,8 @@ export function CampaignWalkthroughView({
         noteKey={activeChapter >= 19 ? 'intermission-notes' : 'walkthrough-notes'}
         label={
           activeChapter >= 19
-            ? 'Episode INTERmission Tactical Notes'
-            : 'Campaign Walkthrough Tactical Notes'
+            ? 'Episode INTERmission Notes'
+            : 'Campaign Notes'
         }
       />
     </div>

@@ -76,7 +76,7 @@ export const ODD_JOBS: OddJobEntry[] = [
     objective:
       'Equip the gifted Assess Materia and Assess 2 distinct enemy types (e.g., Wererat and Gorger), then report back to Chadley.',
     reward: 'Unlocks Battle Intel Reports & Auto-Cure Materia in Chadley’s shop',
-    notes: 'Starts the 20-report Battle Intel progression required for Intelligence Agent and Top Secrets.',
+    notes: 'Bring the report back to Chadley to unlock Auto-Cure Materia, the first of 20 Battle Intel rewards.',
   },
   {
     id: 'job-05',
@@ -101,7 +101,7 @@ export const ODD_JOBS: OddJobEntry[] = [
       'Retrieve the Watch Security Key and defeat the Cerulean Drake inside the locked back room of the Abandoned Talagger Factory.',
     reward: 'Star Bracelet + full HP/MP recovery',
     notes:
-      'Cerulean Drake casts Icy Aura—an ideal Chapter Select target to learn Algid Aura once you unlock Enemy Skill Materia.',
+      'Cast Wind when Cerulean Drake takes off, and keep your distance during Icy Aura.',
   },
 
   // Chapter 8 — 6 Odd Jobs
@@ -129,7 +129,7 @@ export const ODD_JOBS: OddJobEntry[] = [
       'Destroy the Mark II Monodrives patrolling Nuts ’n’ Bolts Hills / Twilight Valley (match physical or magic attacks against their shifting shields).',
     reward: 'Protective Boots + full HP/MP recovery',
     hardModeManuscript: 'Telluric Scriptures Vol. V (Aerith — Mark II Monodrives)',
-    notes: 'Hard Mode manuscript drops on defeat even if you skip turning the job in to manage Aerith’s dress count.',
+    notes: 'If the shield is clear, use magic. If it flashes green, use physical attacks.',
   },
   {
     id: 'job-09',
@@ -266,7 +266,7 @@ export const ODD_JOBS: OddJobEntry[] = [
     reward: 'Sam’s Delivery Lifetime Pass (free Chocobo fast travel)',
     hardModeManuscript:
       'Sharpshooter’s Companion Vol. XI (Barret — Rust Drake) & Way of the Fist Vol. XI (Tifa — Trypapolises)',
-    notes: 'Awards TWO Hard Mode Manuscripts in one quest! Do this early for free fast travel across Ch. 14.',
+    notes: 'Do this job first so you can travel for free around the slums during Chapter 14.',
   },
   {
     id: 'job-19',
@@ -298,7 +298,7 @@ export const ODD_JOBS: OddJobEntry[] = [
       'Quest Start & Key: Speak with Damon outside Aerith’s house (or in front of the Sector 5 Church if Tomboy Bandit is already active), then complete Tomboy Bandit so Kyrie hands over Corneo’s Vault Key directly.',
       'Vault #1 — Steel Mountain (Sector 5): Head east past the Lesser Drakes to the Steel Mountain Chocobo Stop (east of Sector 5 Station) and open the red/gold dragon gate immediately north of the stop. Loot Prayer Materia (glowing orb on the ground), Ruby Tiara, Circlet, 3× Molotov Cocktails, 4× Adrenalines, 2× Moogle Medals, 2× Maiden’s Kisses, 3,000 Gil, and high-value Corneo boxes (Elixirs / Moogle Medals).',
       'Vault #2 — Collapsed Expressway (Sector 6): Fast-travel to Collapsed Expressway – Entrance, head east into the tunnel, and take the left (north) fork immediately inside the entrance to open the dragon gate for Diamond Tiara, 2× Moogle Medals, and Corneo boxes.',
-      'Vault #3 — Sewers (Former Disposal Area in the Old Trunk Line – Control Section): Water blocks the steps during your first pass. Continue the main Ch. 14 Sewer chase until you defeat Mischievous Shoat; right before following Leslie up the ladder, flip the console to the right of the ladder to drain the water. Backtrack down the cleared steps, defeat 2× Sahagins + Sahagin Prince (Hard Mode: Way of the Fist Vol. XII; roll away from Salientian Curse Toad AoE and punish Counterattack Mode with Fire), and loot Emerald Tiara, Elixir, and Enfeeblement Ring.',
+      'Vault #3 — Sewers (Former Disposal Area in the Old Trunk Line – Control Section): Follow Mischievous Shoat until you beat it. Before climbing the ladder after Leslie, use the console to the right of the ladder to drain the water. Go back down the stairs and beat the two Sahagins and Sahagin Prince. Roll clear of Salientian Curse to avoid becoming a Toad, and use Fire during Counterattack Mode. Open the chests for Emerald Tiara, Elixir, and Enfeeblement Ring.',
       'Sewer Backtracking Recovery (if missed): Re-enter the Sewers via the ladder near Don Corneo’s Mansion in the Urban Advancement District, proceed past the activated middle doors, and watch the minimap around Level 6 / Old Aqueduct for a left-side branch before the upper narrow duct (squeezing through that upper duct loops back to the entrance).',
       'Turn-In: After returning to the surface, hand all 3 Tiaras to Marle in Sector 6 Evergreen Park (Tifa’s former apartment landlady — NOT Mireille at Steel Mountain Lookout Point) for The Art of Swordplay Vol. III.',
     ],
@@ -378,7 +378,7 @@ export const ODD_JOBS: OddJobEntry[] = [
       'Win Trainee Pull-Ups to complete the Odd Job; continue to Amateur (Jay) for Magic Up Materia and Pro (Jules) for Champion Belt and Peeress of Pull-Ups.',
     reward: 'Way of the Fist Vol. III (Tifa, Any Difficulty) + Magic Up Materia (Amateur) + Champion Belt (Pro)',
     notes:
-      'Completing all 9 Ch. 14 Odd Jobs in a single Ch. 14 run triggers the Guardian Angel letter for Divine Gratitude and the second Elemental Materia (natural on a 24-job first pass; on Chapter Select cleanup, only Ch. 14’s 9 jobs are required).',
+      'Complete all nine Chapter 14 jobs during the same visit, then pick up the Guardian Angel letter on the way to the Wall for Divine Gratitude and the second Elemental Materia.'
   },
 ];
 
@@ -423,7 +423,7 @@ export const BRIDAL_DRESSES: BridalDressEntry[] = [
     sourceChapter: 8,
     requirement: 'Complete 0–2 Odd Jobs in Chapter 8.',
     lockInRule:
-      'You MUST finish all of Chapter 8 with 0–2 completed jobs so Chapter Select commits the new state, then play Chapter 9 through Aerith’s dress reveal.',
+      'Finish all of Chapter 8 with 0–2 completed jobs to save the result, then play Chapter 9 through Aerith’s dress reveal.',
   },
   {
     id: 'dress-05',

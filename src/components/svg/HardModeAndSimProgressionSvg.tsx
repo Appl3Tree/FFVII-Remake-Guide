@@ -11,7 +11,7 @@ export const HardModeAndSimProgressionSvg = memo(function HardModeAndSimProgress
     <div
       tabIndex={0}
       role="region"
-      aria-label="Hard Mode rules, Manuscript SP economy, and Combat Simulator progression schematic"
+      aria-label="Hard Mode rules, manuscripts, and Combat Simulator matches"
       className="overflow-x-auto pb-1"
     >
       <svg
@@ -22,11 +22,11 @@ export const HardModeAndSimProgressionSvg = memo(function HardModeAndSimProgress
         className="h-auto w-full min-w-[760px]"
       >
         <title id={titleId}>
-          Hard Mode Rules, Weapon Manuscript Economy, and Combat Simulator Progression
+          Hard Mode Rules, Weapon Manuscripts, and Combat Simulator Matches
         </title>
         <desc id={descId}>
           Endgame flow from Normal Clear into Hard Mode rules (no items, benches restore HP only,
-          MP recovery via Shinra boxes, Prayer, Chakra, and MP Drain), through 11 Colosseum, 7
+          healing with Prayer and Chakra, MP recovery from Shinra boxes and Soul Drain), through 11 Colosseum, 7
           Normal Sim, and 7 Hard Sim bouts plus 56 Base Manuscripts (Weapon Level 6 and 356 SP), to
           Chapter 17 Hard Top Secrets (Gotterdammerung), alongside Episode INTERmission (28 paired
           Manuscripts and Top Secrets Mk 0.5) unlocking the Base Chapter 17 Post-INTERmission
@@ -147,10 +147,10 @@ export const HardModeAndSimProgressionSvg = memo(function HardModeAndSimProgress
           • Benches restore HP only
         </text>
         <text x="32" y="148" fill="var(--text-primary)" fontSize="10.5">
-          • MP: Boxes · Prayer · Chakra
+          • Heal: Prayer or Chakra
         </text>
         <text x="42" y="164" fill="var(--text-muted)" fontSize="10">
-          Soul Drain · MP Absorption
+          MP: Boxes · Soul Drain · MP Absorption
         </text>
 
         {/* Arrow 1 -> 2 */}

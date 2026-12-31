@@ -1,6 +1,6 @@
 # Final Fantasy VII Remake Intergrade — Multi-Source Content Verification Log
 
-Every count, branch point, dress rule, resolution formula, Hard Mode rule, Music Disc, Battle Intel report, Manuscript, Simulator bout, Enemy Intel record, Weapon/Armor/Accessory/Materia/Shop entry, and Achievement/Trophy condition in `FFVII-Remake-Guide` was cross-verified across at least two independent authoritative sources.
+The following sources cover the guide’s counts, route choices, combat, collectibles, gear, and trophies. See **Unknown / Unverified Data** for source conflicts and details that have not been confirmed.
 
 ---
 
@@ -30,6 +30,22 @@ Every count, branch point, dress rule, resolution formula, Hard Mode rule, Music
 
 ---
 
+## Unknown / Unverified Data
+
+| Data | What is unresolved, and what the guide shows |
+| --- | --- |
+| **Base Chapter 14 Elixir price at the Moogle Emporium** (`item-06`, `shop-moogle-emporium`) | [Final Fantasy Wiki](https://finalfantasy.fandom.com/wiki/Final_Fantasy_VII_Remake_shops) lists **9 Moogle Medals**; [Lost_Nemo10](https://gamefaqs.gamespot.com/pc/344542-final-fantasy-vii-remake-intergrade/faqs/78875/shops) and [DigitalTQ](https://www.digitaltq.com/final-fantasy-vii-remake-moogle-emporium-moogle-medals) list **8**. No in-game comparison established whether the price differs by edition. The guide retains the Medal currency and unlimited Chapter 14 stock, but asks players to check the actual price. The INTERmission sources and prices are unaffected. |
+| **INTERmission Chapter 1 Northern Junk Shop rotation odds** (`shop-dlc-junk-set-1`–`4`, `step-25`) | The earlier estimates of **~30% each for Sets 1–3** and **~10% for Set 4** come from the 20-refresh sample in [Auron402’s INTERmission guide](https://gamefaqs.gamespot.com/ps5/314233-final-fantasy-vii-remake-intergrade/faqs/80554/chapter-1-wutais-finest-part-2). The sample does not establish the exact rates or the number of refreshes needed. The guide retains the stock and prices for all four sets and the trick of forfeiting a Fort Condor match to refresh stock. |
+| **Honeybee Inn stage grade for Andrea’s Earrings / Dancing Queen (Chapter 9)** (`step-12`) | The previous estimate of **26 or more Greats out of 28** is not a confirmed minimum; no exact score formula was established. Save before the performance and aim for Great on as many prompts as possible. The confirmed Music Disc #26 requirement of **10 Greats in practice** is unchanged. |
+| **Specimen H0512 Sleep and H0512-OPT β Apoptosis (Chapter 16)** (`step-20`, `ei-087`, `ei-088`, `es-02`) | Lost_Nemo10’s Chapter 16 combat tables list that Sleep works on the boss in the opening phase and that the β helper’s Apoptosis can teach Self-Destruct. The Wiki pages do not explicitly list those two details. The guide retains the reported tactics and the earlier Smogger route for learning Self-Destruct. |
+| **Exact enemy HP by encounter and difficulty** | The Enemy Intel catalog covers all 163 entries but does not include a verified per-difficulty HP table. Battle stats and phases can differ between story and simulator versions. No HP value is guessed or displayed; the documented weaknesses, immunities, drops, steals, and battle tips remain available. |
+
+### Walkthrough Unlock References
+
+- **Base Chapters 1–3:** [Gamer Guides’ Chapter 1 walkthrough](https://www.gamerguides.com/final-fantasy-vii-remake-intergrade/guide/main-scenario/chapter-1) covers the starting combat and the Sweeper’s stagger lesson. [Chapter 2](https://www.gamerguides.com/final-fantasy-vii-remake-intergrade/guide/main-scenario/chapter-2/fateful-encounters) covers Jessie’s Healing Materia and the Materia & Equipment menu. [PowerPyx’s Chapter 3 walkthrough](https://www.powerpyx.com/final-fantasy-7-vii-remake-chapter-3-home-sweet-slum-walkthrough/) places Biggs’s weapon lesson before Iron Blade, and Assess after meeting Chadley by Wymer.
+- **Base Chapters 8, 9, and 13:** [Battle Intel reports](https://www.powerpyx.com/final-fantasy-7-vii-remake-how-to-get-all-battle-intel-reports) place Shiva’s first VR battle in Chapter 8. [Colosseum availability](https://teachmetogame.com/rpg/ff7-remake-colosseum-combat-simulator) distinguishes Chapter 9’s first-visit Aerith vs. Wild Animals from the replay-only Aerith vs. Shinra Thugs and its Vol. II manuscript. [Enemy Skill locations](https://www.powerpyx.com/final-fantasy-7-vii-remake-all-enemy-skills-locations) identify Chapter 13 as the first chance to buy the Materia.
+- **INTERmission Chapter 1:** [Gamer Guides’ Sector 7 walkthrough](https://www.gamerguides.com/final-fantasy-vii-remake-intergrade/guide/intermission-dlc/chapter-1-wutais-finest/sector-7-slums) places Sonon joining after the clinic visit; [IGN’s Ramuh guide](https://www.ign.com/wikis/final-fantasy-7-remake/How_to_Beat_Ramuh_-_Boss_Guide_and_Tips) describes the L2 controls and slower ATB charging while Synergized.
+
 ## Verified Counts & Discrepancy Resolutions
 
 1. **Platform Availability & Achievement/Trophy Breakdown (`63` Intergrade vs. `54` PS4 Base):**
@@ -49,7 +65,7 @@ Every count, branch point, dress rule, resolution formula, Hard Mode rule, Music
    - **Ribbon** exists in *Episode INTERmission* (Ch. 2 chest during *The Scent of Materia*), not Base Campaign.
    - **PowerPyx Armor Miscategorization Resolved:** `Bulletproof Vest`, `Supernatural Wristguards`, `Protective Boots`, `Enfeeblement Ring`, and `Timeworn Talisman` are **Accessories** (per FF Wiki, GameFAQs, and Game8), not Armor.
    - **Synergy Materia (Intergrade Buff):** Costs **0 ATB and 0 MP** in Intergrade (vs. consuming ATB/MP on PS4).
-   - **Moogle Emporium Elixir Conflict:** FF Wiki reports `9` Moogle Medals vs. GameFAQs `8` Medals — noted cleanly as `8–9 Moogle Medals (check in-game display)`.
+   - **Moogle Emporium Elixir:** Moggie starts offering unlimited Elixirs in Chapter 14. For the disputed Medal price, see **Unknown / Unverified Data**.
 4. **Postgame Chapter Select Multipliers & Lock-In Trap:**
    - **2× EXP / 3× AP** confirmed by PowerPyx and GameFAQs #78459 (correcting FF Wiki's swapped `3× EXP / 2× AP`).
    - Items, chests, Music Discs, Weapons, Battle Intel, Enemy Skills, and Manuscripts save **immediately** upon acquisition; **Dress & Resolution choices ONLY lock in when completing the full source chapter** (Ch. 3 for Tifa, Ch. 8 for Aerith, Ch. 9 for Cloud, Ch. 10 for tiebreak).

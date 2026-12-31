@@ -664,7 +664,7 @@ export const FF7R_ACHIEVEMENTS: AchievementEntry[] = [
     psGrade: 'Silver',
     tag: 'Collectible',
     guideTip:
-      'Collect all 31 Base Music Discs. Chapter Select shows remaining discs per chapter; do not forget Disc #26 from the Ch. 9 dance tutorial or free Disc #31 from the Ch. 16 63F Jukebox.',
+      'Collect all 31 Base Music Discs. Do not forget Disc #26 from the Ch. 9 dance tutorial or the free Disc #31 from the Ch. 16 63F Jukebox—any missed discs can be picked up on a replay.',
     targetView: 'collectibles',
     targetChapter: 16,
     targetAnchorId: 'disc-31',
@@ -720,7 +720,7 @@ export const FF7R_ACHIEVEMENTS: AchievementEntry[] = [
     psGrade: 'Silver',
     tag: 'Collectible',
     guideTip:
-      'Master all 24 Base weapon abilities (6 each for Cloud, Barret, Tifa, and Aerith). Do not miss stealing Aerith’s Bladed Staff from Eligor in Chapter 11 (recoverable via Chapter Select).',
+      'Master all 24 Base weapon abilities (6 each for Cloud, Barret, Tifa, and Aerith). Do not miss stealing Aerith’s Bladed Staff from Eligor in Chapter 11 (if missed, you will need a Chapter 11 replay).',
     targetView: 'arsenal',
     targetAnchorId: 'wpn-01',
   },

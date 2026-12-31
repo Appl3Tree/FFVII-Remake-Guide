@@ -192,10 +192,9 @@ export function CommandHubView({
         <div className="flex flex-col gap-4 px-4 py-4 sm:px-6 sm:py-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 space-y-2.5">
             <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
-              Complete 100% Play Log and completion route spanning the Base Campaign (Ch. 1–18),
-              Episode INTERmission (DLC Ch. 1–2), Hard Mode Manuscripts, Bridal Dress &amp;
-              Chapter 14 Resolution lock-ins, Enemy Intel Bestiary, and Shinra Combat Simulator
-              trials—with inline step dossiers so you never lose your place.
+              Follow the main story and Episode INTERmission one chapter at a time. Find out what
+              to pick up before you leave each area, or use the checklists to work toward every
+              trophy and a full Play Log.
             </p>
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-semibold text-[var(--text-muted)]">
               <span className="inline-flex items-center gap-1.5">
@@ -209,7 +208,7 @@ export function CommandHubView({
                 <MateriaOrbIcon tone="support" className="h-3.5 w-3.5" />
                 <MateriaOrbIcon tone="complete" className="h-3.5 w-3.5" />
                 <MateriaOrbIcon tone="summon" className="h-3.5 w-3.5" />
-                <span className="ml-0.5">5 Canonical Materia Colors</span>
+                <span className="ml-0.5">Five Materia Colors</span>
               </span>
             </div>
           </div>
@@ -252,10 +251,10 @@ export function CommandHubView({
             className="inline-flex items-center gap-2 font-hud text-base font-bold uppercase tracking-wider text-[var(--text-primary)]"
           >
             <Monitor className="h-4 w-4 text-[var(--accent-cyan-strong)]" aria-hidden="true" />
-            <span>Platform &amp; Edition Target</span>
+            <span>Choose Your Version</span>
           </h2>
           <span className="font-mono text-xs text-[var(--text-muted)]">
-            Adjusts Trophy / Bestiary / Play Log totals live
+            See the checklist totals for the version you play
           </span>
         </div>
 
@@ -737,7 +736,7 @@ export function CommandHubView({
                 className="h-5 w-5 text-[var(--accent-crimson-strong)]"
                 aria-hidden="true"
               />
-              <span>Critical Cutoffs &amp; Tactical Watchpoints</span>
+              <span>Missable Items &amp; Important Choices</span>
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
               Confirm these 8 verified progression traps before locking a chapter or toggling 2026
@@ -842,13 +841,12 @@ export function CommandHubView({
             id="hub-schematic-heading"
             className="font-hud text-lg font-bold uppercase tracking-wider text-[var(--text-primary)]"
           >
-            Chapter Select Persistence &amp; Dress Lock-In Schematic
+            What Carries Over When You Replay a Chapter
           </h2>
           <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
-            Inventory items, materia, Music Discs, Battle Intel, and Hard Mode Manuscripts save
-            immediately when obtained. Narrative branch flags—Tifa’s Ch. 3 dress, Aerith’s Ch. 8
-            dress, Cloud’s Ch. 9 Sam/Madam M route, and the Ch. 10 wake-first tiebreaker—only
-            commit when you complete the entire source chapter.
+            Items, Materia, Music Discs, Battle Intel, and manuscripts save right away. To save
+            a new outfit choice, a different set of jobs, or the choice of who Cloud wakes first,
+            finish the chapter where you made that choice before starting another.
           </p>
         </div>
         <ChapterSelectAndDressSvg />
@@ -862,11 +860,10 @@ export function CommandHubView({
               id="hub-chapters-heading"
               className="font-hud text-lg font-bold uppercase tracking-wider text-[var(--text-primary)]"
             >
-              20-Chapter Sector Matrix
+              Chapter List
             </h2>
             <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-              Select any chapter plate to open its step-by-step walkthrough and inline enemy, job,
-              collectible, and Hard Mode dossiers.
+              Open any chapter for step-by-step directions, boss tips, and things to collect.
             </p>
           </div>
           <span className="mako-badge-teal rounded-[2px] px-2.5 py-1 font-mono text-xs font-bold">
@@ -910,9 +907,9 @@ export function CommandHubView({
                             {ch.musicDiscsCount} Discs
                           </span>
                         )}
-                        {ch.manuscriptsCount > 0 && (
+                        {(state.checked['step-23'] || state.checked['ach-19']) && ch.manuscriptsCount > 0 && (
                           <span className="mako-badge-muted rounded-[2px] px-1.5 py-0.5 font-bold">
-                            {ch.manuscriptsCount} MS
+                            {ch.manuscriptsCount} Manuscripts
                           </span>
                         )}
                       </div>
@@ -972,9 +969,11 @@ export function CommandHubView({
                       <span className="mako-badge-violet rounded-[2px] px-2 py-0.5 font-mono text-xs font-bold">
                         {ch.displayNumber}
                       </span>
-                      <span className="mako-badge-muted rounded-[2px] px-2 py-0.5 font-mono text-[10px] font-bold">
-                        {ch.manuscriptsCount} Hard Books
-                      </span>
+                      {(state.checked['step-27'] || state.checked['ach-56']) && (
+                        <span className="mako-badge-muted rounded-[2px] px-2 py-0.5 font-mono text-[10px] font-bold">
+                          {ch.manuscriptsCount} Manuscripts
+                        </span>
+                      )}
                     </div>
                     <p className="font-hud text-base font-bold leading-snug text-[var(--text-primary)]">
                       <SpoilerText

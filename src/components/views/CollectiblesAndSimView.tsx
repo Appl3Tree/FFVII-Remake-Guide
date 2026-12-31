@@ -1337,7 +1337,7 @@ export function CollectiblesAndSimView({
                 <span>100% Play Log Master Reference &amp; Chapter Select Save-Lock Rules</span>
               </h2>
               <span className="mako-badge-teal rounded-[2px] px-2.5 py-1 font-mono text-xs font-bold">
-                PS4 vs. Intergrade Verified
+                PS4 &amp; Intergrade
               </span>
             </div>
 
@@ -1349,7 +1349,7 @@ export function CollectiblesAndSimView({
             <div className="mako-callout-amber space-y-1.5 p-3.5 text-xs">
               <p className="inline-flex items-center gap-1.5 font-hud text-sm font-bold uppercase tracking-wide text-[var(--accent-amber-strong)]">
                 <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-                <span>Chapter Select &amp; Hard Mode Persistence Rules</span>
+                <span>Chapter Select &amp; Hard Mode Rules</span>
               </p>
               <ul className="space-y-1 pl-4 text-[var(--text-primary)]">
                 {PLAY_LOG_CHECKLIST.chapterSelectRules.map((rule) => (
@@ -1365,7 +1365,7 @@ export function CollectiblesAndSimView({
           <section className="mako-plate space-y-3 p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-hud text-base font-bold uppercase tracking-wider text-[var(--accent-mako-strong)]">
-                Base Game Play Log (15 Verified Rows — PS4 vs. Intergrade)
+                Base Game Play Log (15 Categories)
               </h3>
               <span className="font-mono text-xs text-[var(--text-muted)]">
                 Violet cells mark Intergrade additions
@@ -1456,10 +1456,10 @@ export function CollectiblesAndSimView({
           <section className="mako-plate space-y-3 p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-hud text-base font-bold uppercase tracking-wider text-[var(--accent-violet-strong)]">
-                Episode INTERmission Play Log &amp; 100% Completion Reference
+                Episode INTERmission Play Log &amp; Checklist
               </h3>
               <span className="mako-badge-violet rounded-[2px] px-2 py-0.5 font-mono text-xs font-bold">
-                Separate Clear-Save Ledger
+                Separate From the Base Game
               </span>
             </div>
 
@@ -1477,7 +1477,7 @@ export function CollectiblesAndSimView({
                       Intergrade Target
                     </th>
                     <th scope="col" className="px-3 py-2.5">
-                      Ledger Status
+                      Where It’s Counted
                     </th>
                     <th scope="col" className="px-3 py-2.5">
                       Notes
@@ -1525,7 +1525,7 @@ export function CollectiblesAndSimView({
       <ScratchpadBox
         noteKey="sim-loadouts"
         label="Hard Mode & Combat Simulator Loadout Notes"
-        placeholder="Record Materia builds for Top Secrets, Bahamut + Ifrit, INTERmission Sim, and Hard Mode boss MP routing…"
+        placeholder="Write down the gear and Materia you want to bring to a battle…"
       />
     </div>
   );

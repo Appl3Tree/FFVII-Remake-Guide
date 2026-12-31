@@ -14,17 +14,14 @@ export const BossQuickCardPanel = memo(function BossQuickCardPanel({
 
   return (
     <section
-      aria-label="Mid-combat Boss Quick-Cards"
+      aria-label="Boss tips"
       className="space-y-2.5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="inline-flex items-center gap-1.5 font-hud text-xs font-bold uppercase tracking-widest text-[var(--accent-crimson-strong)]">
           <Target className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>Mid-Combat Boss Quick-Card{cards.length > 1 ? 's' : ''}</span>
+          <span>Boss Tips</span>
         </p>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-          At-a-Glance Combat HUD
-        </span>
       </div>
 
       <div className={cards.length > 1 ? 'grid gap-3 xl:grid-cols-2' : 'space-y-3'}>
@@ -49,12 +46,7 @@ export const BossQuickCardPanel = memo(function BossQuickCardPanel({
               <div className="flex flex-wrap items-center gap-1.5">
                 {card.highlightSteal && (
                   <span className="mako-badge-crimson rounded-[2px] px-2 py-0.5 font-mono text-[10px] font-bold uppercase">
-                    Key Steal / Trap
-                  </span>
-                )}
-                {card.enemyIntelId && (
-                  <span className="mako-badge-muted rounded-[2px] px-1.5 py-0.5 font-mono text-[10px] font-bold">
-                    {card.enemyIntelId.toUpperCase()}
+                    Don’t Miss
                   </span>
                 )}
               </div>
@@ -81,24 +73,22 @@ export const BossQuickCardPanel = memo(function BossQuickCardPanel({
                 </dd>
               </div>
 
-              <div
-                className={`space-y-0.5 p-2 ${
-                  card.highlightSteal ? 'mako-callout-crimson' : 'mako-inset'
-                }`}
-              >
-                <dt className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
-                  <Hand className="h-3 w-3 shrink-0" aria-hidden="true" />
-                  <span>Must-Steal / Assess</span>
-                </dt>
-                <dd className="font-semibold leading-snug text-[var(--text-primary)]">
-                  <SpoilerText text={card.mustStealOrAssess} spoilerSafe={spoilerSafe} allowReveal />
-                </dd>
-              </div>
+              {card.mustStealOrAssess && (
+                <div className={`space-y-0.5 p-2 ${card.highlightSteal ? 'mako-callout-crimson' : 'mako-inset'}`}>
+                  <dt className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
+                    <Hand className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <span>Things to Check</span>
+                  </dt>
+                  <dd className="font-semibold leading-snug text-[var(--text-primary)]">
+                    <SpoilerText text={card.mustStealOrAssess} spoilerSafe={spoilerSafe} allowReveal />
+                  </dd>
+                </div>
+              )}
 
               <div className="mako-inset space-y-0.5 p-2">
                 <dt className="inline-flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-mako-strong)]">
                   <Target className="h-3 w-3 shrink-0" aria-hidden="true" />
-                  <span>Stagger Trigger</span>
+                  <span>How to Stagger</span>
                 </dt>
                 <dd className="leading-snug text-[var(--text-primary)]">
                   <SpoilerText text={card.staggerTrigger} spoilerSafe={spoilerSafe} allowReveal />
@@ -120,7 +110,7 @@ export const BossQuickCardPanel = memo(function BossQuickCardPanel({
               )}
               <p className="leading-snug">
                 <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-crimson-strong)]">
-                  Kill-Move Warning:{' '}
+                  Watch Out:{' '}
                 </span>
                 <span className="font-semibold">
                   <SpoilerText text={card.killMoveWarning} spoilerSafe={spoilerSafe} allowReveal />

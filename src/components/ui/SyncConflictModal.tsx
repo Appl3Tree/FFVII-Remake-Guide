@@ -49,7 +49,7 @@ export function SyncConflictModal() {
       onClose={() => {}}
       closeDisabled={true}
       title="Choose How to Combine Your Progress"
-      subtitle="We found different Midgar HUD progress on this device and in your cloud save. Pick how you want to continue."
+      subtitle="The progress saved on this device is different from your cloud save. Choose what to keep."
       maxWidthClass="max-w-2xl"
     >
       <div className="space-y-4">
@@ -115,19 +115,18 @@ export function SyncConflictModal() {
 
         {conflict.differingNoteKeys.length > 0 && (
           <p className="text-xs text-[var(--text-secondary)]">
-            <span className="font-bold text-[var(--text-primary)]">Differing Notes: </span>
-            {conflict.differingNoteKeys.length} tactical note section
-            {conflict.differingNoteKeys.length === 1 ? '' : 's'} differ between this device and the
-            cloud. Merging keeps both sides cleanly.
+            {conflict.differingNoteKeys.length}{' '}
+            {conflict.differingNoteKeys.length === 1 ? 'note differs' : 'notes differ'}. Choose
+            Combine Progress to keep both versions.
           </p>
         )}
 
         {conflict.differingWatchpointIds.length > 0 && (
           <p className="text-xs text-[var(--text-secondary)]">
             <span className="font-bold text-[var(--text-primary)]">Reviewed Cutoff Alerts: </span>
-            {conflict.differingWatchpointIds.length} critical watchpoint review
-            {conflict.differingWatchpointIds.length === 1 ? ' mark differs' : ' marks differ'}{' '}
-            between this device and the cloud. Merging preserves all reviewed alerts.
+            {conflict.differingWatchpointIds.length}{' '}
+            {conflict.differingWatchpointIds.length === 1 ? 'reminder differs' : 'reminders differ'}.
+            Combining progress keeps every reminder you’ve marked as reviewed.
           </p>
         )}
 
@@ -139,7 +138,7 @@ export function SyncConflictModal() {
             className="mako-btn-primary mako-touch inline-flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs"
           >
             <GitMerge className="h-4 w-4" aria-hidden="true" />
-            <span>{busyChoice === 'merge' ? 'Merging…' : 'Merge Both (Recommended)'}</span>
+            <span>{busyChoice === 'merge' ? 'Combining…' : 'Combine Progress (Recommended)'}</span>
           </button>
           <button
             type="button"

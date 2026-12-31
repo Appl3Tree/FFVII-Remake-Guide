@@ -177,7 +177,7 @@ export const WEAPONS: WeaponEntry[] = [
     character: 'Tifa',
     name: 'Purple Pain',
     ability: 'True Strike',
-    acquisition: 'Ch. 16 purple chest during solo Tifa’s Shinra Building lobby light-fixture and monkey-bar traversal.',
+    acquisition: 'Ch. 16 purple chest during solo Tifa’s Shinra Building lobby light-fixture and monkey-bar climb.',
   },
 
   // Aerith (6)
@@ -226,7 +226,7 @@ export const WEAPONS: WeaponEntry[] = [
     ability: 'Lustrous Shield',
     acquisition: 'Ch. 11 — Steal from Eligor (Train Graveyard Switchyard final boss).',
     stealWarning:
-      'CRITICAL MISSABLE STEAL: Bladed Staff is ONLY obtained by using Steal Materia on Eligor in Ch. 11. It never appears in later shops — if missed, you must replay Ch. 11 via Chapter Select.',
+      'CRITICAL MISSABLE STEAL: Bladed Staff is only obtained by using Steal Materia on Eligor in Ch. 11. It never appears in later shops—restart from the pre-battle checkpoint if you forgot Steal, or come back to Ch. 11 on a replay.',
   },
   {
     id: 'wpn-24',
@@ -1399,7 +1399,7 @@ export const ITEMS: ItemEntry[] = [
     category: 'Recovery & Status',
     campaign: 'Base & INTERmission',
     effect: 'Fully restores both HP and MP to one ally (disabled in Hard Mode combat).',
-    sources: 'Ch. 14 Moogle Emporium (8–9 Moogle Medals); INTERmission Junk Shop Set 4 (1,000 Gil, stock 1); Old Snapper Rank 5 (5 Condor Coins); Whack-a-Box 10,000 pts; boss drops/steals.',
+    sources: 'Ch. 14 Moogle Emporium (Moogle Medals); INTERmission Junk Shop Set 4 (1,000 Gil, stock 1); Old Snapper Rank 5 (5 Condor Coins); Whack-a-Box 10,000 pts; boss drops/steals.',
     bestiarySources: ['Roche', 'Horned Cripshay', 'Levrikon'],
   },
   {
@@ -1887,7 +1887,7 @@ export const SHOPS: ShopEntry[] = [
       { item: 'Gold Saucer (Music Disc #20)', price: '1 Moogle Medal', notes: 'Stock: 1' },
       { item: 'Ether', price: '2 Moogle Medals', notes: 'Stock: 12' },
       { item: 'Turbo Ether', price: '4 Moogle Medals', notes: 'Unlimited (Ch. 14)' },
-      { item: 'Elixir', price: '8–9 Moogle Medals', notes: 'Unlimited (Ch. 14); 8 vs. 9 Medal discrepancy across guides — check in-game display' },
+      { item: 'Elixir', price: 'Moogle Medals (check shop)', notes: 'Unlimited in Ch. 14; check the shop price in-game before spending medals.' },
       { item: 'Silver Staff (Aerith)', price: '2 Moogle Medals', notes: 'Stock: 1' },
       { item: 'Steel Pincers (Barret)', price: '7 Moogle Medals', notes: 'Stock: 1 (Ch. 14)' },
       { item: 'Whistlewind Scarf', price: '3 Moogle Medals', notes: 'Stock: 1' },
@@ -1908,7 +1908,7 @@ export const SHOPS: ShopEntry[] = [
     name: 'INTERmission Junk Shop — Rotation Set 1',
     campaign: 'INTERmission',
     availability: 'DLC Ch. 1 (Northern Sector 7 Slums Junk Shop)',
-    notes: 'Rotation Trick (~30% roll rate): Start any Fort Condor match (e.g., Jessie) and immediately forfeit to rotate the Junk Shop inventory!',
+    notes: 'Start a Fort Condor match (for example, against Jessie) and forfeit to refresh the Junk Shop inventory.',
     stock: [
       { item: 'Potion (30% Off)', price: '15 Gil', notes: 'Unlimited across all 4 sets' },
       { item: 'Ether', price: '100 Gil' },
@@ -1921,7 +1921,7 @@ export const SHOPS: ShopEntry[] = [
     name: 'INTERmission Junk Shop — Rotation Set 2',
     campaign: 'INTERmission',
     availability: 'DLC Ch. 1 (Northern Sector 7 Slums Junk Shop)',
-    notes: 'ONLY source of HP Absorption Materia in INTERmission (~30% roll rate) — also carries BOTH M.O.T.H. Unit & Security Officer Barracks!',
+    notes: 'This is the only place to buy HP Absorption Materia in INTERmission. This set also stocks M.O.T.H. Unit and Security Officer Barracks.',
     stock: [
       { item: 'Potion (30% Off)', price: '15 Gil', notes: 'Unlimited across all 4 sets' },
       { item: 'Hi-Potion', price: '100 Gil' },
@@ -1936,7 +1936,7 @@ export const SHOPS: ShopEntry[] = [
     name: 'INTERmission Junk Shop — Rotation Set 3',
     campaign: 'INTERmission',
     availability: 'DLC Ch. 1 (Northern Sector 7 Slums Junk Shop)',
-    notes: 'ONLY source of MP Absorption Materia in INTERmission (~30% roll rate) — carries both Missile Launcher & Security Officer Barracks.',
+    notes: 'This is the only place to buy MP Absorption Materia in INTERmission. This set also stocks Missile Launcher and Security Officer Barracks.',
     stock: [
       { item: 'Potion (30% Off)', price: '15 Gil', notes: 'Unlimited across all 4 sets' },
       { item: 'Phoenix Down', price: '300 Gil' },
@@ -1951,11 +1951,11 @@ export const SHOPS: ShopEntry[] = [
     name: 'INTERmission Junk Shop — Rotation Set 4',
     campaign: 'INTERmission',
     availability: 'DLC Ch. 1 (Northern Sector 7 Slums Junk Shop)',
-    notes: 'Rare roll (~10% appearance rate — expect ~10–20 Fort Condor forfeit cycles!): ONLY source of Luck Up Materia in INTERmission, plus 1-stock Elixir, Missile Launcher, M.O.T.H. Unit, and all three 8,000 Gil endgame armors.',
+    notes: 'This set shows up less often. It is the only place to buy Luck Up Materia in INTERmission and also stocks one Elixir, Missile Launcher, M.O.T.H. Unit, and all three 8,000 Gil armors.',
     stock: [
       { item: 'Potion (30% Off)', price: '15 Gil', notes: 'Unlimited across all 4 sets' },
       { item: 'Elixir', price: '1,000 Gil', notes: 'Stock: 1' },
-      { item: 'Luck Up Materia', price: '1,000 Gil', notes: 'Only INTERmission Luck Up source (~10% set roll!)' },
+      { item: 'Luck Up Materia', price: '1,000 Gil', notes: 'Only available in Set 4' },
       { item: 'Force Bracelet', price: '8,000 Gil' },
       { item: 'Iron Maiden', price: '8,000 Gil' },
       { item: 'Astral Cuff', price: '8,000 Gil' },

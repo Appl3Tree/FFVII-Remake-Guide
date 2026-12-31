@@ -7,25 +7,22 @@ const RECOVERY_META: Record<
   { label: string; shortLabel: string; badgeClass: string; title: string }
 > = {
   'chapter-select': {
-    label: 'Chapter Select Recoverable',
-    shortLabel: 'Ch. Select Recoverable',
+    label: 'Can Pick Up on Replay',
+    shortLabel: 'Can Replay',
     badgeClass: 'mako-badge-cyan',
-    title:
-      'Zero permanent lockout — recoverable anytime via postgame Chapter Select (items, discs, weapons & intel save immediately on acquisition).',
+    title: 'You can come back on a later run. Items, discs, weapons, and Enemy Intel save when you get them.',
   },
   'single-run-lockin': {
-    label: 'Single-Run Lock-In · Ch. Select Recoverable',
-    shortLabel: 'Single-Run Lock-In',
+    label: 'Complete in One Run',
+    shortLabel: 'One Run',
     badgeClass: 'mako-badge-amber',
-    title:
-      'Locks in only upon completing the full chapter / single run, but remains 100% recoverable via a full Chapter Select replay.',
+    title: 'Finish these tasks or choices in the same run of the chapter.',
   },
   'permanent-save-trap': {
     label: 'Permanent Save Trap',
     shortLabel: 'Permanent Trap',
     badgeClass: 'mako-badge-crimson',
-    title:
-      'Irreversible on the active save file — resolve before toggling this assist.',
+    title: 'Follow this warning before turning on the assist. You can’t undo its effect on this save.',
   },
 };
 

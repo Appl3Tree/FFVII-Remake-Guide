@@ -121,7 +121,7 @@ export const BossLoadoutBody = memo(function BossLoadoutBody({
               </div>
               <div className="border-t border-[var(--border-subtle)] pt-1">
                 <dt className="font-semibold text-[var(--accent-cyan-strong)]">
-                  Materia &amp; Links:
+                  Materia to Equip:
                 </dt>
                 <dd className="text-[var(--text-primary)]">
                   <SpoilerText text={member.materia} spoilerSafe={spoilerSafe} allowReveal />
@@ -135,7 +135,7 @@ export const BossLoadoutBody = memo(function BossLoadoutBody({
       <div className="mako-callout-cyan space-y-1.5 p-3 text-[var(--text-primary)]">
         <p className="inline-flex items-center gap-1.5 font-hud text-xs font-bold uppercase tracking-wider text-[var(--accent-cyan-strong)]">
           <Target className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          <span>Tactical Loop &amp; Phase Rules</span>
+          <span>How to Fight</span>
         </p>
         <ol className="list-decimal space-y-1.5 pl-5 leading-relaxed">
           {loadout.tacticalLoop.map((phaseText, idx) => (
@@ -148,7 +148,7 @@ export const BossLoadoutBody = memo(function BossLoadoutBody({
 
       {loadout.note && (
         <div className="mako-callout-amber p-2.5 leading-relaxed text-[var(--text-primary)]">
-          <span className="font-bold text-[var(--accent-amber-strong)]">Tactical Note: </span>
+          <span className="font-bold text-[var(--accent-amber-strong)]">Tip: </span>
           <SpoilerText text={loadout.note} spoilerSafe={spoilerSafe} allowReveal />
         </div>
       )}
@@ -159,9 +159,11 @@ export const BossLoadoutBody = memo(function BossLoadoutBody({
 export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
   entry,
   spoilerSafe,
+  showAllEncounters = true,
 }: {
   entry: EnemyIntelEntry;
   spoilerSafe?: boolean;
+  showAllEncounters?: boolean;
 }) {
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
@@ -185,10 +187,10 @@ export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
             Intergrade Only
           </span>
         )}
-        {entry.hardModeOnly && (
+        {showAllEncounters && entry.hardModeOnly && (
           <span className="mako-badge-amber rounded-[2px] px-2 py-0.5 font-bold">Hard Mode</span>
         )}
-        {entry.enemySkill && (
+        {showAllEncounters && entry.enemySkill && (
           <span className="mako-badge-cyan rounded-[2px] px-2 py-0.5 font-bold">
             Enemy Skill: {entry.enemySkill}
           </span>
@@ -196,16 +198,16 @@ export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
       </div>
 
       <dl className="grid gap-1.5 sm:grid-cols-2">
-        <div>
-          <dt className="font-semibold text-[var(--text-primary)]">Chapters / Encounters</dt>
-          <dd>
-            <SpoilerText text={entry.chapters} spoilerSafe={spoilerSafe} allowReveal />
-          </dd>
-        </div>
+        {showAllEncounters && (
+          <div>
+            <dt className="font-semibold text-[var(--text-primary)]">Where to Find It</dt>
+            <dd><SpoilerText text={entry.chapters} spoilerSafe={spoilerSafe} allowReveal /></dd>
+          </div>
+        )}
         <div>
           <dt className="inline-flex items-center gap-1 font-semibold text-[var(--text-primary)]">
             <Flame className="h-3.5 w-3.5 text-[var(--accent-amber-strong)]" aria-hidden="true" />
-            <span>Elemental &amp; Damage Affinities</span>
+            <span>Weaknesses &amp; Resistances</span>
           </dt>
           <dd>
             <SpoilerText text={entry.weaknessesAndAffinities} spoilerSafe={spoilerSafe} />
@@ -218,15 +220,15 @@ export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
           </dt>
           <dd>{entry.statusImmunities}</dd>
         </div>
-        <div>
-          <dt className="font-semibold text-[var(--text-primary)]">Drops &amp; Steal</dt>
-          <dd>
-            <SpoilerText text={entry.dropsAndSteal} spoilerSafe={spoilerSafe} />
-          </dd>
-        </div>
+        {showAllEncounters && (
+          <div>
+            <dt className="font-semibold text-[var(--text-primary)]">Drops &amp; Steal</dt>
+            <dd><SpoilerText text={entry.dropsAndSteal} spoilerSafe={spoilerSafe} /></dd>
+          </div>
+        )}
       </dl>
 
-      {entry.criticalSteal && (
+      {showAllEncounters && entry.criticalSteal && (
         <div className="mako-callout-crimson flex items-start gap-2 p-2.5 text-[var(--text-primary)]">
           <AlertTriangle
             className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-crimson-strong)]"
@@ -238,16 +240,17 @@ export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
         </div>
       )}
 
-      <div className="mako-callout-cyan p-2.5 text-[var(--text-primary)]">
-        <p className="leading-relaxed">
-          <Target
-            className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-cyan-strong)]"
-            aria-hidden="true"
-          />
-          <span className="font-bold text-[var(--accent-cyan-strong)]">Assess / Stagger: </span>
-          <SpoilerText text={entry.staggerMechanics} spoilerSafe={spoilerSafe} allowReveal />
-        </p>
-      </div>
+      {showAllEncounters ? (
+        <div className="mako-callout-cyan p-2.5 text-[var(--text-primary)]">
+          <p className="leading-relaxed">
+            <Target className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-cyan-strong)]" aria-hidden="true" />
+            <span className="font-bold text-[var(--accent-cyan-strong)]">How to Fight It: </span>
+            <SpoilerText text={entry.staggerMechanics} spoilerSafe={spoilerSafe} allowReveal />
+          </p>
+        </div>
+      ) : (
+        <p>See the Enemy Intel tab for the full enemy record.</p>
+      )}
     </div>
   );
 });
@@ -255,9 +258,11 @@ export const EnemyIntelDossierBody = memo(function EnemyIntelDossierBody({
 export const OddJobDossierBody = memo(function OddJobDossierBody({
   job,
   spoilerSafe,
+  showReplays = true,
 }: {
   job: OddJobEntry;
   spoilerSafe?: boolean;
+  showReplays?: boolean;
 }) {
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
@@ -298,7 +303,7 @@ export const OddJobDossierBody = memo(function OddJobDossierBody({
           </dd>
         </div>
       </dl>
-      {job.hardModeManuscript && (
+      {showReplays && job.hardModeManuscript && (
         <p className="font-semibold text-[var(--accent-amber-strong)]">
           Hard Mode Manuscript: <SpoilerText text={job.hardModeManuscript} spoilerSafe={spoilerSafe} />
         </p>
@@ -313,7 +318,7 @@ export const OddJobDossierBody = memo(function OddJobDossierBody({
           <summary className="mako-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-bold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] [&::-webkit-details-marker]:hidden">
             <span className="inline-flex items-center gap-1.5 font-hud uppercase tracking-wider text-[var(--accent-cyan-strong)]">
               <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Exact Vault Locations, Full Loot &amp; Sewer Backtrack</span>
+              <span>How to Find All Three Vaults</span>
             </span>
             <ChevronDown
               className="h-4 w-4 shrink-0 text-[var(--text-muted)] transition-transform group-open:rotate-180"
@@ -497,9 +502,11 @@ export const CombatBoutDossierBody = memo(function CombatBoutDossierBody({
 export const AchievementDossierBody = memo(function AchievementDossierBody({
   ach,
   spoilerSafe,
+  showReplays = true,
 }: {
   ach: AchievementEntry;
   spoilerSafe?: boolean;
+  showReplays?: boolean;
 }) {
   return (
     <div className="space-y-2 text-xs text-[var(--text-secondary)]">
@@ -514,7 +521,9 @@ export const AchievementDossierBody = memo(function AchievementDossierBody({
         >
           {ach.campaign}
         </span>
-        <span className="mako-badge-muted rounded-[2px] px-2 py-0.5 font-semibold">{ach.tag}</span>
+        <span className="mako-badge-muted rounded-[2px] px-2 py-0.5 font-semibold">
+          {!showReplays && ach.tag === 'Chapter Select' ? 'Optional' : ach.tag}
+        </span>
       </div>
       <p className="font-medium text-[var(--text-primary)]">
         <Award className="mr-1 inline h-3.5 w-3.5 text-[var(--accent-amber-strong)]" aria-hidden="true" />

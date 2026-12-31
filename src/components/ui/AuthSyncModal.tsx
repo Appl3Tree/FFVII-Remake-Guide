@@ -98,7 +98,7 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
       if (activeTab === 'signin') {
         await signInEmail(trimmedEmail, password);
         setPassword('');
-        setNotice('Signed in. Your Midgar Tactical HUD progress is syncing now.');
+        setNotice('Signed in. Your guide progress is syncing.');
       } else if (activeTab === 'signup') {
         await signUpEmail(trimmedEmail, password);
         setPassword('');
@@ -139,7 +139,7 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
       await signOut();
       setEmail('');
       setPassword('');
-      setNotice('Signed out cleanly. Your local device progress remains safe.');
+      setNotice('Signed out. Your progress is still saved on this device.');
     } catch (err) {
       setLocalError(err instanceof Error ? err.message : 'Could not sign out right now.');
     } finally {
@@ -151,8 +151,8 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
     <ModalShell
       open={open}
       onClose={onClose}
-      title="Save & Cloud Sync"
-      subtitle="Your checklist, tactical notes, chapter bookmark, and preferences save automatically on this device. Sign in to sync across devices."
+      title="Save & Sync"
+      subtitle="Your checklist, notes, and bookmarks save on this device. Sign in to your cloud account to use them on other devices."
       maxWidthClass="max-w-lg"
     >
       <div className="space-y-4">
@@ -200,10 +200,8 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
               Automatic Device Saving Is Active
             </p>
             <p className="text-[var(--text-secondary)]">
-              Cloud sync is not configured for this copy of the guide. All completed chapters,
-              Odd Jobs, dresses, discs, manuscripts, Enemy Intel, notes, and bookmarks save
-              automatically in this browser, and you can transfer progress anytime via Backup &amp;
-              Restore.
+              Cloud sync is unavailable. Your progress and notes still save on this device. Use
+              Backup &amp; Restore to move your progress to another device.
             </p>
           </div>
         ) : user ? (
@@ -213,7 +211,7 @@ export function AuthSyncModal({ open, onClose }: AuthSyncModalProps) {
                 Signed In Account
               </p>
               <p className="text-sm font-bold text-[var(--text-primary)]">
-                {user.email ?? user.displayName ?? 'Authenticated Mercenary'}
+                {user.email ?? user.displayName ?? 'Cloud account'}
               </p>
               <p className="text-xs text-[var(--text-secondary)]">
                 Checklist progress, notes, and chapter bookmarks sync automatically in the

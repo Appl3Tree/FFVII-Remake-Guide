@@ -299,11 +299,11 @@ export interface PlaystyleModeMeta {
 export const PLAYSTYLE_MODE_OPTIONS: readonly PlaystyleModeMeta[] = [
   {
     id: 'story',
-    label: 'Story / Casual · Zero Missables',
+    label: 'Story / Casual',
     shortLabel: 'Story / Casual',
-    subtitle: 'Single Run · All Cutoffs',
+    subtitle: 'One playthrough, with cutoff reminders',
     description:
-      'Focuses on a single-pass story run across Base Ch. 1–18 & INTERmission while keeping every single-run missable, steal, weapon, Music Disc, and Point of No Return gate visible. Trims Hard Mode & postgame simulator grinds.',
+      'Follow the story at your own pace. You’ll still see important items to steal or pick up, Music Discs, and reminders before you leave an area.',
   },
   {
     id: 'platinum',
@@ -311,7 +311,7 @@ export const PLAYSTYLE_MODE_OPTIONS: readonly PlaystyleModeMeta[] = [
     shortLabel: 'Platinum',
     subtitle: 'All Trophies / Achievements',
     description:
-      'Tracks the Base Platinum on PlayStation and the unified achievement route on PC, Xbox and Switch 2. Includes required jobs, dresses, music discs, weapon abilities, Battle Intel, simulator bouts and Hard clears; excludes full Bestiary and Manuscript sweeps.',
+      'Earn the base game’s Platinum on PlayStation or follow the full trophy and achievement checklist for PC, Xbox, or Switch 2. Not every enemy and item is needed.',
   },
   {
     id: '100%',
@@ -319,7 +319,7 @@ export const PLAYSTYLE_MODE_OPTIONS: readonly PlaystyleModeMeta[] = [
     shortLabel: 'True 100%',
     subtitle: 'Complete Play Log',
     description:
-      'Tracks every single Play Log entry: all 28 steps, 26 Odd Jobs, 9 Dresses, 3 Ch. 14 Resolutions, 31 Discs, 20 Intel, 84 Manuscript books, 29 Combat Bouts, 24 Base Weapons, 163 Enemy Intel Assessed, and all Trophies.',
+      'Check off everything in the game, including optional fights and items that aren’t needed for trophies. Your total depends on the version you play.',
   },
 ];
 

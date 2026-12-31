@@ -670,11 +670,11 @@ export function TrophiesView({
         <div>
           <h2 className="inline-flex items-center gap-2 font-hud text-xl font-bold uppercase tracking-wide text-[var(--text-primary)]">
             <PlayLogTrophyIcon className="h-5 w-5 text-[var(--accent-mako-strong)]" />
-            <span>Platform &amp; Edition Matrix</span>
+            <span>Game Versions Compared</span>
           </h2>
           <p className="mt-1 text-xs text-[var(--text-secondary)]">
-            Compare trophy counts, Master of Fate unlock scope, and Intergrade feature parity across
-            all five releases.
+            Compare trophy counts, see what each version includes, and find out what you need to
+            earn Master of Fate.
           </p>
         </div>
 
@@ -689,7 +689,7 @@ export function TrophiesView({
                   Trophies / Achievements
                 </th>
                 <th scope="col" className="px-3 py-2.5 font-bold">
-                  Master of Fate Scope
+                  How to Earn Master of Fate
                 </th>
                 <th scope="col" className="px-3 py-2.5 font-bold">
                   Key Distinctions

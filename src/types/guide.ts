@@ -131,7 +131,7 @@ export interface BossQuickCard {
   enemyIntelId?: string;
   weakness: string;
   immuneOrResist: string;
-  mustStealOrAssess: string;
+  mustStealOrAssess?: string;
   staggerTrigger: string;
   killMoveWarning: string;
   highlightSteal?: boolean;
@@ -183,6 +183,7 @@ export interface WalkthroughStep {
   recoveryStatus?: RecoveryStatus;
   summary: string;
   objectives: string[];
+  newMechanics?: { name: string; tip: string }[];
   bossQuickCards?: BossQuickCard[];
   routeGuides?: WalkthroughRouteGuide[];
   bossLoadouts?: BossLoadoutGuide[];
@@ -293,6 +294,7 @@ export interface ManuscriptEntry {
   chapter: string;
   source: string;
   difficulty: 'Any' | 'Hard Only';
+  requiresReplay?: true;
   bookCount: 1 | 2;
   notes?: string;
 }
@@ -310,6 +312,7 @@ export interface CombatBoutEntry {
   reward: string;
   trophyNote?: string;
   intergradeOnly?: boolean;
+  requiresReplay?: true;
   loadoutGuide?: BossLoadoutGuide;
 }
 
