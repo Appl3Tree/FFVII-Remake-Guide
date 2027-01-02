@@ -33,3 +33,22 @@ Verified against production build served at `http://127.0.0.1:4188/FFVII-Remake-
 - **Backup & Auth Modals:** Export copy succeeded cleanly, malformed JSON rejected with plain-English alert, and `AuthSyncModal` displayed `"Automatic Device Saving Is Active"` cleanly when Firebase env vars are absent.
 - **Bespoke Inline SVGs Visually Inspected:** `MakoCrestSvg`, `ChapterSelectAndDressSvg`, `SamMadamMDressMatrixSvg`, and `HardModeAndSimProgressionSvg` all verified visually at desktop width — crisp contrast, zero clipped labels, zero text overlap, zero spoiler leaks.
 - **Console / Runtime Health:** **0 console errors**, **0 uncaught page errors**, **0 failed network requests** across 72 requests.
+
+---
+
+## 3. T3-15 GameFAQs Deepening Verification (Post-Final-Edit, 2027-01-01)
+
+### Automated Gates
+- **`npm run typecheck` (`tsc -b`):** PASS (0 errors)
+- **`npm run lint` (`eslint .`):** PASS (0 errors, 0 warnings)
+- **`npm test` (`vitest run`):** PASS — 5 test files, **54/54 tests passed** (`storage`, `syncEngine`, `companionMode`, `search` [716 records], `hardModePlanner` [pure-leaf 0 runtime imports, 44 Base Hard + 14 INTERmission pairs = 28 books, 356 SP, spoiler-free IDs & prose, CSP/jargon/slang guards]).
+- **`npm run build` + `postbuild`:** PASS — `hard-mode-planner-YpsXkLSM.js` (`56.22 kB` / `17.19 kB` gzip) isolated at `0 B` cold load; `dist/404.html` byte-identical to `dist/index.html`.
+- **`npm run audit:ci`:** PASS — `audit-data --dist` (486 canonical IDs intact, pure-leaf checks, `esbuild` metafile transitive cold-load isolation, 8 strict CSP directives, `src/` + `public/` static sink audit), `audit-missables` (0 leaks across all 21 banned spoiler patterns), `audit-search` (716 records, 0 spoiler leaks incl. `id`/`targetAnchorId`, 17/17 player queries verified).
+- **`node ff-guides-orchestration/scripts/audit-player-voice.mjs FFVII-Remake-Guide --check`:** PASS — **0 copy candidates**.
+
+### Real Managed Headless Chromium QA (`vite preview` @ `127.0.0.1:4215`)
+- **4 Runbook Viewports (Zero Horizontal Overflow):** Desktop `1440×900` (`1440/1440`, Dark & Shinra Blueprint Light), Laptop `1024×768` (`1024/1024`), Tablet `768×1024` (`768/768`), Mobile `390×844` (`390/390`).
+- **Cold Load & Lazy Isolation:** Fresh `localStorage.clear()` Hub load reported `coldLazyLeaks: []`, `firebaseLoadedAtAll: false`.
+- **Deep-Link, Repeat Jump & Interactive Planner Proof:** `CommandPalette` spoiler probes (`Weiss`, `Sephiroth`, `Nero`, `Pride and Joy`) returned `0`; searching `Debilitation` opened `cmd-opt-hm-sim-secret-vr` and mounted `#hm-sim-secret-vr` (`nestedButtons: 0`, `leaks: []`); repeat deep-link after switching gauntlets worked (`repeatDeepLinkWorked: true`); `INTERmission Ch. 1–2` filter returned 2 cards, empty-state + `"Show All 20 Chapters"` reset returned 20 cards, and INTERmission Top Secrets build switcher toggled cleanly.
+- **SVG Visual & Bounds Verification:** `HardModeAndSimProgressionSvg` (31 `<text>` nodes) reported `clips: []`; `SamMadamMDressMatrixSvg` (`• Great shape / Inn No +1 each`) measured `right: 645` vs. `dividerX: 682` (37px margin); all 6 Dark/Light/Tablet/Mobile screenshots visually inspected with zero defects.
+- **Runtime Health:** **0 console errors · 0 uncaught page errors · 0 failed network requests.**

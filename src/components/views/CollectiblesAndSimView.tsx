@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState, type ComponentType } from 'react';
 import {
   AlertTriangle,
   Award,
@@ -45,7 +45,12 @@ import {
   MusicDiscDossierBody,
 } from './entryBodies';
 
-type CollectibleTabId = 'discs' | 'intel' | 'manuscripts' | 'sim' | 'playlog';
+type CollectibleTabId = 'discs' | 'intel' | 'manuscripts' | 'sim' | 'hard-planner' | 'playlog';
+type HardPlannerComp = ComponentType<{
+  spoilerSafe: boolean;
+  focusRequest?: { anchorId: string; nonce: number } | null;
+}>;
+let cachedHardPlanner: HardPlannerComp | null = null;
 type DiscSourceFilter = 'All' | MusicDiscEntry['sourceType'];
 type ManuscriptCharFilter = 'All' | ManuscriptEntry['character'];
 type ManuscriptDiffFilter = 'All' | ManuscriptEntry['difficulty'];
@@ -57,6 +62,7 @@ const COLLECTIBLE_TAB_IDS: readonly CollectibleTabId[] = [
   'intel',
   'manuscripts',
   'sim',
+  'hard-planner',
   'playlog',
 ];
 
@@ -111,6 +117,7 @@ function resolveCollectibleTabForAnchor(anchorId: string): CollectibleTabId {
   if (anchorId.startsWith('intel-')) return 'intel';
   if (anchorId.startsWith('ms-') || anchorId.startsWith('legacy-')) return 'manuscripts';
   if (anchorId.startsWith('sim-')) return 'sim';
+  if (anchorId.startsWith('hm-')) return 'hard-planner';
   return 'playlog';
 }
 
@@ -135,6 +142,9 @@ export function CollectiblesAndSimView({
   const [simVenueFilter, setSimVenueFilter] = useState<SimVenueFilter>('All');
   const [simQuery, setSimQuery] = useState('');
   const [forcedVisibleId, setForcedVisibleId] = useState<string | null>(null);
+  const [HardPlanner, setHardPlanner] = useState<HardPlannerComp | null>(() => cachedHardPlanner);
+  const [plannerLoadErr, setPlannerLoadErr] = useState(false);
+  const [plannerAttempt, setPlannerAttempt] = useState(0);
 
   const discSearchId = useId();
   const intelSearchId = useId();
@@ -148,6 +158,29 @@ export function CollectiblesAndSimView({
 
   const totalManuscriptBooksDone = summary.baseManuscriptsDone + summary.dlcManuscriptBooksDone;
   const totalManuscriptBooksMax = summary.baseManuscriptsTotal + summary.dlcManuscriptBooksTotal;
+
+  useEffect(() => {
+    if (activeTab !== 'hard-planner') return;
+    if (cachedHardPlanner) {
+      setHardPlanner(() => cachedHardPlanner);
+      return;
+    }
+    let alive = true;
+    setPlannerLoadErr(false);
+    void import('./HardModeSimPlannerPanel')
+      .then((mod) => {
+        cachedHardPlanner = mod.HardModeSimPlannerPanel;
+        if (!alive) return;
+        setHardPlanner(() => mod.HardModeSimPlannerPanel);
+      })
+      .catch(() => {
+        if (!alive) return;
+        setPlannerLoadErr(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [activeTab, plannerAttempt]);
 
   useEffect(() => {
     if (!pendingNav || pendingNav.view !== 'collectibles') return;
@@ -172,8 +205,13 @@ export function CollectiblesAndSimView({
     setSimQuery('');
     setForcedVisibleId(anchorId);
 
+    if (targetTab === 'hard-planner' && !HardPlanner) {
+      // Wait for lazy HardModeSimPlannerPanel to mount before running anchor scroll
+      return;
+    }
+
     return scheduleAnchorFocus(anchorId, onConsumeNav);
-  }, [pendingNav, onConsumeNav]);
+  }, [pendingNav, onConsumeNav, HardPlanner]);
 
   const discSourceCounts = useMemo(() => {
     const counts: Record<string, number> = { All: MUSIC_DISCS.length };
@@ -374,6 +412,11 @@ export function CollectiblesAndSimView({
       id: 'sim',
       label: '29 Combat Bouts',
       badge: `${summary.simsDone}/${summary.simsTotal}`,
+    },
+    {
+      id: 'hard-planner',
+      label: 'Hard Mode & Sim Planner',
+      badge: '20 Ch · 3 Sims',
     },
     {
       id: 'playlog',
@@ -1518,6 +1561,45 @@ export function CollectiblesAndSimView({
               </table>
             </div>
           </section>
+        </div>
+      )}
+
+      {/* TAB 6: Lazy Hard Mode MP Conservation, 20-Chapter & Combat Simulator Planner */}
+      {activeTab === 'hard-planner' && (
+        <div
+          id={`${TAB_PREFIX}-panel-hard-planner`}
+          role="tabpanel"
+          aria-labelledby={`${TAB_PREFIX}-tab-hard-planner`}
+          tabIndex={!HardPlanner && !plannerLoadErr ? 0 : undefined}
+          className="space-y-4"
+        >
+          {plannerLoadErr ? (
+            <div role="alert" className="mako-plate space-y-3 p-6 text-center text-sm">
+              <p className="font-semibold text-[var(--accent-crimson-strong)]">
+                Could not load the Hard Mode and Combat Simulator planner.
+              </p>
+              <button
+                type="button"
+                onClick={() => setPlannerAttempt((n) => n + 1)}
+                className="mako-touch mako-btn-primary px-4 py-2 text-xs font-bold"
+              >
+                Retry Load
+              </button>
+            </div>
+          ) : !HardPlanner ? (
+            <div role="status" className="mako-plate p-6 text-center text-sm text-[var(--text-secondary)]">
+              Loading Hard Mode MP Conservation, 20-Chapter Planner &amp; Combat Simulator Loadouts…
+            </div>
+          ) : (
+            <HardPlanner
+              spoilerSafe={spoilerSafe}
+              focusRequest={
+                pendingNav?.view === 'collectibles' && pendingNav.anchorId?.startsWith('hm-')
+                  ? { anchorId: pendingNav.anchorId, nonce: pendingNav.nonce }
+                  : null
+              }
+            />
+          )}
         </div>
       )}
 

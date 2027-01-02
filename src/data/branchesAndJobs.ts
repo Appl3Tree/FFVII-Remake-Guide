@@ -365,7 +365,7 @@ export const ODD_JOBS: OddJobEntry[] = [
       'Travel to the Bandit’s Den along S6-5 Road and defeat the Tonberry (beware instant-death Chef’s Knife and Scourge bind—equip Revival Earrings or Warding + Subversion).',
     reward: '3,000 Gil + full HP/MP recovery',
     hardModeManuscript: 'Sharpshooter’s Companion Vol. IX (Barret — Tonberry)',
-    notes: 'Bait Chef’s Knife from behind and punish during recovery.',
+    notes: 'Draw out Chef’s Knife, dodge behind it, and punish during its recovery.',
   },
   {
     id: 'job-26',
@@ -661,7 +661,7 @@ export const FORT_CONDOR_OPPONENTS: FortCondorOpponentEntry[] = [
     boardUsed: 'Sorcerer Board II',
     reward: 'Elite Riot Trooper unit, Condor Coin ×2 (+ Sorcerer Board II if last Rank 1)',
     strategy:
-      'Johnny leans on offensive materia and mixed frontline units. Bait his Fire/Blizzard casts with cheap 1–2 ATB units before dropping heavy attackers.',
+      'Johnny leans on offensive materia and mixed frontline units. Draw out his Fire/Blizzard casts with cheap 1–2 ATB units before dropping heavy attackers.',
   },
   {
     id: 'fc-n-03',
@@ -673,7 +673,7 @@ export const FORT_CONDOR_OPPONENTS: FortCondorOpponentEntry[] = [
     boardUsed: 'Assassin Board I',
     reward: 'Elite Grenadier unit, Condor Coin ×2 (+ Assassin Board I if last Rank 1)',
     strategy:
-      'Expect brisk ATB deployment and Ranged (Green) pressure. Answer Ranged spawns with Vanguard (Red) Guard Dogs and Security Officers to shred his outposts.',
+      'Expect brisk ATB deployment and Ranged (Green) pressure. Answer Ranged spawns with Vanguard (Red) Guard Dogs and Security Officers to tear down his outposts.',
   },
   {
     id: 'fc-n-04',
@@ -721,7 +721,7 @@ export const FORT_CONDOR_OPPONENTS: FortCondorOpponentEntry[] = [
     boardUsed: 'Grandmaster Board',
     reward: 'AP Up Materia, Condor Coin ×4, 10,000 Gil (unlocks Grandmaster Board at Old Snapper & Game, Set, Master)',
     strategy:
-      'Chadley has fast 3/3 ATB speed and Stop/Thunder/Aero materia. Buy Assassin Board I + Barracks/Facility units from Old Snapper first (Easy difficulty is permitted for Game, Set, Master), let Chadley deploy first, answer with direct triangle counters (Red > Green > Blue > Red), and push a Barracks-backed lane into his HQ before boarding the train.',
+      'Chadley has fast 3-bar ATB speed and Stop/Thunder/Aero materia. Buy Assassin Board I + Barracks/Facility units from Old Snapper first (Easy difficulty is permitted for Game, Set, Master), let Chadley deploy first, answer with direct triangle counters (Red > Green > Blue > Red), and push a Barracks-backed lane into his HQ before boarding the train.',
   },
 
   // Hard Difficulty — 7 Opponents (Unlocked after clearing INTERmission Ch. 2; HQ-only win rule, 1-min Sudden Death)
@@ -732,10 +732,10 @@ export const FORT_CONDOR_OPPONENTS: FortCondorOpponentEntry[] = [
     name: 'Kyrie Canaan (Hard)',
     rank: 'Rank 5 (Hard)',
     location: 'NW Residential Area (DLC Ch. 1 Hard / Chapter Select)',
-    boardUsed: 'Altered Battalion Board I (3/3 ATB)',
+    boardUsed: 'Altered Battalion Board I (3-bar ATB)',
     reward: 'Secrets of the Ninja Vol. I (Yuffie) + Secrets of the Staff Vol. I (Sonon)',
     strategy:
-      'Hard rules: outposts do NOT count on timeout—only destroying the enemy HQ wins, and Sudden Death caps at 1 minute. Use Grandmaster Board or Assassin Board III, plant Security/Riot Barracks early, and counter her Vanguard spam with Defense units.',
+      'Hard rules: outposts do NOT count on timeout—only destroying the enemy HQ wins, and Sudden Death caps at 1 minute. Use Grandmaster Board or Assassin Board III, plant Security/Riot Barracks early, and counter her Vanguard rush with Defense units.',
   },
   {
     id: 'fc-h-02',
@@ -744,10 +744,10 @@ export const FORT_CONDOR_OPPONENTS: FortCondorOpponentEntry[] = [
     name: 'Johnny (Hard)',
     rank: 'Rank 5 (Hard)',
     location: 'Center Residential Area (DLC Ch. 1 Hard / Chapter Select)',
-    boardUsed: 'Altered Sorcerer Board II (3/3 ATB)',
+    boardUsed: 'Altered Sorcerer Board II (3-bar ATB)',
     reward: 'Secrets of the Ninja Vol. III (Yuffie) + Secrets of the Staff Vol. III (Sonon), Condor Coin ×2',
     strategy:
-      'HQ-only victory with 1-minute Sudden Death. Bait Johnny’s altered spell barrage with low-ATB Vanguard/Defense units, then drop Slug-Ray Facility and Cutter/Sweeper pushes straight toward his HQ.',
+      'HQ-only victory with 1-minute Sudden Death. Draw out Johnny’s altered spell barrage with low-ATB Vanguard/Defense units, then drop Slug-Ray Facility and Cutter/Sweeper pushes straight toward his HQ.',
   },
   {
     id: 'fc-h-03',
@@ -756,7 +756,7 @@ export const FORT_CONDOR_OPPONENTS: FortCondorOpponentEntry[] = [
     name: 'Shinra Middle Manager (Hard)',
     rank: 'Rank 5 (Hard)',
     location: 'NE Residential Area (DLC Ch. 1 Hard / Chapter Select)',
-    boardUsed: 'Altered Assassin Board I (3/3 ATB)',
+    boardUsed: 'Altered Assassin Board I (3-bar ATB)',
     reward: 'Secrets of the Ninja Vol. II (Yuffie) + Secrets of the Staff Vol. II (Sonon), Condor Coin ×2',
     strategy:
       'Note manuscript numbering: Shinra Middle Manager awards Vol. II while Johnny awards Vol. III. Counter his fast Ranged pushes with Guard Dogs and Elite Security Officers, then commit everything to one lane to topple his HQ.',
@@ -768,10 +768,10 @@ export const FORT_CONDOR_OPPONENTS: FortCondorOpponentEntry[] = [
     name: 'Jessie Rasberry (Hard)',
     rank: 'Rank 5 (Hard)',
     location: 'Outside Seventh Heaven (DLC Ch. 1 Hard / Chapter Select)',
-    boardUsed: 'Altered Battalion Board II (3/3 ATB)',
+    boardUsed: 'Altered Battalion Board II (3-bar ATB)',
     reward: 'Secrets of the Ninja Vol. IV (Yuffie) + Secrets of the Staff Vol. IV (Sonon), Condor Coin ×3',
     strategy:
-      'Match Jessie’s Barracks output with Assassin Board III (10 start ATB, 3/3 speed) and dual Barracks—wait for her units to cross midfield, drop direct color counters right on top of them, and snowball into her HQ.',
+      'Match Jessie’s Barracks output with Assassin Board III (10 start ATB, max speed) and dual Barracks—wait for her units to cross midfield, drop direct color counters right on top of them, and push straight into her HQ.',
   },
   {
     id: 'fc-h-05',
@@ -780,10 +780,10 @@ export const FORT_CONDOR_OPPONENTS: FortCondorOpponentEntry[] = [
     name: 'Roche (Hard)',
     rank: 'Rank 5 (Hard)',
     location: 'Pillar Plaza (DLC Ch. 1 Hard / Chapter Select)',
-    boardUsed: 'Altered Assassin Board II (3/3 ATB)',
+    boardUsed: 'Altered Assassin Board II (3-bar ATB)',
     reward: 'Secrets of the Ninja Vol. V (Yuffie) + Secrets of the Staff Vol. V (Sonon), Condor Coin ×3',
     strategy:
-      'Roche floods fast aerial and Vanguard units on a 3/3 ATB board. Anchor with Riot Trooper Barracks and Slug-Ray Facility, defend the first rush, then deploy Cutter + Guard Dogs down the open lane to shatter his HQ before Sudden Death expires.',
+      'Roche floods fast aerial and Vanguard units on a 3-bar ATB board. Anchor with Riot Trooper Barracks and Slug-Ray Facility, defend the first rush, then deploy Cutter + Guard Dogs down the open lane to shatter his HQ before Sudden Death expires.',
   },
   {
     id: 'fc-h-06',
@@ -792,7 +792,7 @@ export const FORT_CONDOR_OPPONENTS: FortCondorOpponentEntry[] = [
     name: 'Wedge (Hard)',
     rank: 'Rank 5 (Hard)',
     location: 'SE Residential Area (DLC Ch. 1 Hard / Chapter Select)',
-    boardUsed: 'Altered Battalion Board III (3/3 ATB)',
+    boardUsed: 'Altered Battalion Board III (3-bar ATB)',
     reward: 'Secrets of the Ninja Vol. VI (Yuffie) + Secrets of the Staff Vol. VI (Sonon), Condor Coin ×3',
     strategy:
       'Wedge stalls heavily to run out the 1-minute Sudden Death clock. Do not split lanes: stack Barracks + M.O.T.H. Unit / Sweeper down one side and use Grandmaster Board’s Stop/Thunder materia to break his defensive cluster at his HQ.',
@@ -804,7 +804,7 @@ export const FORT_CONDOR_OPPONENTS: FortCondorOpponentEntry[] = [
     name: 'Grandmaster Chadley (Hard)',
     rank: 'Grandmaster (Hard)',
     location: 'Outside Neighborhood Watch (DLC Ch. 1 Hard / Chapter Select)',
-    boardUsed: 'Altered Grandmaster Board (3/3 ATB)',
+    boardUsed: 'Altered Grandmaster Board (3-bar ATB)',
     reward:
       'Secrets of the Ninja Vol. VII (Yuffie) + Secrets of the Staff Vol. VII (Sonon), 30,000 Gil (unlocks Condor Queen)',
     strategy:
@@ -844,7 +844,7 @@ export const BASE_AND_DLC_MINIGAMES: MinigameGuideEntry[] = [
       '30-second starting timer (independent of story difficulty). Smash Red boxes (+10s) and Large Blue 1,500-point crates to clear 30,000 points.',
     rewards: '10,000: Elixir | 20,000: Crescent Moon Charm | 30,000: Spectral Cogwheel (+ 1 Moogle Medal per run)',
     trophyName: 'Crate Annihilator',
-    tip: 'Equip Iron Blade and spam Triple Slash on clusters and Braver/Infinity’s End on 1,500-point crates; route through every Red +10s crate first.',
+    tip: 'Equip Iron Blade and chain Triple Slash on clusters and Braver/Infinity’s End on 1,500-point crates; route through every Red +10s crate first.',
   },
   {
     id: 'mini-squats',
@@ -900,7 +900,7 @@ export const BASE_AND_DLC_MINIGAMES: MinigameGuideEntry[] = [
     rewards:
       'Normal: AP Up Materia + Grandmaster Board | Hard: 7 paired Ninja + Staff Manuscripts (14 books total) + 30,000 Gil',
     trophyName: 'Game, Set, Master (Normal) / Condor Queen (Hard)',
-    tip: 'Hard Rush Deck (Grandmaster Board or Assassin Board III): place Grenadier Barracks in one gap, send Shock Trooper down the opposite side to pull the outpost, drop Guard Dog as far forward in the center as possible to bee-line the HQ, then spam Shock Troopers + Guard Dogs and Thunder onto the HQ. Rotate the Northern Junk Shop’s 4 stock sets by starting and forfeiting a match with Jessie to buy all 3 shop-exclusive units (28/28 Play Log).',
+    tip: 'Hard Rush Deck (Grandmaster Board or Assassin Board III): place Grenadier Barracks in one gap, send Shock Trooper down the opposite side to pull the outpost, drop Guard Dog as far forward in the center as possible to charge the HQ, then chain Shock Troopers + Guard Dogs and Thunder onto the HQ. Rotate the Northern Junk Shop’s 4 stock sets by starting and forfeiting a match with Jessie to buy all 3 shop-exclusive units (all 28 Play Log units).',
   },
   {
     id: 'mini-box-buster',

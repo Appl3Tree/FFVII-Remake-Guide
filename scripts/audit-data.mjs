@@ -6,6 +6,7 @@ import * as esbuild from 'esbuild';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
 const srcDir = path.join(repoRoot, 'src');
+const requireDist = process.argv.includes('--dist');
 
 const failures = [];
 
@@ -147,6 +148,7 @@ async function checkZeroRuntimeImports() {
     'src/data/progressIds.ts',
     'src/data/chapterMeta.ts',
     'src/data/bestiaryDropLookup.ts',
+    'src/data/hardModePlanner.ts',
   ]) {
     const absPath = path.join(repoRoot, relPath);
     const res = await esbuild.build({
@@ -240,6 +242,13 @@ async function main() {
       BESTIARY_DROP_LOOKUP,
       ELIGOR_DROP_TARGET,
     } from './src/data/bestiaryDropLookup.ts';
+    export {
+      HARD_MODE_CORE_RULES,
+      SP_MANUSCRIPT_BUDGET,
+      HARD_MODE_CHAPTER_PLANS,
+      COMBAT_SIM_MASTER_LOADOUTS,
+      buildHardPlannerSearchEntries,
+    } from './src/data/hardModePlanner.ts';
     export {
       WEAPONS,
       ARMOR,
@@ -628,8 +637,12 @@ async function main() {
     }
   }
 
-  // 7. Static source audit over src/
-  const allSrcFiles = walkFiles(srcDir, ['.ts', '.tsx', '.css']);
+  // 7. Static source audit over src/ and public/
+  const publicDir = path.join(repoRoot, 'public');
+  const allSrcFiles = [
+    ...walkFiles(srcDir, ['.ts', '.tsx', '.css']),
+    ...(fs.existsSync(publicDir) ? walkFiles(publicDir, ['.js', '.html', '.svg']) : []),
+  ];
   for (const file of allSrcFiles) {
     const rel = path.relative(repoRoot, file).replace(/\\/g, '/');
     const raw = fs.readFileSync(file, 'utf8');
@@ -644,11 +657,17 @@ async function main() {
 
     if (!isCss) {
       check(!/\bstyle\s*=/.test(codeOnly), `[Static audit] Forbidden inline style= in ${rel}`);
+      check(!/\.style(?:\?\.|\.|\[|\s*=)/.test(codeOnly), `[Static audit] Forbidden DOM .style mutation in ${rel}`);
+      check(!/setAttribute(?:NS)?\s*\(\s*(?:[^,]+,\s*)?['"`]style['"`]/i.test(codeOnly), `[Static audit] Forbidden setAttribute('style') in ${rel}`);
       check(
         !/dangerouslySetInnerHTML/.test(codeOnly),
         `[Static audit] Forbidden dangerouslySetInnerHTML in ${rel}`,
       );
-      check(!/\binnerHTML\b/.test(codeOnly), `[Static audit] Forbidden innerHTML in ${rel}`);
+      check(!/\b(?:innerHTML|outerHTML)\b/.test(codeOnly), `[Static audit] Forbidden innerHTML/outerHTML in ${rel}`);
+      check(!/\binsertAdjacentHTML\s*\(/.test(codeOnly), `[Static audit] Forbidden insertAdjacentHTML in ${rel}`);
+      check(!/\bdocument\.write\s*\(/.test(codeOnly), `[Static audit] Forbidden document.write in ${rel}`);
+      check(!/\beval\s*\(|\bnew\s+Function\s*\(/.test(codeOnly), `[Static audit] Forbidden eval/Function in ${rel}`);
+      check(!/javascript\s*:/i.test(codeOnly), `[Static audit] Forbidden javascript: URL in ${rel}`);
     }
   }
 
@@ -687,6 +706,11 @@ async function main() {
     mod.PLATFORM_EDITION_MATRIX,
     mod.INTERGRADE_VS_PS4_DIFFS,
     mod.MASTER_OF_FATE_VS_PLAY_LOG,
+    mod.HARD_MODE_CORE_RULES,
+    mod.SP_MANUSCRIPT_BUDGET,
+    mod.HARD_MODE_CHAPTER_PLANS,
+    mod.COMBAT_SIM_MASTER_LOADOUTS,
+    mod.buildHardPlannerSearchEntries(),
   ]);
   for (const str of dataStrings) {
     for (const pattern of bannedJargonPatterns) {
@@ -697,8 +721,88 @@ async function main() {
     }
   }
 
-  // 8. Zero runtime imports in progressIds.ts, chapterMeta.ts, and entryBodies.tsx (catalog imports)
+  // 8. Zero runtime imports in progressIds.ts, chapterMeta.ts, bestiaryDropLookup.ts, hardModePlanner.ts, and entryBodies.tsx
   await checkZeroRuntimeImports();
+
+  // 9. Post-build dist check (strict CSP, 404.html parity, lazy chunk emission & cold-load isolation)
+  const distDir = path.join(repoRoot, 'dist');
+  const distIndex = path.join(distDir, 'index.html');
+  const dist404 = path.join(distDir, '404.html');
+  if (requireDist && !fs.existsSync(distIndex)) {
+    failures.push('[Dist audit] --dist passed but dist/index.html is missing');
+  }
+  if (fs.existsSync(distIndex)) {
+    const idxBuf = fs.readFileSync(distIndex);
+    const idxHtml = idxBuf.toString('utf8');
+    check(
+      fs.existsSync(dist404) && idxBuf.equals(fs.readFileSync(dist404)),
+      '[Dist audit] dist/404.html missing or not byte-identical to dist/index.html',
+    );
+    check(!/<style\b/i.test(idxHtml), '[Dist audit] Inline <style> tag in dist/index.html');
+    check(!/\bstyle\s*=/i.test(idxHtml), '[Dist audit] Inline style= in dist/index.html');
+    const cspMatch = idxHtml.match(
+      /<meta\b[^>]*http-equiv=["']Content-Security-Policy["'][^>]*content="([^"]+)"[^>]*>/i,
+    );
+    check(Boolean(cspMatch), '[Dist audit] Missing CSP meta in dist/index.html');
+    if (cspMatch) {
+      const csp = cspMatch[1];
+      check(
+        !csp.includes('__CSP__') && !/unsafe-inline|unsafe-eval/i.test(csp),
+        `[Dist audit] Unsafe CSP in dist/index.html: ${csp}`,
+      );
+      check(csp.includes("default-src 'self'"), '[Dist audit] Missing default-src self in CSP');
+      check(csp.includes("script-src 'self'"), '[Dist audit] Missing script-src self in CSP');
+      check(csp.includes("style-src 'self'"), '[Dist audit] Missing strict style-src in CSP');
+      check(csp.includes("font-src 'self'"), '[Dist audit] Missing strict font-src in CSP');
+      check(csp.includes("worker-src 'none'"), '[Dist audit] Missing worker-src none in CSP');
+      check(csp.includes("object-src 'none'"), '[Dist audit] Missing object-src none in CSP');
+      check(csp.includes("base-uri 'self'"), '[Dist audit] Missing base-uri self in CSP');
+      check(csp.includes("form-action 'self'"), '[Dist audit] Missing form-action self in CSP');
+    }
+    const htmlRefs = [
+      ...Array.from(idxHtml.matchAll(/<script\b[^>]*type=["']module["'][^>]*src=["']([^"']+)["'][^>]*>/gi)).map((m) => m[1]),
+      ...Array.from(idxHtml.matchAll(/<link\b[^>]*rel=["']modulepreload["'][^>]*href=["']([^"']+)["'][^>]*>/gi)).map((m) => m[1]),
+    ];
+    for (const ref of htmlRefs) {
+      check(
+        !/hard-mode-planner|firebase/i.test(ref),
+        `[Dist audit] Cold-load HTML references lazy chunk: ${ref}`,
+      );
+    }
+    const assetsDir = path.join(distDir, 'assets');
+    if (fs.existsSync(assetsDir)) {
+      const assets = fs.readdirSync(assetsDir);
+      check(
+        assets.some((f) => f.startsWith('hard-mode-planner-') && f.endsWith('.js')),
+        '[Dist audit] Missing isolated hard-mode-planner-*.js chunk in dist/assets/',
+      );
+      const coldChunks = new Set(
+        htmlRefs.map((r) => path.basename(r.split('?')[0])).filter((f) => f.endsWith('.js')),
+      );
+      for (const chunk of coldChunks) {
+        const fp = path.join(assetsDir, chunk);
+        if (!fs.existsSync(fp)) continue;
+        const parseRes = await esbuild.build({
+          entryPoints: [fp],
+          bundle: false,
+          write: false,
+          metafile: true,
+          format: 'esm',
+        });
+        const metaKey = Object.keys(parseRes.metafile.inputs)[0];
+        const imps = metaKey ? parseRes.metafile.inputs[metaKey].imports : [];
+        for (const imp of imps) {
+          if (imp.kind !== 'import-statement' && imp.kind !== 'export-from-statement') continue;
+          const depBase = path.basename(imp.path);
+          check(
+            !/^(hard-mode-planner|firebase)-/.test(depBase),
+            `[Dist audit] Cold-load chunk ${chunk} statically imports/re-exports lazy chunk ${depBase}`,
+          );
+          if (depBase.endsWith('.js')) coldChunks.add(depBase);
+        }
+      }
+    }
+  }
 
   if (failures.length > 0) {
     console.error(`audit-data FAILED (${failures.length} issue${failures.length === 1 ? '' : 's'}):`);

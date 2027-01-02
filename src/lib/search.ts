@@ -16,6 +16,7 @@ import {
 } from '../data/collectiblesAndSim';
 import { ENEMY_INTEL_BESTIARY } from '../data/enemyIntelBestiary';
 import { ACCESSORIES, ARMOR, ITEMS, MATERIA, SHOPS, WEAPONS } from '../data/gearMateriaShops';
+import { buildHardPlannerSearchEntries } from '../data/hardModePlanner';
 import { FF7R_ACHIEVEMENTS } from '../data/trophiesAndEditions';
 import type { SearchResultItem } from '../types/guide';
 import { cleanSpoilerText, formatLoadoutSearchText, safeTitle } from './spoiler';
@@ -579,6 +580,20 @@ function buildSearchIndex(spoilerSafe: boolean): SearchResultItem[] {
       targetView: 'trophies',
       targetChapter: ach.targetChapter,
       targetAnchorId: ach.id,
+    });
+  }
+
+  // 21. 25 Hard Mode & Combat Simulator Planner Entries
+  for (const entry of buildHardPlannerSearchEntries()) {
+    push({
+      id: entry.id,
+      kind: entry.kind,
+      title: safeTitle(entry.title, entry.spoilerSafeTitle, spoilerSafe),
+      subtitle: entry.subtitle,
+      keywords: entry.keywords,
+      targetView: 'collectibles',
+      targetChapter: entry.targetChapter,
+      targetAnchorId: entry.targetAnchorId,
     });
   }
 

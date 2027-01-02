@@ -11,6 +11,7 @@
     "audit:data": "node scripts/audit-data.mjs",
     "audit:missables": "node scripts/audit-missables.mjs",
     "audit:search": "node scripts/audit-search.mjs",
+    "audit:ci": "node scripts/audit-data.mjs --dist && npm run audit:missables && npm run audit:search",
     "build": "tsc -b && vite build",
     "postbuild": "node -e \"import('node:fs').then(fs=>fs.copyFileSync('dist/index.html','dist/404.html'))\"",
     "preview": "vite preview"

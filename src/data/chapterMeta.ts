@@ -301,12 +301,12 @@ export const CRITICAL_WATCHPOINTS: CriticalWatchpoint[] = [
   {
     id: 'wp-ch9-sam-madam-branch-split',
     chapterLabel: 'Ch. 9',
-    title: 'Mutually Exclusive Sam vs. Madam M Odd Jobs (24/26 Max Per Run)',
+    title: 'Mutually Exclusive Sam vs. Madam M Odd Jobs (24 of 26 Max Per Run)',
     severity: 'critical',
     recoveryStatus: 'single-run-lockin',
     cutoff: 'Wall Market choices & massage course before the Colosseum',
     summary:
-      'Chapter 9 locks you into either Chocobo Sam’s 2 jobs or Madam M’s 2 jobs alongside shared Burning Thighs. One run can complete at most 24/26 Odd Jobs, and two Hard Mode Ch. 9 runs are required to earn all three Cloud manuscripts.',
+      'Chapter 9 locks you into either Chocobo Sam’s 2 jobs or Madam M’s 2 jobs alongside shared Burning Thighs. One run can complete at most 24 of 26 Odd Jobs, and two Hard Mode Ch. 9 runs are required to earn all three Cloud manuscripts.',
     action:
       'Follow one of the guaranteed Sam (+6.5) or Madam M (-4.5) scoring recipes so Sam’s half-point coin flip never swings you onto the wrong branch. Remember The Johnny Experience requires Sam’s branch.',
     targetView: 'branches',

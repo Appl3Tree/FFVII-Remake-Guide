@@ -1081,7 +1081,7 @@ export const MASTER_OF_FATE_VS_PLAY_LOG: MasterOfFateVsPlayLogData = {
       platforms: 'PlayStation 5 (Base List) & PlayStation 4',
       requiredScope: 'Earn the 53 Base core trophies (including Hard Mode Ch. 1–18, Top Secrets, 9 Dresses, 26 Odd Jobs, 31 Discs, 20 Battle Intel, 24 Weapons, and 4 Enemy Skills).',
       excludedOrExtra:
-        'Does NOT require Episode INTERmission’s 9 trophies, Weiss, 115/115 Enemy Intel & Assessed, 56/56 Manuscripts, or all 3 Chapter 14 Resolutions.',
+        'Does NOT require Episode INTERmission’s 9 trophies, Weiss, all 115 Enemy Intel & Assessed, all 56 Manuscripts, or all 3 Chapter 14 Resolutions.',
       exactNumbers: [
         '54 Base Trophies (1 Platinum, 2 Gold, 7 Silver, 44 Bronze)',
         '11 of 15 Base Play Log rows required',

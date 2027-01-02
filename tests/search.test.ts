@@ -84,13 +84,13 @@ describe('progressLabels (486 trackable IDs + spoiler safety)', () => {
 });
 
 describe('getSearchIndex', () => {
-  it('indexes all 691 guide records with unique IDs and memoizes per spoiler mode', () => {
+  it('indexes all 716 guide records with unique IDs and memoizes per spoiler mode', () => {
     const safeIndex = getSearchIndex(true);
     const fullIndex = getSearchIndex(false);
 
     expect(safeIndex).toBe(getSearchIndex(true));
     expect(fullIndex).toBe(getSearchIndex(false));
-    expect(safeIndex.length).toBe(691);
+    expect(safeIndex.length).toBe(716);
     expect(fullIndex.length).toBe(safeIndex.length);
 
     const ids = new Set(safeIndex.map((item) => item.id));
@@ -117,6 +117,8 @@ describe('getSearchIndex', () => {
     expect(countKind('Item')).toBe(33);
     expect(countKind('Shop')).toBe(17);
     expect(countKind('Trophy / Achievement')).toBe(63);
+    expect(countKind('Hard Mode Plan')).toBe(22);
+    expect(countKind('Sim Loadout')).toBe(3);
   });
 
   it('sanitizes every title, subtitle, and keywords field when spoilerSafe is true', () => {

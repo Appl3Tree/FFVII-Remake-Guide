@@ -610,7 +610,7 @@ export const WEAPON_MANUSCRIPTS: ManuscriptEntry[] = [
     character: 'Cloud',
     volumeLabel: 'The Art of Swordplay Vol. VIII',
     chapter: 'Ch. 9',
-    source: 'Odd Job: The Price of Thievery (Beck, Burke, and Butch — Madam M route)',
+    source: 'Odd Job: The Price of Thievery (Beck, Burke, Butch, and Grungy Bandit — Madam M route)',
     difficulty: 'Hard Only',
     bookCount: 1,
     notes: 'Mutually exclusive with Chocobo Sam route; requires a second Hard Mode Chapter 9 pass alongside Vol. X.',
@@ -1269,7 +1269,7 @@ export const LEGACY_LIMIT_MANUALS: LegacyLimitManualEntry[] = [
     chapter: 'Ch. 9 / Ch. 14',
     source: 'Corneo Colosseum: Cloud vs. Wild Animals',
     difficulty: 'Any',
-    playLogNote: 'Counts as a Limit Break manual only — excluded from the Base Play Log 56/56 Weapon Manuscript total.',
+    playLogNote: 'Counts as a Limit Break manual only — excluded from the Base Play Log 56 Weapon Manuscript total.',
   },
   {
     id: 'legacy-02',
@@ -1279,7 +1279,7 @@ export const LEGACY_LIMIT_MANUALS: LegacyLimitManualEntry[] = [
     chapter: 'Ch. 14',
     source: 'Corneo Colosseum: Barret vs. Wild Animals',
     difficulty: 'Any',
-    playLogNote: 'Counts as a Limit Break manual only — excluded from the Base Play Log 56/56 Weapon Manuscript total.',
+    playLogNote: 'Counts as a Limit Break manual only — excluded from the Base Play Log 56 Weapon Manuscript total.',
   },
   {
     id: 'legacy-03',
@@ -1289,7 +1289,7 @@ export const LEGACY_LIMIT_MANUALS: LegacyLimitManualEntry[] = [
     chapter: 'Ch. 14',
     source: 'Corneo Colosseum: Tifa vs. Wild Animals',
     difficulty: 'Any',
-    playLogNote: 'Counts as a Limit Break manual only — excluded from the Base Play Log 56/56 Weapon Manuscript total.',
+    playLogNote: 'Counts as a Limit Break manual only — excluded from the Base Play Log 56 Weapon Manuscript total.',
   },
   {
     id: 'legacy-04',
@@ -1299,7 +1299,7 @@ export const LEGACY_LIMIT_MANUALS: LegacyLimitManualEntry[] = [
     chapter: 'Ch. 9',
     source: 'Corneo Colosseum: Aerith vs. Wild Animals (Ch. 9 with Aerith before dress change)',
     difficulty: 'Any',
-    playLogNote: 'Counts as a Limit Break manual only — excluded from the Base Play Log 56/56 Weapon Manuscript total.',
+    playLogNote: 'Counts as a Limit Break manual only — excluded from the Base Play Log 56 Weapon Manuscript total.',
   },
 ];
 
@@ -1313,7 +1313,7 @@ export const SP_ECONOMY_NOTE: SpEconomyNote = {
     'Weapon Manuscripts save immediately upon pickup or boss defeat — you do not need to finish the chapter to keep them.',
     'Chapter 8 and Chapter 9 Odd Job manuscripts drop from the quest sub-boss even if you skip turning the quest in, letting you protect dress flags during Hard runs.',
     'Chapter 9 requires two separate Hard Mode runs to obtain both Cloud Vol. X (Chocobo Sam branch) and Cloud Vol. VIII & Vol. IX (Madam M branch).',
-    'The 4 Legacy Limit Break manuals from Corneo Colosseum do not count toward the Base Play Log 56/56 Manuscript tally.',
+    'The 4 Legacy Limit Break manuals from Corneo Colosseum do not count toward the Base Play Log 56 Manuscript tally.',
   ],
 };
 
@@ -1647,9 +1647,9 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
         'Round 2 — Fat Chocobo: Clear the Moogle’s adds, especially the Plush Tonberries before Chef’s Knife. Assess the rare Cactuar (#103) if it appears. Build stagger, then spend Tifa’s Unbridled Strength finishers and True Strike to amplify damage.',
         'Round 3 — Leviathan: Build ATB and pressure its dorsal fin with Lightning while grounded. When it takes flight, use Barret’s Overcharge and ranged ATB skills and keep clear of the moving waterspouts. Interrupt Tidal Wave with stagger or top off and cast Manaward.',
         'Round 4 — Bahamut + Ifrit: Bank ATB for Bahamut’s countdown, then alternate high-tier spells to interrupt it and use Focused skills during pressure. Maxed Elemental + Fire armor absorbs Ifrit’s fire when he joins at half HP. If you cannot stagger Bahamut before Megaflare, use Manawall and have Reprieve or Revival ready.',
-        'Round 5 — Pride and Joy Prototype: Circle directly behind it to stay clear of Beam Cannon and grabs, shred its legs with Lightning to topple and stagger it, and immediately focus its arm if it grabs a teammate.',
+        'Round 5 — Pride and Joy Prototype: Circle directly behind it to stay clear of Beam Cannon and grabs, focus its legs with Lightning to topple and stagger it, and immediately target its Right Arm if it grabs a teammate.',
       ],
-      note: 'Bring Weapon Lv. 6 Reprieve where unlocked and maxed Elemental (Lv. 3) linked to Fire on Armor so Round 4 Ifrit and Round 5 fire puddles heal rather than drain MP.',
+      note: 'Hard Mode Simulator rounds restore 50% HP and 30% MP between waves (even though the menu says 50%). Bring Weapon Lv. 6 Reprieve or Revival Earrings for Round 4 Megaflare and maxed Elemental (Lv. 3) linked to Fire on Armor so Round 4 Ifrit and Round 5 fire puddles heal rather than drain MP.',
     },
   },
 
@@ -1663,7 +1663,7 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
     gilCost: '700 Gil',
     enemyLevel: 'Lv. 50',
     availability: 'Base Ch. 17 Chapter Select (Hard-locked; unlocks after completing Episode INTERmission Ch. 2; fought by a 3-person Base party)',
-    rounds: 'R1 Weiss (3 phases: melee Parry/Dodge timing -> ranged guns & Dehabilitation Silence zones -> self-healing & Immaculate End wipe)',
+    rounds: 'R1 Weiss (3 stances: Twin Gunblades Parry/Dodge timing -> Azul Blue Heavy Cannon & Debilitation Silence zones -> Rosso Crimson Twinblades self-healing, plus periodic Twin Gunblades Immaculate End)',
     reward: 'Götterdämmerung x2',
     trophyNote:
       'Unlocks Corrupter of the Immaculate (Silver) and Base Enemy Intel #115. Tip: despite the tooltip warning, Götterdämmerung still grants roughly half a starting Limit gauge and accelerated Limit buildup here.',
@@ -1702,10 +1702,10 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
       tacticalLoop: [
         'Phase 1 — Dual Katanas (Hard 3-Minute Phase Shift Timer!): Control Tifa exclusively (Weiss locks onto the active hero; if you fail to stagger within 3:00, he forces Phase Shift early — restart!). Open with Cloud’s Magnify + Haste and keep Barrier on Tifa. Master his 3 red-exclamation strikes to trigger Pressured: Stab = point TOWARD Weiss and press ○ to vault over him (Parry R1+○ fails!); Crosswise Cleave = ○ or Parry (R1+○); Evisceration = wait until he begins charging, then delayed Parry (R1+○) and ALWAYS confirm the orange Pressured tag before closing in. Follow each Pressure with 3–4× □ + Focused Strike; stack Unbridled Strength ×2 (Chi Lv. 3) and bank full ATB on all three heroes BEFORE staggering!',
         'Phase 1 Stagger Burst (Delete >50% HP): You must stagger before Phase Shift (else restart). Drop Aerith’s Arcane Ward around Tifa/Cloud, fire Tifa’s True Strike → ATB Boost → True Strike ×2 → Rise and Fall (△) → Whirling Uppercuts to rocket the multiplier to 250–300% while Cloud and Aerith double-cast Thundaga nonstop from the ward (Fury Ring maximizes burst vs. Götterdämmerung for an early Ascension).',
-        'Phase 2 — Azul Stance (Two-Handed Gun · Magic Only Stun-Lock): Weiss turns physical-immune and uses Dehabilitation Silence zones plus Rejuvenation (which drains stagger). Immediately double-cast Thundaga from Arcane Ward as he shifts, then space Thundaga casts about 2 seconds apart across Cloud, Aerith, and Tifa while non-casters refill ATB with basic attacks (or drop Lustrous Shield and Bahamut) to keep him stun-locked and finish him before Phase 3.',
-        'Phase 3 — Rosso Stance (Dual Sabers · Healing & Immaculate End Race): If reached, Weiss casts Immaculate End (9,999 party wipe — survive via Manawall/Barrier at >8,000 HP, Weapon Lv. 6 Reprieve, Revival Earrings, or Carbuncle’s Ruby Rebirth), turns magic-immune, and drains HP on melee hits. Dump every Limit Break and dodge-punish immediately before a second Immaculate End fires.',
+        'Phase 2 — Azul Stance (Blue Heavy Cannon · Magic Interrupt Loop): Weiss turns physical-immune and uses Debilitation (Slow/Silence) zones plus Rejuvenation (which drains stagger). Immediately double-cast Thundaga from Arcane Ward as he shifts, then space Thundaga casts about 2 seconds apart across Cloud, Aerith, and Tifa while non-casters refill ATB with basic attacks (or drop Lustrous Shield and Bahamut) to interrupt his attacks and finish him before Phase 3.',
+        'Phase 3 — Rosso Stance (Crimson Twinblades) & Immaculate End Timer: Roughly every 4 minutes Weiss shifts briefly back to his Twin Gunblades form to cast Immaculate End (9,999 party physical attack — survive via Barrier at 8,000+ HP, Weapon Lv. 6 Reprieve, Revival Earrings, or Carbuncle’s Ruby Rebirth, or stagger him during the wind-up to cancel it). During Rosso Stance he turns magic-immune and heals on every melee hit — use Planet’s Protection and Limit Breaks to force a quick stagger.',
       ],
-      note: 'Fury Ring maximizes Phase 1–2 magic/stagger DPS, whereas Götterdämmerung still starts its wearer near ~50% Limit gauge and accelerates Limit gain despite the tooltip.',
+      note: 'Provoke does not work here (Weiss always targets the player-controlled character). Fury Ring maximizes Phase 1–2 magic and stagger damage, whereas Götterdämmerung works at 50% strength (starts near half Limit gauge and still charges passively) despite the tooltip.',
     },
   },
 
@@ -1745,7 +1745,7 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
     availability: 'DLC Ch. 2 Chapter Select (Hard-locked; clear both prior INTERmission Sim bouts)',
     rounds: 'R1 Bahamut (summons Ifrit at 50% HP) | R2 Ramuh (weak to Wind) | R3 Pride and Joy Mk 0.5',
     reward: 'Götterdämmerung x2 (INTERmission inventory)',
-    trophyNote: 'Unlocks Ultimate Weapon 2.0 (Silver). Use Brumal Form, Wind Ninjutsu, and Synergized Art of War to melt Ramuh and Pride and Joy Mk 0.5.',
+    trophyNote: 'Unlocks Ultimate Weapon 2.0 (Silver). Use Brumal Form, Wind Ninjutsu, and Synergized Art of War to bring down Ramuh and Pride and Joy Mk 0.5.',
     intergradeOnly: true,
     loadoutGuide: {
       id: 'loadout-dlc-top-secrets',
@@ -1764,19 +1764,19 @@ export const COMBAT_BOUTS: CombatBoutEntry[] = [
         {
           character: 'Sonon',
           weapon: 'Djinn Staff or Indurate Staff (6 slots)',
-          armor: 'Force Bracelet (4 slots)',
+          armor: 'Firebird Armlet (3 slots, innate Reprieve!) or Force Bracelet (4 slots)',
           accessory: 'Kindred Cord or Healing Carcanet',
           materia:
-            'Weapon (6): Synergy + Lightning (free 0-MP Thunder follow-ups!), Magnify + Time (Haste), First Strike, HP Up · Armor (4): Healing, Revival, MP Up, Ninja Cannonball',
+            'Weapon (6): Synergy + Lightning (free 0-MP Thunder follow-ups in R3 — stay Synergized in R2 so Sonon does NOT heal Lightning-absorbing Ramuh, or swap to Synergy + Wind/Ice!), Magnify + Time (Haste), First Strike, HP Up · Armor (3 slots on Firebird Armlet: Revival, MP Up, Ninja Cannonball; + Healing on 4-slot Force Bracelet)',
         },
       ],
       tacticalLoop: [
         'Round 1 — Bahamut (+ Ifrit at 50% HP): Open with Sonon’s Haste and evade the rush with Brumal Form. During Countdown use L2 to Synergize, then △ Throw → △ Retrieve → □ repeatedly. Back off at Umbral Aura and dodge Umbral Strikes; repeat at the next Countdown to stagger. Use Ninja Cannonball (R1 + △ while Synergized) on a clear hit to refill Sonon’s ATB for Synergized Windstorm → Synergized Art of War. Finish Bahamut first, then switch to Ice Ninjutsu against Ifrit.',
-        'Round 2 — Ramuh: Stay Synergized (L2) with Wind Ninjutsu and chain Throw → Retrieve → □ aerial loops to chase Ramuh cleanly across the arena; clear Sparks quickly in Phase 2 to pressure him and top off HP before Judgment Bolt.',
-        'Round 3 — Pride and Joy Mk 0.5 (Catch & Beam Cannon Survival Loop): Stay UN-SYNERGIZED so Sonon draws aggro and mimics Yuffie’s Thundaga via Synergy + Lightning. The instant “Catch” appears, sprint away and press L2 (Synergize) to teleport Sonon out of the grab — if Sonon is grabbed anyway, target the Right Arm with Throw + Thundaga to force a release.',
+        'Round 2 — Ramuh (Absorbs Lightning!): Stay Synergized (L2) the whole round so Sonon’s Synergy + Lightning never auto-casts Thunder to heal Ramuh! Use Wind Ninjutsu and chain Throw → Retrieve → □ aerial loops to chase Ramuh cleanly across the arena; clear Sparks quickly in Phase 2 to pressure him and top off HP before Judgment Bolt.',
+        'Round 3 — Pride and Joy Mk 0.5 (Catch & Beam Cannon Survival Loop): Stay UN-SYNERGIZED so Sonon draws enemy focus and mimics Yuffie’s Thundaga via Synergy + Lightning. The instant “Catch” appears, sprint away and press L2 (Synergize) to teleport Sonon out of the grab — if Sonon is grabbed anyway, target the Right Arm with Throw + Thundaga to force a release.',
         'Beam Cannon Slow-Mo Brumal Form Trick: ALWAYS keep at least 1 ATB banked on Yuffie! When Beam Cannon is signaled, press × to open Tactical Slow-Mo, hover Brumal Form, wait until the twin super-bright fireballs fly directly toward Yuffie, then trigger Brumal Form and dodge/Parry until the beam ends. Between Beam Cannons, stay clear of floor fire pools and poke with Thundaga + 3× Ninjutsu to rebuild ATB.',
       ],
-      note: 'Because Synergy Materia costs 0 ATB and 0 MP in Intergrade, pairing Synergy + Lightning on Sonon adds constant free Lightning follow-ups every time Yuffie casts Thundaga against Pride and Joy Mk 0.5.',
+      note: 'Because Synergy Materia costs 0 ATB and 0 MP in Intergrade (and only fires while un-Synergized), staying Synergized during Round 2 avoids healing Lightning-absorbing Ramuh while unleashing free Lightning follow-ups on Pride and Joy Mk 0.5 in Round 3. Firebird Armlet gives Sonon innate Reprieve.',
     },
   },
 ];

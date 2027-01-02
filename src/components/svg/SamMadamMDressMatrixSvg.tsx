@@ -382,7 +382,7 @@ export const SamMadamMDressMatrixSvg = memo(function SamMadamMDressMatrixSvg() {
           • Coin: No deal +0.5
         </text>
         <text x="510" y="226" fill="var(--text-secondary)" fontSize="10">
-          • Great shape / Inn No +1 ea
+          • Great shape / Inn No +1 each
         </text>
         <text x="510" y="243" fill="var(--text-secondary)" fontSize="10">
           • Johnny / Alright / Drink +1

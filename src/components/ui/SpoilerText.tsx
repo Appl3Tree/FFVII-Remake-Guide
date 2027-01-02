@@ -134,7 +134,7 @@ const SpoilerRevealTitleInner = memo(function SpoilerRevealTitleInner({
         <button
           type="button"
           aria-pressed={revealed}
-          aria-label={`Reveal plot spoiler for ${itemLabel ?? safeClean}`}
+          aria-label={`Reveal plot spoiler for ${itemLabel ? cleanSpoilerText(itemLabel, true) : safeClean}`}
           onClick={(e) => {
             e.stopPropagation();
             setRevealed((prev) => !prev);

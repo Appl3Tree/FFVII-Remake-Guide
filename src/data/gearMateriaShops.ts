@@ -758,7 +758,7 @@ export const ACCESSORIES: AccessoryEntry[] = [
     id: 'acc-25',
     campaign: 'Base',
     name: 'Fury Ring',
-    effect: 'Start battle under Berserk (+30% damage dealt and +30% damage taken — premier endgame DPS/farming accessory).',
+    effect: 'Start battle under Berserk (+30% damage dealt and +30% damage taken — top endgame attack and farming accessory).',
     acquisition: "Don Corneo's Mansion Central Foyer in Ch. 9 (during Tifa & Aerith's escape, head downstairs, defeat the 3 lackeys, and squeeze through the narrow gap under the stairs); revisitable & farmable via Ch. 14 Chapter Select.",
   },
   {
@@ -772,7 +772,7 @@ export const ACCESSORIES: AccessoryEntry[] = [
     id: 'acc-27',
     campaign: 'Base',
     name: 'Enchanted Ring',
-    effect: 'Extends duration of beneficial status buffs applied to the wearer.',
+    effect: 'Extends duration of helpful status effects applied to the wearer.',
     acquisition: 'Steal from Type-0 Behemoth in Ch. 14; Ch. 15 Collapsed Plate chest.',
   },
   {
@@ -1198,7 +1198,7 @@ export const MATERIA: MateriaEntry[] = [
     name: 'Provoke',
     color: 'Complete (Purple)',
     campaign: 'Base & INTERmission',
-    effect: 'Non-controlled ally automatically draws enemy aggro when teammates drop to critical HP.',
+    effect: 'Non-controlled ally automatically draws enemy attention when teammates drop to critical HP.',
     acquisition: 'Base: Chadley Battle Intel Report 08. INTERmission: Sonon starts with one.',
   },
   {
@@ -1927,8 +1927,8 @@ export const SHOPS: ShopEntry[] = [
       { item: 'Hi-Potion', price: '100 Gil' },
       { item: 'HP Absorption Materia', price: '5,000 Gil', notes: 'Limited — only INTERmission copy!' },
       { item: 'Astral Cuff', price: '8,000 Gil' },
-      { item: 'M.O.T.H. Unit (Fort Condor Unit)', price: '500 Gil', notes: 'Required for 28/28 Fort Condor units' },
-      { item: 'Security Officer Barracks (Fort Condor Unit)', price: '600 Gil', notes: 'Required for 28/28 Fort Condor units' },
+      { item: 'M.O.T.H. Unit (Fort Condor Unit)', price: '500 Gil', notes: 'Required for all 28 Fort Condor units' },
+      { item: 'Security Officer Barracks (Fort Condor Unit)', price: '600 Gil', notes: 'Required for all 28 Fort Condor units' },
     ],
   },
   {
@@ -1942,8 +1942,8 @@ export const SHOPS: ShopEntry[] = [
       { item: 'Phoenix Down', price: '300 Gil' },
       { item: 'MP Absorption Materia', price: '5,000 Gil', notes: 'Limited — only INTERmission copy!' },
       { item: 'Force Bracelet', price: '8,000 Gil' },
-      { item: 'Missile Launcher (Fort Condor Unit)', price: '300 Gil', notes: 'Required for 28/28 Fort Condor units' },
-      { item: 'Security Officer Barracks (Fort Condor Unit)', price: '600 Gil', notes: 'Required for 28/28 Fort Condor units' },
+      { item: 'Missile Launcher (Fort Condor Unit)', price: '300 Gil', notes: 'Required for all 28 Fort Condor units' },
+      { item: 'Security Officer Barracks (Fort Condor Unit)', price: '600 Gil', notes: 'Required for all 28 Fort Condor units' },
     ],
   },
   {
@@ -1959,8 +1959,8 @@ export const SHOPS: ShopEntry[] = [
       { item: 'Force Bracelet', price: '8,000 Gil' },
       { item: 'Iron Maiden', price: '8,000 Gil' },
       { item: 'Astral Cuff', price: '8,000 Gil' },
-      { item: 'Missile Launcher (Fort Condor Unit)', price: '300 Gil', notes: 'Required for 28/28 Fort Condor units' },
-      { item: 'M.O.T.H. Unit (Fort Condor Unit)', price: '500 Gil', notes: 'Required for 28/28 Fort Condor units' },
+      { item: 'Missile Launcher (Fort Condor Unit)', price: '300 Gil', notes: 'Required for all 28 Fort Condor units' },
+      { item: 'M.O.T.H. Unit (Fort Condor Unit)', price: '500 Gil', notes: 'Required for all 28 Fort Condor units' },
     ],
   },
   {

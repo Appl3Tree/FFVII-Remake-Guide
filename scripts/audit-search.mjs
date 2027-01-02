@@ -33,14 +33,18 @@ const SPOILER_TERMS = [
   { term: 'Whisper Harbinger', pattern: /\bWhisper\s+Harbinger\b/i },
   { term: 'Harbinger', pattern: /\bHarbinger\b/i },
   { term: 'Jenova Dreamweaver', pattern: /\bJenova\s+Dreamweaver\b/i },
+  { term: 'Rufus', pattern: /\bRufus\b/i },
   { term: 'Darkstar', pattern: /\bDarkstar\b/i },
   { term: 'Immaculate', pattern: /\bImmaculate\b/i },
   { term: 'Edge of Creation', pattern: /\bEdge\s+of\s+Creation\b/i },
   { term: 'Nero', pattern: /\bNero\b/i },
   { term: 'Crimson Mare', pattern: /\bCrimson\s+Mare\b/i },
+  { term: 'Pride and Joy', pattern: /\bPride\s+and\s+Joy\b/i },
 ];
 
 const EXTRA_SAFE_INDEX_LEAK_PATTERNS = [
+  { term: 'Rubrum', pattern: /\bRubrum\b/i },
+  { term: 'Zack', pattern: /\bZack\b/i },
   { term: 'Viridi', pattern: /\bViridi\b/i },
   { term: 'Croceo', pattern: /\bCroceo\b/i },
   { term: 'Azul', pattern: /\bAzul\b/i },
@@ -123,6 +127,30 @@ const KEY_PLAYER_QUERIES = [
     validate: (items) => items[0]?.id === 'disc-31' && items[0]?.kind === 'Music Disc',
     expectDesc: "top hit disc-31 (#31 Scarlet's Theme)",
   },
+  {
+    query: 'Mako Shards',
+    validate: (items) =>
+      items.slice(0, 5).some((it) => it.id === 'hm-rules' && it.kind === 'Hard Mode Plan'),
+    expectDesc: 'top 5 include hm-rules (Hard Mode MP Conservation Rules)',
+  },
+  {
+    query: 'Grungy Bandit',
+    validate: (items) =>
+      items.slice(0, 6).some((it) => it.id === 'ms-08' || it.id === 'hm-ch-09' || it.id === 'hm-sp-budget'),
+    expectDesc: 'top 6 include Ch. 9 Madam M Grungy Bandit manuscript entries',
+  },
+  {
+    query: 'Debilitation',
+    validate: (items) =>
+      items.slice(0, 5).some((it) => it.id === 'hm-sim-secret-vr' || it.id === 'sim-26'),
+    expectDesc: 'top 5 include Debilitation stance entry (hm-sim-secret-vr / sim-26)',
+  },
+  {
+    query: 'Firebird Armlet',
+    validate: (items) =>
+      items.slice(0, 6).some((it) => it.id === 'hm-sim-dlc-top-secrets' || it.kind === 'Armor'),
+    expectDesc: 'top 6 include Firebird Armlet armor or INTERmission Top Secrets loadout',
+  },
 ];
 
 async function main() {
@@ -156,9 +184,10 @@ async function main() {
     `Empty query expected 20 Chapter walkthrough jumps, got ${emptyResult.items.length} (total=${emptyResult.total})`,
   );
 
-  // 2. Zero unredacted spoiler leaks in spoilerSafe=true index AND spoiler search isolation
+  // 2. Zero unredacted spoiler leaks in spoilerSafe=true index (including id / targetAnchorId) AND spoiler search isolation
   for (const item of safeIndex) {
-    for (const field of ['title', 'subtitle', 'keywords']) {
+    for (const field of ['id', 'targetAnchorId', 'title', 'subtitle', 'keywords']) {
+      if (!item[field]) continue;
       const value = item[field];
       for (const { term, pattern } of [...SPOILER_TERMS, ...EXTRA_SAFE_INDEX_LEAK_PATTERNS]) {
         if (pattern.test(value)) {

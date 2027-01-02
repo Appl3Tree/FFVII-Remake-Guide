@@ -446,7 +446,9 @@ export interface SearchResultItem {
     | 'Materia'
     | 'Item'
     | 'Shop'
-    | 'Trophy / Achievement';
+    | 'Trophy / Achievement'
+    | 'Hard Mode Plan'
+    | 'Sim Loadout';
   title: string;
   subtitle: string;
   keywords: string;

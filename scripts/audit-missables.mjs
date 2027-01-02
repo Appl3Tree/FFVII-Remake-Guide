@@ -62,18 +62,23 @@ const BANNED_SPOILER_PATTERNS = [
   ['Weiss', /\bWeiss\b/i],
   ['Whisper Harbinger', /\bWhisper\s+Harbinger\b/i],
   ['Harbinger', /\bHarbinger\b/i],
+  ['Rubrum', /\bRubrum\b/i],
   ['Viridi', /\bViridi\b/i],
   ['Croceo', /\bCroceo\b/i],
+  ['Zack', /\bZack\b/i],
   ['Jenova Dreamweaver', /\bJenova\s+Dreamweaver\b/i],
+  ['Rufus', /\bRufus\b/i],
   ['Darkstar', /\bDarkstar\b/i],
   ['Corrupter of the Immaculate', /\bCorrupter\s+of\s+the\s+Immaculate\b/i],
   ['Immaculate End', /\bImmaculate\s+End\b/i],
+  ['Immaculate', /\bImmaculate\b/i],
   ['Azul', /\bAzul\b/i],
   ['Rosso', /\bRosso\b/i],
   ['Edge of Creation', /\bEdge\s+of\s+Creation\b/i],
   ['Nero', /\bNero\b/i],
   ['Crimson Mare', /\bCrimson\s+Mare\b/i],
   ['Scarlet', /\bScarlet(?!['’]s\s+Theme)\b/i],
+  ['Pride and Joy', /\bPride\s+and\s+Joy\b/i],
 ];
 
 function assertNoSpoilers(context, text) {
@@ -121,6 +126,12 @@ async function main() {
       FF7R_ACHIEVEMENTS,
       INTERGRADE_VS_PS4_DIFFS,
     } from './src/data/trophiesAndEditions.ts';
+    export {
+      HARD_MODE_CORE_RULES,
+      SP_MANUSCRIPT_BUDGET,
+      HARD_MODE_CHAPTER_PLANS,
+      COMBAT_SIM_MASTER_LOADOUTS,
+    } from './src/data/hardModePlanner.ts';
     export { ALL_TRACKABLE_IDS } from './src/data/progressIds.ts';
     export { getProgressLabel } from './src/data/progressLabels.ts';
     export { cleanSpoilerText, safeTitle } from './src/lib/spoiler.ts';
@@ -594,6 +605,115 @@ async function main() {
 
   for (const id of ALL_TRACKABLE_IDS) {
     assertNoSpoilers(`progressLabels[${id}]`, getProgressLabel(id, true));
+  }
+
+  for (const rule of mod.HARD_MODE_CORE_RULES) {
+    assertNoSpoilers(
+      `HARD_MODE_CORE_RULES[${rule.id}].headline`,
+      cleanSpoilerText(rule.headline, true),
+    );
+    assertNoSpoilers(
+      `HARD_MODE_CORE_RULES[${rule.id}].detail`,
+      cleanSpoilerText(rule.detail, true),
+    );
+  }
+  for (const plan of mod.HARD_MODE_CHAPTER_PLANS) {
+    assertNoSpoilers(`HARD_MODE_CHAPTER_PLANS[${plan.id}].id`, plan.id);
+    assertNoSpoilers(
+      `HARD_MODE_CHAPTER_PLANS[${plan.id}].chapterTitle`,
+      safeTitle(plan.chapterTitle, plan.spoilerSafeChapterTitle, true),
+    );
+    assertNoSpoilers(
+      `HARD_MODE_CHAPTER_PLANS[${plan.id}].keyBosses`,
+      safeTitle(plan.keyBosses, plan.spoilerSafeKeyBosses, true),
+    );
+    assertNoSpoilers(
+      `HARD_MODE_CHAPTER_PLANS[${plan.id}].exitRule`,
+      cleanSpoilerText(plan.exitRule, true),
+    );
+    assertNoSpoilers(
+      `HARD_MODE_CHAPTER_PLANS[${plan.id}].makoShardBudget`,
+      cleanSpoilerText(plan.makoShardBudget, true),
+    );
+    for (let i = 0; i < plan.manuscriptDrops.length; i += 1) {
+      assertNoSpoilers(
+        `HARD_MODE_CHAPTER_PLANS[${plan.id}].manuscriptDrops[${i}]`,
+        cleanSpoilerText(plan.manuscriptDrops[i], true),
+      );
+    }
+    for (let i = 0; i < plan.bossTactics.length; i += 1) {
+      assertNoSpoilers(
+        `HARD_MODE_CHAPTER_PLANS[${plan.id}].bossTactics[${i}]`,
+        cleanSpoilerText(plan.bossTactics[i], true),
+      );
+    }
+    for (let i = 0; i < plan.recommendedMateria.length; i += 1) {
+      assertNoSpoilers(
+        `HARD_MODE_CHAPTER_PLANS[${plan.id}].recommendedMateria[${i}]`,
+        cleanSpoilerText(plan.recommendedMateria[i], true),
+      );
+    }
+  }
+  for (const sim of mod.COMBAT_SIM_MASTER_LOADOUTS) {
+    assertNoSpoilers(`COMBAT_SIM_MASTER_LOADOUTS[${sim.id}].id`, sim.id);
+    assertNoSpoilers(
+      `COMBAT_SIM_MASTER_LOADOUTS[${sim.id}].name`,
+      safeTitle(sim.name, sim.spoilerSafeName, true),
+    );
+    assertNoSpoilers(
+      `COMBAT_SIM_MASTER_LOADOUTS[${sim.id}].shortTabLabel`,
+      safeTitle(sim.shortTabLabel, sim.spoilerSafeShortTabLabel, true),
+    );
+    assertNoSpoilers(
+      `COMBAT_SIM_MASTER_LOADOUTS[${sim.id}].unlockRequirements`,
+      cleanSpoilerText(sim.unlockRequirements, true),
+    );
+    assertNoSpoilers(
+      `COMBAT_SIM_MASTER_LOADOUTS[${sim.id}].betweenRoundRecovery`,
+      cleanSpoilerText(sim.betweenRoundRecovery, true),
+    );
+    assertNoSpoilers(
+      `COMBAT_SIM_MASTER_LOADOUTS[${sim.id}].reward`,
+      cleanSpoilerText(sim.reward, true),
+    );
+    for (let i = 0; i < sim.keyMechanics.length; i += 1) {
+      assertNoSpoilers(
+        `COMBAT_SIM_MASTER_LOADOUTS[${sim.id}].keyMechanics[${i}]`,
+        cleanSpoilerText(sim.keyMechanics[i], true),
+      );
+    }
+    for (const b of sim.partyBuilds) {
+      assertNoSpoilers(
+        `COMBAT_SIM_MASTER_LOADOUTS[${sim.id}].build[${b.id}].label`,
+        cleanSpoilerText(b.label, true),
+      );
+      assertNoSpoilers(
+        `COMBAT_SIM_MASTER_LOADOUTS[${sim.id}].build[${b.id}].summary`,
+        cleanSpoilerText(b.summary, true),
+      );
+      for (const m of b.members) {
+        assertNoSpoilers(
+          `COMBAT_SIM_MASTER_LOADOUTS[${sim.id}].build[${b.id}].${m.character}`,
+          cleanSpoilerText(`${m.weapon} ${m.armor} ${m.accessory} ${m.materia}`, true),
+        );
+      }
+    }
+    for (const rp of sim.roundsOrPhases) {
+      assertNoSpoilers(
+        `COMBAT_SIM_MASTER_LOADOUTS[${sim.id}].${rp.id}.title`,
+        safeTitle(rp.title, rp.spoilerSafeTitle, true),
+      );
+      assertNoSpoilers(
+        `COMBAT_SIM_MASTER_LOADOUTS[${sim.id}].${rp.id}.weaknessOrRule`,
+        cleanSpoilerText(rp.weaknessOrRule, true),
+      );
+      for (let i = 0; i < rp.tactics.length; i += 1) {
+        assertNoSpoilers(
+          `COMBAT_SIM_MASTER_LOADOUTS[${sim.id}].${rp.id}.tactics[${i}]`,
+          cleanSpoilerText(rp.tactics[i], true),
+        );
+      }
+    }
   }
 
   if (failures.length > 0) {

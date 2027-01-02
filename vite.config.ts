@@ -41,9 +41,21 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: 'dist',
       assetsInlineLimit: 0,
+      modulePreload: {
+        resolveDependencies: (_filename, deps) =>
+          deps.filter(
+            (dep) =>
+              !dep.includes('firebase') &&
+              !dep.includes('hard-mode-planner'),
+          ),
+      },
       rollupOptions: {
         output: {
-          manualChunks(id) {
+          manualChunks(rawId) {
+            const id = rawId.replace(/\\/g, '/');
+            if (id.includes('node_modules/firebase/') || id.includes('node_modules/@firebase/')) {
+              return 'firebase';
+            }
             if (
               id.includes('node_modules/react/') ||
               id.includes('node_modules/react-dom/') ||
@@ -51,6 +63,10 @@ export default defineConfig(({ mode }) => {
             ) {
               return 'vendor';
             }
+            if (id.endsWith('/src/data/hardModePlanner.ts')) {
+              return 'hard-mode-planner';
+            }
+            return undefined;
           },
         },
       },
